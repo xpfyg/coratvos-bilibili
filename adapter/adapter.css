@@ -3,8 +3,8 @@
    ========================================================================== */
 
 /* Lock root & body to Cinema Noir Canvas from document_start */
-html.cora-bili-isolated,
-html.cora-bili-isolated body,
+html.cora-tv-isolated,
+html.cora-tv-isolated body,
 html:has(#mactv-atv-shell:not(.hidden)),
 html:has(#mactv-atv-shell:not(.hidden)) body {
   overflow: hidden !important;
@@ -13,9 +13,9 @@ html:has(#mactv-atv-shell:not(.hidden)) body {
   padding: 0 !important;
 }
 
-/* Browse Mode: completely isolate and hide all raw Bilibili DOM nodes */
-html.cora-bili-browse body > *:not(#mactv-atv-shell):not(#atv-login-modal):not(#mactv-cinema-hud):not(#mactv-osd-toast):not(#mactv-speed-pill):not(#cora-top-edge-bar):not(#cora-spirit-bubble):not(#cora-bili-curtain),
-html.cora-bili-isolated:not(.mactv-bili-cinema) body > *:not(#mactv-atv-shell):not(#atv-login-modal):not(#mactv-cinema-hud):not(#mactv-osd-toast):not(#mactv-speed-pill):not(#cora-top-edge-bar):not(#cora-spirit-bubble):not(#cora-bili-curtain) {
+/* Browse Mode: completely isolate and hide all raw page DOM nodes */
+html.cora-tv-browse body > *:not(#mactv-atv-shell):not(#atv-login-modal):not(#mactv-cinema-hud):not(#mactv-osd-toast):not(#mactv-speed-pill):not(#cora-top-edge-bar):not(#cora-spirit-bubble):not(#cora-tv-curtain),
+html.cora-tv-isolated:not(.cora-tv-cinema) body > *:not(#mactv-atv-shell):not(#atv-login-modal):not(#mactv-cinema-hud):not(#mactv-osd-toast):not(#mactv-speed-pill):not(#cora-top-edge-bar):not(#cora-spirit-bubble):not(#cora-tv-curtain) {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
@@ -25,23 +25,23 @@ html.cora-bili-isolated:not(.mactv-bili-cinema) body > *:not(#mactv-atv-shell):n
 }
 
 /* Play Mode: isolate raw siblings without creating a stacking trap over the player */
-html.mactv-bili-cinema,
-html.mactv-bili-cinema body {
+html.cora-tv-cinema,
+html.cora-tv-cinema body {
   background: #050507 !important;
   overflow: hidden !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-html.mactv-bili-cinema body > *:not(#mactv-cinema-hud):not(#cora-bili-curtain):not(#mactv-osd-toast):not(#mactv-speed-pill):not(#cora-top-edge-bar):not(#cora-spirit-bubble):not(#bilibili-player):not(.bpx-player-container):not(:has(#bilibili-player, .bpx-player-container)),
-html.mactv-bili-cinema body *:not(#bilibili-player *):has(#bilibili-player, .bpx-player-container) > *:not(#bilibili-player):not(.bpx-player-container):not(:has(#bilibili-player, .bpx-player-container)) {
+html.cora-tv-cinema body > *:not(#mactv-cinema-hud):not(#cora-tv-curtain):not(#mactv-osd-toast):not(#mactv-speed-pill):not(#cora-top-edge-bar):not(#cora-spirit-bubble):not(#bilibili-player):not(.bpx-player-container):not(:has(#bilibili-player, .bpx-player-container)),
+html.cora-tv-cinema body *:not(#bilibili-player *):has(#bilibili-player, .bpx-player-container) > *:not(#bilibili-player):not(.bpx-player-container):not(:has(#bilibili-player, .bpx-player-container)) {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
 /* Reset ancestor stacking contexts so web-fullscreen z-index changes never trap the player behind masks */
-html.mactv-bili-cinema body *:not(#bilibili-player *):has(#bilibili-player, .bpx-player-container) {
+html.cora-tv-cinema body *:not(#bilibili-player *):has(#bilibili-player, .bpx-player-container) {
   background: transparent !important;
   z-index: auto !important;
   transform: none !important;
@@ -53,10 +53,10 @@ html.mactv-bili-cinema body *:not(#bilibili-player *):has(#bilibili-player, .bpx
 }
 
 /* Pin hardware-decoded video + danmaku canvas edge-to-edge immediately */
-html.mactv-bili-cinema #bilibili-player,
-html.mactv-bili-cinema .bpx-player-container,
-html.mactv-bili-cinema .bpx-player-primary-area,
-html.mactv-bili-cinema .bpx-player-video-area {
+html.cora-tv-cinema #bilibili-player,
+html.cora-tv-cinema .bpx-player-container,
+html.cora-tv-cinema .bpx-player-primary-area,
+html.cora-tv-cinema .bpx-player-video-area {
   position: fixed !important;
   inset: 0 !important;
   width: 100vw !important;
@@ -70,10 +70,10 @@ html.mactv-bili-cinema .bpx-player-video-area {
   border: none !important;
 }
 
-html.mactv-bili-cinema .bpx-player-video-perch,
-html.mactv-bili-cinema .bpx-player-video-wrap,
-html.mactv-bili-cinema .bpx-player-video-wrap video,
-html.mactv-bili-cinema .bpx-player-video-wrap bwp-video {
+html.cora-tv-cinema .bpx-player-video-perch,
+html.cora-tv-cinema .bpx-player-video-wrap,
+html.cora-tv-cinema .bpx-player-video-wrap video,
+html.cora-tv-cinema .bpx-player-video-wrap bwp-video {
   width: 100vw !important;
   height: 100vh !important;
   object-fit: contain !important;
@@ -81,40 +81,40 @@ html.mactv-bili-cinema .bpx-player-video-wrap bwp-video {
 }
 
 /* Strip all cluttered PC chrome, ending charge ads, interactive popups & login hijack masks */
-html.mactv-bili-cinema #biliMainHeader,
-html.mactv-bili-cinema .bili-header,
-html.mactv-bili-cinema .left-container-under-player,
-html.mactv-bili-cinema .right-container,
-html.mactv-bili-cinema #commentapp,
-html.mactv-bili-cinema #danmakuBox,
-html.mactv-bili-cinema .video-toolbar-container,
-html.mactv-bili-cinema .arc_toolbar_report,
-html.mactv-bili-cinema .player-auxiliary-area,
-html.mactv-bili-cinema .bpx-player-auxiliary-area,
-html.mactv-bili-cinema .bpx-player-sending-bar,
-html.mactv-bili-cinema .bpx-player-sending-area,
-html.mactv-bili-cinema .bpx-player-control-wrap,
-html.mactv-bili-cinema .bpx-player-top-wrap,
-html.mactv-bili-cinema .bpx-player-ending-wrap,
-html.mactv-bili-cinema .bpx-player-cmd-dm-wrap,
-html.mactv-bili-cinema .bpx-player-electric-wrap,
-html.mactv-bili-cinema .bpx-player-Follow-wrap,
-html.mactv-bili-cinema .bpx-player-toast-wrap,
-html.mactv-bili-cinema .bpx-player-dialog-wrap,
-html.mactv-bili-cinema .bpx-player-state-wrap,
-html.mactv-bili-cinema .bili-mini-mask,
-html.mactv-bili-cinema .login-panel-popover,
-html.mactv-bili-cinema .bili-paused-panel,
-html.mactv-bili-cinema .vip-login-tip,
-html.mactv-bili-cinema .ad-report,
-html.mactv-bili-cinema .pop-live-small-mode {
+html.cora-tv-cinema #biliMainHeader,
+html.cora-tv-cinema .bili-header,
+html.cora-tv-cinema .left-container-under-player,
+html.cora-tv-cinema .right-container,
+html.cora-tv-cinema #commentapp,
+html.cora-tv-cinema #danmakuBox,
+html.cora-tv-cinema .video-toolbar-container,
+html.cora-tv-cinema .arc_toolbar_report,
+html.cora-tv-cinema .player-auxiliary-area,
+html.cora-tv-cinema .bpx-player-auxiliary-area,
+html.cora-tv-cinema .bpx-player-sending-bar,
+html.cora-tv-cinema .bpx-player-sending-area,
+html.cora-tv-cinema .bpx-player-control-wrap,
+html.cora-tv-cinema .bpx-player-top-wrap,
+html.cora-tv-cinema .bpx-player-ending-wrap,
+html.cora-tv-cinema .bpx-player-cmd-dm-wrap,
+html.cora-tv-cinema .bpx-player-electric-wrap,
+html.cora-tv-cinema .bpx-player-Follow-wrap,
+html.cora-tv-cinema .bpx-player-toast-wrap,
+html.cora-tv-cinema .bpx-player-dialog-wrap,
+html.cora-tv-cinema .bpx-player-state-wrap,
+html.cora-tv-cinema .bili-mini-mask,
+html.cora-tv-cinema .login-panel-popover,
+html.cora-tv-cinema .bili-paused-panel,
+html.cora-tv-cinema .vip-login-tip,
+html.cora-tv-cinema .ad-report,
+html.cora-tv-cinema .pop-live-small-mode {
   display: none !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
 /* Crisp 10-Foot TV Danmaku Typography & Half-Screen Mode */
-html.mactv-bili-cinema .bpx-player-row-dm-wrap {
+html.cora-tv-cinema .bpx-player-row-dm-wrap {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) !important;
 }
 

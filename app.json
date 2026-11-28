@@ -1,10 +1,10 @@
 {
-  "schema": "coraos.app.v1",
+  "schema": "coraos.app.v2",
   "id": "bilibili",
   "name": "哔哩哔哩 TV",
   "description": "Apple TV+ 大屏重绘 · 弹幕与选集联动。",
   "category": "流媒体",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "xpfyg",
   "license": "GPL-3.0-or-later",
   "tint": "#FB7299",
@@ -21,6 +21,7 @@
     }
   ],
   "topShelfEntry": "dist/topShelf.js",
+  "serverEntry": "server/index.cjs",
   "channel": {
     "url": "https://www.bilibili.com",
     "userAgent": "desktop",
@@ -35,9 +36,15 @@
       "/bangumi/play/",
       "/festival/"
     ],
-    "sceneHint": "bilibili.browse",
-    "backBehavior": "bilibili-home",
-    "preloadBiliIsolation": true,
+    "playPathPrefixes": [
+      "/video/",
+      "/bangumi/play/",
+      "/festival/"
+    ],
+    "sceneHint": "media.browse",
+    "backBehavior": "play-to-home",
+    "preloadIsolation": true,
+    "searchUrlTemplate": "https://search.bilibili.com/all?keyword={query}",
     "adapterCss": "adapter/adapter.css",
     "adapterJs": "adapter/adapter.js",
     "accentHex": "#FB7299",

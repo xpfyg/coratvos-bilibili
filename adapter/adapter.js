@@ -19,13 +19,13 @@
   }
 
   // Apply isolation classes immediately
-  document.documentElement.classList.add("cora-bili-isolated");
+  document.documentElement.classList.add("cora-tv-isolated");
   if (isPlayPath(location)) {
-    document.documentElement.classList.add("mactv-bili-cinema");
-    document.documentElement.classList.remove("cora-bili-browse", "cora-bili-booting");
+    document.documentElement.classList.add("cora-tv-cinema");
+    document.documentElement.classList.remove("cora-tv-browse", "cora-tv-booting");
   } else {
-    document.documentElement.classList.add("cora-bili-browse");
-    document.documentElement.classList.remove("mactv-bili-cinema", "cora-bili-booting");
+    document.documentElement.classList.add("cora-tv-browse");
+    document.documentElement.classList.remove("cora-tv-cinema", "cora-tv-booting");
   }
 
   function normalizeHTTPS(url) {
@@ -159,8 +159,8 @@
   Kit.register({
     id: "bilibili",
     homeURL: "https://www.bilibili.com/",
-    browseSceneName: "bilibili.browse",
-    playSceneName: "bilibili.play",
+    browseSceneName: "media.browse",
+    playSceneName: "media.play",
     brand: {
       name: "哔哩哔哩",
       badge: "",
@@ -175,6 +175,18 @@
       { id: "history", label: "观看历史" }
     ],
 
+    cleanTitle(raw) {
+      return String(raw || "").replace(/_哔哩哔哩.*$/, "").trim();
+    },
+
+    resolveVideoUrl(id) {
+      const clean = String(id || "").trim();
+      if (/^BV[a-zA-Z0-9]+$/i.test(clean)) {
+        return `https://www.bilibili.com/video/${clean}`;
+      }
+      return null;
+    },
+
     detectRoute(loc) {
       return isPlayPath(loc) ? "play" : "browse";
     },
@@ -182,7 +194,7 @@
     auth: {
       async generateQR() {
         if (window.coraChannelHost?.invoke) {
-          return window.coraChannelHost.invoke("bili.qrGenerate");
+          return window.coraChannelHost.invoke("app.rpc", { appId: "bilibili", operation: "qrGenerate" });
         }
         const res = await fetch("https://passport.bilibili.com/x/passport-login/web/qrcode/generate", {
           credentials: "include"
@@ -195,7 +207,11 @@
 
       async pollQR(qrcodeKey) {
         if (window.coraChannelHost?.invoke) {
-          return window.coraChannelHost.invoke("bili.qrPoll", { qrcodeKey });
+          return window.coraChannelHost.invoke("app.rpc", {
+            appId: "bilibili",
+            operation: "qrPoll",
+            params: { qrcodeKey }
+          });
         }
         const res = await fetch(
           `https://passport.bilibili.com/x/passport-login/web/qrcode/poll?qrcode_key=${encodeURIComponent(qrcodeKey)}`,
@@ -211,7 +227,7 @@
 
       async logout() {
         if (window.coraChannelHost?.invoke) {
-          return window.coraChannelHost.invoke("bili.logout");
+          return window.coraChannelHost.invoke("app.rpc", { appId: "bilibili", operation: "logout" });
         }
         return { ok: false };
       }
@@ -220,7 +236,10 @@
     async getUserProfile() {
       try {
         if (window.coraChannelHost?.invoke) {
-          const prof = await window.coraChannelHost.invoke("bili.userProfile");
+          const prof = await window.coraChannelHost.invoke("app.rpc", {
+            appId: "bilibili",
+            operation: "userProfile"
+          });
           if (prof && typeof prof.loggedIn === "boolean") {
             return prof;
           }
