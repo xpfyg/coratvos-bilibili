@@ -1,0 +1,156 @@
+{
+  "schema": "coraos.app.v1",
+  "id": "bilibili",
+  "name": "哔哩哔哩 TV",
+  "description": "Apple TV+ 大屏重绘 · 弹幕与选集联动。",
+  "category": "流媒体",
+  "version": "1.0.0",
+  "author": "xpfyg",
+  "license": "GPL-3.0-or-later",
+  "tint": "#FB7299",
+  "runtime": "web-channel",
+  "icon": "assets/bg.svg",
+  "iconLayers": [
+    {
+      "src": "assets/bg.svg",
+      "depth": 0
+    },
+    {
+      "src": "assets/front.svg",
+      "depth": 1
+    }
+  ],
+  "topShelfEntry": "dist/topShelf.js",
+  "channel": {
+    "url": "https://www.bilibili.com",
+    "userAgent": "desktop",
+    "allowedHosts": [
+      "www.bilibili.com",
+      "bilibili.com"
+    ],
+    "allowedPathPrefixes": [
+      "/",
+      "/index.html",
+      "/video/",
+      "/bangumi/play/",
+      "/festival/"
+    ],
+    "sceneHint": "bilibili.browse",
+    "backBehavior": "bilibili-home",
+    "preloadBiliIsolation": true,
+    "adapterCss": "adapter/adapter.css",
+    "adapterJs": "adapter/adapter.js",
+    "accentHex": "#FB7299",
+    "secondaryHex": "#00AEEC",
+    "symbolName": "play.tv.fill"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "哔哩哔哩 TV",
+      "description": "Apple TV+ 大屏重绘 · 弹幕与选集联动。",
+      "category": "外部视频"
+    },
+    "zh-TW": {
+      "name": "嗶哩嗶哩 TV",
+      "description": "Apple TV+ 大螢幕重繪 · 彈幕與選集聯動。",
+      "category": "外部影音"
+    },
+    "en": {
+      "name": "Bilibili TV",
+      "description": "10-foot cinema redesign with synced danmaku & episode controls.",
+      "category": "Streaming"
+    },
+    "ja": {
+      "name": "Bilibili TV",
+      "description": "大画面最適化 UI · 弾幕・エピソード連動再生。",
+      "category": "動画配信"
+    }
+  },
+  "ai": {
+    "summary": "哔哩哔哩 TV 大屏频道：支持读取当前推荐/搜索视频列表、切换分类频道、搜索 UP 主或视频、按标题或序号播放、直接打开扫码登录弹窗与层级返回，以及开关半屏弹幕、切画质和一键三连。",
+    "tools": [
+      {
+        "name": "get_feed",
+        "description": "读取当前 B 站界面路由（browse/play）、登录状态、可见视频列表或正在播放的视频/选集信息"
+      },
+      {
+        "name": "switch_tab",
+        "description": "切换 B 站顶部频道标签",
+        "parameters": {
+          "tabId": {
+            "type": "string",
+            "description": "目标标签：home(精选) | popular(热门) | bangumi(番剧) | dynamic(动态) | history(历史)",
+            "required": true,
+            "enum": [
+              "home",
+              "popular",
+              "bangumi",
+              "dynamic",
+              "history"
+            ]
+          }
+        }
+      },
+      {
+        "name": "search_videos",
+        "description": "在 B 站搜索指定关键词的视频或 UP 主并返回搜索结果列表",
+        "parameters": {
+          "keyword": {
+            "type": "string",
+            "description": "搜索关键词",
+            "required": true
+          }
+        }
+      },
+      {
+        "name": "open_video",
+        "description": "打开并播放 B 站列表中的某个视频（可按序号 index、标题关键词 title 或 BV 号 id）",
+        "parameters": {
+          "index": {
+            "type": "number",
+            "description": "列表中第几个视频（从 0 开始）"
+          },
+          "title": {
+            "type": "string",
+            "description": "视频标题关键词"
+          },
+          "id": {
+            "type": "string",
+            "description": "BV 号或视频 URL"
+          }
+        }
+      },
+      {
+        "name": "open_login_qr",
+        "description": "直接在应用内打开 B 站扫码登录弹窗二维码"
+      },
+      {
+        "name": "go_back",
+        "description": "执行一次应用内返回（关闭弹窗/退出播放返回首页/回到桌面）"
+      },
+      {
+        "name": "player_control",
+        "description": "控制 B 站播放器（弹幕、半屏弹幕、清晰度、点赞、一键三连、打开选集抽屉）",
+        "parameters": {
+          "action": {
+            "type": "string",
+            "description": "操作名称",
+            "required": true,
+            "enum": [
+              "toggle_danmaku",
+              "half_danmaku",
+              "set_quality",
+              "like",
+              "triple_like",
+              "open_drawer"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "description": "当 action 为 set_quality 时的画质名称（如 1080P、4K）"
+          }
+        }
+      }
+    ]
+  }
+}
