@@ -4,7 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const sdkCaptured = {
   playerProps: null as Record<string, unknown> | null,
-  onTabChange: null as ((id: string) => void) | null
+  onTabChange: null as ((id: string) => void) | null,
+  textFieldProps: null as { value?: string; onChange?: (v: string) => void; onSubmit?: (v: string) => void } | null,
+  sheetOnClose: null as (() => void) | null
 };
 
 vi.mock("@cora/sdk", async () => {
@@ -27,8 +29,45 @@ vi.mock("@cora/sdk", async () => {
       ReactMod.createElement("div", { className }, children),
     FocusGroup: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
       ReactMod.createElement("div", { className }, children),
-    TVButton: ({ children, onSelect }: { children?: React.ReactNode; onSelect?: () => void }) =>
-      ReactMod.createElement("button", { type: "button", onClick: () => onSelect?.() }, children),
+    TVButton: ({ children, aiLabel, onSelect }: { children?: React.ReactNode; aiLabel?: string; onSelect?: () => void }) =>
+      ReactMod.createElement(
+        "button",
+        { type: "button", "data-ai-label": aiLabel || "", onClick: () => onSelect?.() },
+        children
+      ),
+    TVTextField: (props: { value?: string; onChange?: (v: string) => void; onSubmit?: (v: string) => void }) => {
+      sdkCaptured.textFieldProps = props;
+      return ReactMod.createElement("input", {
+        type: "text",
+        value: props.value || "",
+        onChange: () => {}
+      });
+    },
+    Sheet: ({
+      open,
+      onClose,
+      title,
+      children
+    }: {
+      open: boolean;
+      onClose: () => void;
+      title?: React.ReactNode;
+      children?: React.ReactNode;
+    }) => {
+      sdkCaptured.sheetOnClose = onClose;
+      if (!open) return null;
+      return ReactMod.createElement(
+        "div",
+        { className: "mock-sheet" },
+        ReactMod.createElement("div", { className: "mock-sheet-title" }, title),
+        ReactMod.createElement(
+          "button",
+          { type: "button", className: "mock-sheet-close", onClick: () => onClose() },
+          "关闭"
+        ),
+        children
+      );
+    },
     TVTabs: ({
       items,
       value,
@@ -528,5 +567,80 @@ describe("Tier 5 Adversarial Hardening: Bilibili App & PlayerStage (Findings 2, 
 
     expect(reportCalls.some((c) => c.cid === 222 && c.progressSec === 42)).toBe(true);
     expect(reportCalls.some((c) => c.cid === 333 && c.progressSec === 42)).toBe(false);
+  });
+
+  it("Tier 5 Finding 2 (Iter2): SearchSheet does not hijack manual searches back to initialKeyword and App clears searchKeyword on close/manual open", async () => {
+    const { container } = setupDom();
+    const { SearchSheet } = await import("./screens/SearchSheet");
+    const { BilibiliApp } = await import("./App");
+
+    const searchedTerms: string[] = [];
+    globalThis.fetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body || "{}")) as { operation?: string; params?: Record<string, unknown> };
+      if (body.operation === "searchVideos") {
+        searchedTerms.push(String(body.params?.keyword || ""));
+        return new Response(JSON.stringify({ ok: true, numPages: 1, items: [] }), { status: 200 });
+      }
+      if (body.operation === "userProfile") {
+        return new Response(JSON.stringify({ ok: true, loggedIn: false }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ ok: true, heroItems: [], shelves: [], items: [] }), { status: 200 });
+    }) as typeof fetch;
+
+    root = createRoot(container as unknown as HTMLElement);
+    await act(async () => {
+      root!.render(
+        React.createElement(SearchSheet, {
+          open: true,
+          initialKeyword: "原神",
+          onClose: () => {},
+          onSelectVideo: () => {}
+        })
+      );
+      await new Promise((r) => setTimeout(r, 25));
+    });
+    expect(searchedTerms).toEqual(["原神"]);
+
+    // Simulate user typing & submitting manual search "鬼畜" -> must NOT revert to "原神"
+    await act(async () => {
+      sdkCaptured.textFieldProps?.onChange?.("鬼畜");
+      sdkCaptured.textFieldProps?.onSubmit?.("鬼畜");
+      await new Promise((r) => setTimeout(r, 25));
+    });
+    expect(searchedTerms).toEqual(["原神", "鬼畜"]);
+
+    // Switching sort order after manual search must search "鬼畜", NOT revert to "原神"
+    const mostPlayedTab = container.querySelectorAll("button").find((b) => b.getAttribute("data-tab-id") === "click");
+    expect(mostPlayedTab).toBeDefined();
+    await act(async () => {
+      mostPlayedTab!.dispatchEvent({ type: "click", bubbles: true });
+      await new Promise((r) => setTimeout(r, 25));
+    });
+    expect(searchedTerms).toEqual(["原神", "鬼畜", "鬼畜"]);
+
+    // Verify App clears searchKeyword when closing AI search and reopening manually
+    searchedTerms.length = 0;
+    await act(async () => {
+      root!.render(React.createElement(BilibiliApp, { launch: { route: "search", params: { keyword: "黑神话" } } }));
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    expect(searchedTerms).toEqual(["黑神话"]);
+
+    const closeBtn = container.querySelectorAll("button").find((b) => b.textContent.trim() === "关闭");
+    expect(closeBtn).toBeDefined();
+    await act(async () => {
+      closeBtn!.dispatchEvent({ type: "click", bubbles: true });
+      await new Promise((r) => setTimeout(r, 20));
+    });
+
+    const openSearchBtn = container
+      .querySelectorAll("button")
+      .find((b) => b.getAttribute("data-ai-label") === "搜索视频");
+    expect(openSearchBtn).toBeDefined();
+    await act(async () => {
+      openSearchBtn!.dispatchEvent({ type: "click", bubbles: true });
+      await new Promise((r) => setTimeout(r, 25));
+    });
+    expect(searchedTerms).toEqual(["黑神话"]);
   });
 });

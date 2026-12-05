@@ -492,6 +492,7 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
         }
         nav.reset({ key: "browse", kind: "browse" });
         setSearchOpen(false);
+        setSearchKeyword("");
         setLoginOpen(false);
         setActiveTab(tabId);
         return { ok: true, tabId };
@@ -573,6 +574,7 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
         }
         if (st.searchOpen) {
           setSearchOpen(false);
+          setSearchKeyword("");
           return { ok: true, action: "closed_search" };
         }
         if (nav.canPop) {
@@ -685,6 +687,7 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
 
     if (launch.route === "browse") {
       setSearchOpen(false);
+      setSearchKeyword("");
       setLoginOpen(false);
       nav.reset({ key: "browse", kind: "browse" });
       if (launch.params?.tabId) {
@@ -749,7 +752,10 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
                 hasMorePopular={hasMorePopular}
                 onRefresh={() => void loadTab(activeTab, 1, false)}
                 onLoadMorePopular={() => void loadTab("popular", popularPage + 1, true)}
-                onOpenSearch={() => setSearchOpen(true)}
+                onOpenSearch={() => {
+                  setSearchKeyword("");
+                  setSearchOpen(true);
+                }}
                 onOpenLogin={() => setLoginOpen(true)}
                 onOpenDetail={openDetail}
                 onPlayDirectly={(item) =>
@@ -871,7 +877,10 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
       <SearchSheet
         open={searchOpen}
         initialKeyword={searchKeyword}
-        onClose={() => setSearchOpen(false)}
+        onClose={() => {
+          setSearchOpen(false);
+          setSearchKeyword("");
+        }}
         onSelectVideo={(card) => openDetail(card)}
       />
 

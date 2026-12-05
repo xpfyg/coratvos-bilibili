@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FocusGroup, Poster, PosterGrid, Sheet, TVButton, TVTabs, TVTextField, type TVTabItem } from "@cora/sdk";
 import { Search } from "lucide-react";
 import { biliApi, imgUrl } from "../services/biliRpc";
@@ -26,6 +26,9 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({ open, initialKeyword =
   const [searchedQuery, setSearchedQuery] = useState("");
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
+  const appliedInitialRef = useRef<string>("");
+  const orderRef = useRef<BiliSearchOrder>(order);
+  orderRef.current = order;
 
   const runSearch = useCallback(
     async (kw: string, ord: BiliSearchOrder, pg = 1, append = false) => {
@@ -51,12 +54,17 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({ open, initialKeyword =
   );
 
   useEffect(() => {
-    if (!open) return;
-    if (initialKeyword && initialKeyword.trim() && initialKeyword.trim() !== searchedQuery) {
-      setKeyword(initialKeyword.trim());
-      void runSearch(initialKeyword.trim(), order, 1, false);
+    if (!open) {
+      appliedInitialRef.current = "";
+      return;
     }
-  }, [open, initialKeyword, order, runSearch, searchedQuery]);
+    const cleanInitial = initialKeyword.trim();
+    if (cleanInitial && cleanInitial !== appliedInitialRef.current) {
+      appliedInitialRef.current = cleanInitial;
+      setKeyword(cleanInitial);
+      void runSearch(cleanInitial, orderRef.current, 1, false);
+    }
+  }, [open, initialKeyword, runSearch]);
 
   const handleOrderChange = (nextOrder: BiliSearchOrder) => {
     setOrder(nextOrder);
