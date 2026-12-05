@@ -223,6 +223,8 @@ export interface BiliUpSpaceResponse {
 export interface WatchHistoryRecord {
   id: string;
   bvid?: string;
+  cid?: number;
+  page?: number;
   epId?: string;
   url: string;
   title: string;

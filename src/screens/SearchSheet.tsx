@@ -27,6 +27,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({ open, initialKeyword =
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const appliedInitialRef = useRef<string>("");
+  const searchSeqRef = useRef<number>(0);
   const orderRef = useRef<BiliSearchOrder>(order);
   orderRef.current = order;
 
@@ -34,9 +35,11 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({ open, initialKeyword =
     async (kw: string, ord: BiliSearchOrder, pg = 1, append = false) => {
       const clean = kw.trim();
       if (!clean) return;
+      const seq = ++searchSeqRef.current;
       setLoading(true);
       try {
         const res = await biliApi.searchVideos(clean, pg, ord);
+        if (seq !== searchSeqRef.current) return;
         const list = res.items || [];
         setSearchedQuery(clean);
         setPage(pg);
@@ -47,7 +50,9 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({ open, initialKeyword =
           return [...prev, ...list.filter((x) => !seen.has(x.id))];
         });
       } finally {
-        setLoading(false);
+        if (seq === searchSeqRef.current) {
+          setLoading(false);
+        }
       }
     },
     []
@@ -56,6 +61,8 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({ open, initialKeyword =
   useEffect(() => {
     if (!open) {
       appliedInitialRef.current = "";
+      searchSeqRef.current += 1;
+      setLoading(false);
       return;
     }
     const cleanInitial = initialKeyword.trim();

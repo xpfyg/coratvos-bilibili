@@ -46,6 +46,27 @@ export const biliStore = createAppStore<BiliLocalStoreState>("bilibili", {
   watchHistory: []
 });
 
+export interface WatchHistoryKeyInput {
+  bvid?: string;
+  aid?: number;
+  cid?: number;
+  epId?: string;
+  seasonId?: string;
+  page?: number;
+}
+
+export function buildWatchHistoryId(ids: WatchHistoryKeyInput): string {
+  if (ids.epId) return ids.epId;
+  const base = ids.bvid || (ids.aid ? String(ids.aid) : "") || ids.seasonId || "";
+  if (ids.cid && ids.cid > 0) {
+    return base ? `${base}:${ids.cid}` : String(ids.cid);
+  }
+  if (ids.page && ids.page > 1 && base) {
+    return `${base}:p${ids.page}`;
+  }
+  return base;
+}
+
 export function recordLocalWatchHistory(entry: WatchHistoryRecord) {
   biliStore.set((prev) => {
     const list = Array.isArray(prev.watchHistory) ? prev.watchHistory : [];
@@ -57,9 +78,34 @@ export function recordLocalWatchHistory(entry: WatchHistoryRecord) {
   });
 }
 
-export function getLocalResumeSeconds(idOrBvid: string): number {
+export function getLocalResumeSeconds(idOrTarget: string | WatchHistoryKeyInput): number {
   const list = biliStore.get().watchHistory || [];
-  const hit = list.find((it) => it.id === idOrBvid || it.bvid === idOrBvid || it.epId === idOrBvid);
+  let hit: WatchHistoryRecord | undefined;
+  if (typeof idOrTarget === "string") {
+    hit =
+      list.find((it) => it.id === idOrTarget || it.epId === idOrTarget) ||
+      list.find((it) => it.bvid === idOrTarget && (!it.page || it.page <= 1)) ||
+      list.find((it) => it.bvid === idOrTarget);
+  } else {
+    const { bvid, aid, cid, epId, seasonId, page } = idOrTarget;
+    if (epId) {
+      hit = list.find((it) => it.id === epId || it.epId === epId);
+    } else if (cid && cid > 0) {
+      const cidKey = buildWatchHistoryId({ bvid, aid, cid });
+      hit = list.find((it) => it.id === cidKey || it.cid === cid);
+    } else if (page && page > 1) {
+      const pageKey = buildWatchHistoryId({ bvid, aid, page });
+      hit = list.find((it) => it.id === pageKey || (bvid && it.bvid === bvid && it.page === page));
+    } else {
+      const base = bvid || (aid ? String(aid) : "") || seasonId || "";
+      if (base) {
+        hit =
+          list.find((it) => it.id === base) ||
+          list.find((it) => it.bvid === base && (!it.page || it.page <= 1)) ||
+          list.find((it) => it.bvid === base);
+      }
+    }
+  }
   if (!hit || hit.progressSec <= 5) return 0;
   if (hit.durationSec > 0 && hit.progressSec >= hit.durationSec - 12) return 0;
   return Math.floor(hit.progressSec);

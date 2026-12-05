@@ -29,6 +29,7 @@ import { DanmakuOverlay } from "../components/DanmakuOverlay";
 import {
   biliApi,
   biliStore,
+  buildWatchHistoryId,
   createProgressReporter,
   formatSecondsClock,
   formatStatCount,
@@ -109,10 +110,13 @@ function latestRenderIdsRefSnapshot(
   target: PlayerStageProps["target"],
   detail: BiliVideoDetailResponse | null
 ) {
+  const targetPage = target.page || 1;
+  const detailEps = resolveDetailEpisodes(detail);
+  const matchedEpCid = targetPage > 1 ? detailEps.find((e) => e.page === targetPage)?.cid : undefined;
   return {
     bvid: target.bvid || detail?.video?.bvid || "",
     aid: target.aid || detail?.video?.aid || 0,
-    cid: target.cid || detail?.video?.cid || 0,
+    cid: target.cid || matchedEpCid || (targetPage <= 1 ? detail?.video?.cid : 0) || 0,
     epId: target.epId || detail?.video?.epId || "",
     seasonId: target.seasonId || detail?.video?.seasonId || ""
   };
@@ -152,8 +156,15 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
 
   const computeInitialStartSec = useCallback((t: PlayerStageProps["target"]): number => {
     if (t.startSeconds && t.startSeconds > 0) return Math.floor(t.startSeconds);
-    const id = t.epId || t.bvid || t.seasonId || "";
-    return id ? getLocalResumeSeconds(id) : 0;
+    if (!t.epId && !t.bvid && !t.seasonId && !t.aid && !t.cid) return 0;
+    return getLocalResumeSeconds({
+      bvid: t.bvid,
+      aid: t.aid,
+      cid: t.cid,
+      epId: t.epId,
+      seasonId: t.seasonId,
+      page: t.page
+    });
   }, []);
 
   // CRITICAL: playStartSec is ONLY updated on initial open, episode switch, or quality switch — NEVER on time ticks!
@@ -183,11 +194,17 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
   });
   const loadSeqRef = useRef<number>(0);
 
+  const activePage = target.page || 1;
+  const matchedEpCid = useMemo(
+    () => (activePage > 1 ? episodes.find((e) => e.page === activePage)?.cid : undefined),
+    [activePage, episodes]
+  );
+
   const currentIds = useMemo(
     () => ({
       bvid: target.bvid || playData?.bvid || video?.bvid || "",
       aid: target.aid || playData?.aid || video?.aid || 0,
-      cid: target.cid || playData?.cid || video?.cid || 0,
+      cid: target.cid || playData?.cid || matchedEpCid || (activePage <= 1 ? video?.cid : 0) || 0,
       epId: target.epId || playData?.epId || video?.epId || "",
       seasonId: target.seasonId || video?.seasonId || ""
     }),
@@ -197,6 +214,8 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
       target.cid,
       target.epId,
       target.seasonId,
+      activePage,
+      matchedEpCid,
       playData?.bvid,
       playData?.aid,
       playData?.cid,
@@ -216,6 +235,7 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
   // Effect-owned session snapshot for progress flushing so render on streamKey change NEVER corrupts cleanup
   interface StreamSessionSnapshot {
     streamKey: string;
+    page: number;
     ids: typeof currentIds;
     video?: BiliVideoDetailResponse["video"];
     ownerName?: string;
@@ -227,6 +247,7 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
 
   const committedSessionRef = useRef<StreamSessionSnapshot>({
     streamKey,
+    page: activePage,
     ids: currentIds,
     video,
     ownerName: owner?.name,
@@ -248,7 +269,6 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
   const activeAid = currentIds.aid;
   const activeCid = currentIds.cid;
   const activeEpId = currentIds.epId;
-  const activePage = target.page || 1;
 
   // Load stream + danmaku
   const loadStream = useCallback(
@@ -305,7 +325,7 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
   );
 
   const flushSessionProgress = useCallback((sess: StreamSessionSnapshot, force = true) => {
-    const { ids, video: sessVideo, ownerName, durationSec, timeSec, actualDurationSec, flushedAtSec } = sess;
+    const { ids, page, video: sessVideo, ownerName, durationSec, timeSec, actualDurationSec, flushedAtSec } = sess;
     const secFloor = Math.floor(Number(timeSec) || 0);
     if (force && flushedAtSec !== null && secFloor === flushedAtSec) {
       return;
@@ -315,18 +335,23 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
       void reporterRef.current.report(ids.aid, ids.cid, timeSec, force);
     }
     if (sessVideo && timeSec > 2) {
-      recordLocalWatchHistory({
-        id: ids.epId || ids.bvid || String(ids.aid),
-        bvid: ids.bvid || undefined,
-        epId: ids.epId || undefined,
-        url: sessVideo.url,
-        title: sessVideo.title,
-        author: ownerName,
-        cover: sessVideo.cover,
-        progressSec: secFloor,
-        durationSec: Math.floor(actualDurationSec || durationSec || 0),
-        updatedAt: Date.now()
-      });
+      const historyId = buildWatchHistoryId({ ...ids, page });
+      if (historyId) {
+        recordLocalWatchHistory({
+          id: historyId,
+          bvid: ids.bvid || undefined,
+          cid: ids.cid || undefined,
+          page: page > 1 ? page : undefined,
+          epId: ids.epId || undefined,
+          url: sessVideo.url,
+          title: sessVideo.title,
+          author: ownerName,
+          cover: sessVideo.cover,
+          progressSec: secFloor,
+          durationSec: Math.floor(actualDurationSec || durationSec || 0),
+          updatedAt: Date.now()
+        });
+      }
     }
   }, []);
 
@@ -347,6 +372,7 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
     lastClockSyncRef.current = 0;
     committedSessionRef.current = {
       streamKey,
+      page: target.page || 1,
       ids: latestRenderIdsRefSnapshot(target, detail),
       video: detail?.video,
       ownerName: detail?.owner?.name,
@@ -389,18 +415,23 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
 
     if (sess.video && now - lastLocalSaveRef.current >= 5000 && currentTime > 2) {
       lastLocalSaveRef.current = now;
-      recordLocalWatchHistory({
-        id: ids.epId || ids.bvid || String(ids.aid),
-        bvid: ids.bvid || undefined,
-        epId: ids.epId || undefined,
-        url: sess.video.url,
-        title: sess.video.title,
-        author: sess.ownerName,
-        cover: sess.video.cover,
-        progressSec: Math.floor(currentTime),
-        durationSec: Math.floor(duration || sess.durationSec || 0),
-        updatedAt: now
-      });
+      const historyId = buildWatchHistoryId({ ...ids, page: sess.page });
+      if (historyId) {
+        recordLocalWatchHistory({
+          id: historyId,
+          bvid: ids.bvid || undefined,
+          cid: ids.cid || undefined,
+          page: sess.page > 1 ? sess.page : undefined,
+          epId: ids.epId || undefined,
+          url: sess.video.url,
+          title: sess.video.title,
+          author: sess.ownerName,
+          cover: sess.video.cover,
+          progressSec: Math.floor(currentTime),
+          durationSec: Math.floor(duration || sess.durationSec || 0),
+          updatedAt: now
+        });
+      }
     }
   }, []);
 
@@ -922,9 +953,6 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
         onTimeUpdate={handleTimeUpdate}
         onEnded={() => {
           flushProgress(true);
-          if (nextEpisode) {
-            nextEpisode.onPlayNext();
-          }
         }}
         onBack={() => {
           flushProgress(true);

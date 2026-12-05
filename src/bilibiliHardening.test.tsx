@@ -643,4 +643,178 @@ describe("Tier 5 Adversarial Hardening: Bilibili App & PlayerStage (Findings 2, 
     });
     expect(searchedTerms).toEqual(["黑神话"]);
   });
+
+  it("Tier 5 Findings 2, 3 & 6 (Iter3): SearchSheet discards stale async results, PlayerStage respects Cancel Next Episode on EOF, and multi-part UGC watchHistory keys by cid", async () => {
+    const { container } = setupDom();
+    const { SearchSheet } = await import("./screens/SearchSheet");
+    const { PlayerStage } = await import("./screens/PlayerStage");
+    const { biliStore, getLocalResumeSeconds } = await import("./services/biliRpc");
+    const { NativeBridge } = await import("@cora/sdk");
+
+    // Finding 6: SearchSheet out-of-order async race
+    const dFirst = deferred<Response>();
+    const dSecond = deferred<Response>();
+    globalThis.fetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body || "{}")) as { operation?: string; params?: Record<string, unknown> };
+      if (body.operation === "searchVideos") {
+        const kw = String(body.params?.keyword || "");
+        if (kw === "first") return dFirst.promise;
+        if (kw === "second") return dSecond.promise;
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }) as typeof fetch;
+
+    root = createRoot(container as unknown as HTMLElement);
+    await act(async () => {
+      root!.render(
+        React.createElement(SearchSheet, {
+          open: true,
+          initialKeyword: "first",
+          onClose: () => {},
+          onSelectVideo: () => {}
+        })
+      );
+      await new Promise((r) => setTimeout(r, 15));
+    });
+
+    await act(async () => {
+      sdkCaptured.textFieldProps?.onChange?.("second");
+      sdkCaptured.textFieldProps?.onSubmit?.("second");
+      await new Promise((r) => setTimeout(r, 15));
+    });
+
+    await act(async () => {
+      dSecond.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            numPages: 1,
+            items: [{ id: "s2", bvid: "BV2", url: "", title: "SECOND_RESULT", cover: "", backdrop: "" }]
+          }),
+          { status: 200 }
+        )
+      );
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(container.textContent).toContain("SECOND_RESULT");
+
+    await act(async () => {
+      dFirst.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            numPages: 1,
+            items: [{ id: "s1", bvid: "BV1", url: "", title: "STALE_FIRST_RESULT", cover: "", backdrop: "" }]
+          }),
+          { status: 200 }
+        )
+      );
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(container.textContent).toContain("SECOND_RESULT");
+    expect(container.textContent).not.toContain("STALE_FIRST_RESULT");
+
+    // Finding 2 & 3: PlayerStage onEnded must NOT force nextEpisode.onPlayNext() & watchHistory keys by cid
+    biliStore.set({ danmakuEnabled: true, danmakuHalfScreen: false, preferredQn: 80, watchHistory: [] });
+    let tickCb: ((t: Record<string, unknown>) => void) | null = null;
+    vi.spyOn(NativeBridge, "onPlayerTick").mockImplementation((cb: (t: Record<string, unknown>) => void) => {
+      tickCb = cb;
+      return () => {
+        tickCb = null;
+      };
+    });
+
+    globalThis.fetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body || "{}")) as { operation?: string; params?: Record<string, unknown> };
+      if (body.operation === "playUrl") {
+        const cid = Number(body.params?.cid || 101);
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            mode: "mp4",
+            videoUrl: `https://cdn.example.com/${cid}.mp4`,
+            cid,
+            aid: 100,
+            bvid: "BV1MULTI",
+            duration: 1000,
+            qualities: [{ qn: 80, label: "1080P" }],
+            currentQn: 80
+          }),
+          { status: 200 }
+        );
+      }
+      if (body.operation === "danmaku") {
+        return new Response(JSON.stringify({ ok: true, items: [] }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }) as typeof fetch;
+
+    const switched: Array<Record<string, unknown>> = [];
+    const detail = {
+      ok: true,
+      kind: "ugc" as const,
+      video: {
+        bvid: "BV1MULTI",
+        aid: 100,
+        cid: 101,
+        url: "https://www.bilibili.com/video/BV1MULTI",
+        title: "Multi Part Lecture",
+        desc: "",
+        cover: "",
+        backdrop: "",
+        pubdate: 1700000000,
+        duration: "16:40",
+        tname: "科技",
+        tags: [],
+        parts: [
+          { cid: 101, page: 1, title: "P1", durationSec: 1000 },
+          { cid: 102, page: 2, title: "P2", durationSec: 1000 }
+        ],
+        stat: { view: 1, danmaku: 1, reply: 1, favorite: 1, coin: 1, share: 1, like: 1 }
+      }
+    };
+
+    await act(async () => {
+      root!.render(
+        React.createElement(PlayerStage, {
+          detail,
+          target: { bvid: "BV1MULTI", aid: 100, cid: 101, page: 1 },
+          onBack: () => {},
+          onSwitchEpisodeOrVideo: (n) => switched.push(n),
+          onOpenUpSpace: () => {},
+          onRequireLogin: () => {},
+          onPatchDetail: () => {}
+        })
+      );
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    // Calling onEnded directly (simulating TVPlayerViewController EOF after Cancel) must NOT switch episode
+    await act(async () => {
+      (sdkCaptured.playerProps?.onTimeUpdate as (c: number, d: number) => void)?.(420, 1000);
+      (sdkCaptured.playerProps?.onEnded as () => void)?.();
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(switched).toHaveLength(0);
+
+    // Switch to P2 (cid: 102) without startSeconds -> must start at 0, NOT 420
+    await act(async () => {
+      root!.render(
+        React.createElement(PlayerStage, {
+          detail,
+          target: { bvid: "BV1MULTI", aid: 100, cid: 102, page: 2 },
+          onBack: () => {},
+          onSwitchEpisodeOrVideo: (n) => switched.push(n),
+          onOpenUpSpace: () => {},
+          onRequireLogin: () => {},
+          onPatchDetail: () => {}
+        })
+      );
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    expect(sdkCaptured.playerProps?.startSeconds).toBe(0);
+    expect(getLocalResumeSeconds({ bvid: "BV1MULTI", cid: 101 })).toBe(420);
+    expect(getLocalResumeSeconds({ bvid: "BV1MULTI", cid: 102 })).toBe(0);
+    expect(tickCb === null || typeof tickCb === "function").toBe(true);
+  });
 });
