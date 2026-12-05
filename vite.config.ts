@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -35,14 +34,14 @@ export const {
   useSystem, useIsAppActive, useParallax, useDesignUnit,
   spring, ease, duration, fade, stagger,
   NativeBridge, isNativeHost, CoraSpeech,
-  useSystemPrefs, updateSystemPrefs, triggerScreensaverNow, getActiveProfile, getSystemPrefs,
+  useSystemPrefs, updateSystemPrefs, triggerScreensaverNow, getActiveProfile, getSystemPrefs, inferWallpaperKindFromUrl,
   useI18n, t, translate, getActiveLocale, resolveSystemLocale, localizeAppManifest,
   localizeProfileName, registerAppI18n, useAppI18n, LOCALE_DESCRIPTORS, LANGUAGE_CYCLE_ORDER,
   useCommercialEntitlement, getEntitlementSnapshot, validateProLicenseKey, generateProLicenseKey, hasProFeature, TRIAL_DAYS,
   PinPadSheet, useBack, useRemoteCommand, useRemoteProfile, useInputPassthrough, useRawKey, useAIContext, useAIAction,
   TVScrollView, TVButton, TVTabs, Poster, Shelf, PosterGrid, TVCard, TVTextField, TVSection, TVListRow, TVToggleRow, TVCycleRow, Sheet, ProgressBar,
   TVNavigationStack, useNavigationStack, createAppStore, useAppStore, shallowEqual,
-  TVVideoPlayer, usePlaybackProgress, createProgressTracker,
+  TVVideoPlayer, TVPlayerViewController, usePlaybackProgress, createProgressTracker,
   useDrmAuth, acquireUnderlaySurface, releaseUnderlaySurface,
   resolveCachedImageUrl, resolveProxiedMediaUrl, QRCodeSVG, encodeQRMatrix,
   AudioSession, useAudioSession, useAudioTime, AppAIRegistry
@@ -79,9 +78,9 @@ export default defineConfig({
     assetsInlineLimit: 131072,
     cssCodeSplit: false,
     lib: {
-      entry: path.resolve(__dirname, "src/topShelf.ts"),
+      entry: path.resolve(__dirname, "src/manifest.ts"),
       formats: ["es"],
-      fileName: () => "topShelf.js"
+      fileName: () => "bundle.js"
     },
     rollupOptions: {
       output: {

@@ -1,4 +1,4 @@
-import { NativeBridge, type ShelfHeroItem, type TopShelfProvider } from "@cora/sdk";
+import { NativeBridge, resolveCachedImageUrl, type ShelfHeroItem, type TopShelfProvider } from "@cora/sdk";
 
 interface BiliPopularItem {
   bvid?: string;
@@ -62,7 +62,7 @@ export const provider: TopShelfProvider = {
         url: "https://api.bilibili.com/x/web-interface/popular?ps=8&pn=1",
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
           Referer: "https://www.bilibili.com/"
         }
       });
@@ -74,17 +74,21 @@ export const provider: TopShelfProvider = {
         .filter((it) => it.bvid && it.title && it.pic)
         .slice(0, 5)
         .map((it) => {
-          const img = toHTTPS(it.pic).replace(/@.*$/, "");
+          const rawImg = toHTTPS(it.pic).replace(/@.*$/, "");
+          const img = resolveCachedImageUrl(rawImg);
           const videoUrl = `https://www.bilibili.com/video/${it.bvid}`;
           return {
             id: it.bvid!,
             title: it.title!,
-            meta: [it.owner?.name ? `UP · ${it.owner.name}` : "", formatViews(it.stat?.view), it.rcmd_reason?.content || ""]
-              .filter(Boolean),
+            meta: [
+              it.owner?.name ? `UP · ${it.owner.name}` : "",
+              formatViews(it.stat?.view),
+              it.rcmd_reason?.content || ""
+            ].filter(Boolean),
             overview: it.desc || "哔哩哔哩全站热门精选",
             image: img,
             actionLabel: "立即观看",
-            action: { appId: "bilibili", route: "play", params: { url: videoUrl } }
+            action: { appId: "bilibili", route: "play", params: { bvid: it.bvid!, url: videoUrl, title: it.title! } }
           };
         });
 
@@ -96,3 +100,5 @@ export const provider: TopShelfProvider = {
     }
   }
 };
+
+export const loadTopShelf = () => provider.load();

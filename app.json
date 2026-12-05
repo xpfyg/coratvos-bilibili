@@ -4,11 +4,13 @@
   "name": "哔哩哔哩 TV",
   "description": "Apple TV+ 大屏重绘 · 弹幕与选集联动。",
   "category": "流媒体",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "xpfyg",
   "license": "GPL-3.0-or-later",
   "tint": "#FB7299",
-  "runtime": "web-channel",
+  "runtime": "cora-react",
+  "entry": "dist/bundle.js",
+  "style": "dist/style.css",
   "icon": "assets/bg.svg",
   "iconLayers": [
     {
@@ -20,36 +22,24 @@
       "depth": 1
     }
   ],
-  "topShelfEntry": "dist/topShelf.js",
   "serverEntry": "server/index.cjs",
-  "channel": {
-    "url": "https://www.bilibili.com",
-    "userAgent": "desktop",
-    "allowedHosts": [
-      "www.bilibili.com",
-      "bilibili.com"
+  "mediaProxy": {
+    "imageHosts": [
+      "hdslb.com",
+      "biliimg.com",
+      "bilivideo.com"
     ],
-    "allowedPathPrefixes": [
-      "/",
-      "/index.html",
-      "/video/",
-      "/bangumi/play/",
-      "/festival/"
+    "mediaHosts": [
+      "bilivideo.com",
+      "bilivideo.cn",
+      "akamaized.net",
+      "mountaintoys.cn"
     ],
-    "playPathPrefixes": [
-      "/video/",
-      "/bangumi/play/",
-      "/festival/"
-    ],
-    "sceneHint": "media.browse",
-    "backBehavior": "play-to-home",
-    "preloadIsolation": true,
-    "searchUrlTemplate": "https://search.bilibili.com/all?keyword={query}",
-    "adapterCss": "adapter/adapter.css",
-    "adapterJs": "adapter/adapter.js",
-    "accentHex": "#FB7299",
-    "secondaryHex": "#00AEEC",
-    "symbolName": "play.tv.fill"
+    "defaultMediaMime": "video/mp4",
+    "headers": {
+      "Referer": "https://www.bilibili.com/",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    }
   },
   "i18n": {
     "zh-CN": {
@@ -74,11 +64,25 @@
     }
   },
   "ai": {
-    "summary": "哔哩哔哩 TV 大屏频道：支持读取当前推荐/搜索视频列表、切换分类频道、搜索 UP 主或视频、按标题或序号播放、直接打开扫码登录弹窗与层级返回，以及开关半屏弹幕、切画质和一键三连。",
+    "summary": "哔哩哔哩 TV 原生大屏客户端：支持推荐/热门/番剧/动态/历史频道浏览、搜索、影视级详情页（一键三连/点赞/投币/收藏/评论/楼中楼/相关推荐）、UP 主空间、扫码登录以及系统播放器 DASH 4K/HDR/杜比硬解与实时弹幕控制。",
     "tools": [
       {
         "name": "get_feed",
-        "description": "读取当前 B 站界面路由（browse/play）、登录状态、可见视频列表或正在播放的视频/选集信息"
+        "description": "读取当前 B 站界面路由（browse/detail/up_space/play）、登录状态、视频详情、评论或正在播放的选集信息"
+      },
+      {
+        "name": "open_up_space",
+        "description": "在视频详情页中进入当前 UP 主个人主页查看其投稿作品与粉丝数据"
+      },
+      {
+        "name": "follow_up",
+        "description": "在详情页或 UP 主主页中关注或取消关注当前 UP 主",
+        "parameters": {
+          "follow": {
+            "type": "boolean",
+            "description": "true 为关注，false 为取消关注"
+          }
+        }
       },
       {
         "name": "switch_tab",
