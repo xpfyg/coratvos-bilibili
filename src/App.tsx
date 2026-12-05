@@ -123,6 +123,9 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
   const handledLaunchRef = useRef<unknown>(null);
   const playerActionRef = useRef<PlayerActionHandle | null>(null);
   const pendingOpenVideoRef = useRef<Record<string, unknown> | null>(null);
+  const tabSeqRef = useRef(0);
+  const activeTabRef = useRef<BiliTabId>(activeTab);
+  activeTabRef.current = activeTab;
 
   const refreshProfile = useCallback(async () => {
     const profile = await biliApi.userProfile();
@@ -136,11 +139,19 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
   }, [refreshProfile]);
 
   const loadTab = useCallback(async (tab: BiliTabId, page = 1, append = false) => {
+    const seq = ++tabSeqRef.current;
+    if (!append) {
+      setHeroItems([]);
+      setShelves([]);
+      setGridItems([]);
+      setHasMorePopular(false);
+    }
     setFeedLoading(true);
     setFeedNeedLogin(false);
     try {
       if (tab === "home") {
         const res = await biliApi.homeFeed(page);
+        if (seq !== tabSeqRef.current || activeTabRef.current !== "home") return;
         if (res.ok) {
           const fallbackShelves =
             res.shelves && res.shelves.length > 0
@@ -154,6 +165,7 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
         }
       } else if (tab === "popular") {
         const res = await biliApi.popularFeed(page, 24);
+        if (seq !== tabSeqRef.current || activeTabRef.current !== "popular") return;
         if (res.ok) {
           setHeroItems([]);
           setShelves([]);
@@ -168,6 +180,7 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
         }
       } else if (tab === "bangumi") {
         const res = await biliApi.bangumiFeed(page);
+        if (seq !== tabSeqRef.current || activeTabRef.current !== "bangumi") return;
         if (res.ok) {
           const fallbackShelves =
             res.shelves && res.shelves.length > 0
@@ -181,6 +194,7 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
         }
       } else if (tab === "dynamic") {
         const res = await biliApi.dynamicFeed(page);
+        if (seq !== tabSeqRef.current || activeTabRef.current !== "dynamic") return;
         setHeroItems([]);
         setShelves([]);
         if (res.needLogin) {
@@ -191,6 +205,7 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
         }
       } else if (tab === "history") {
         const res = await biliApi.historyFeed();
+        if (seq !== tabSeqRef.current || activeTabRef.current !== "history") return;
         setHeroItems([]);
         setShelves([]);
         if (res.needLogin) {
@@ -201,7 +216,9 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
         }
       }
     } finally {
-      setFeedLoading(false);
+      if (seq === tabSeqRef.current) {
+        setFeedLoading(false);
+      }
     }
   }, []);
 

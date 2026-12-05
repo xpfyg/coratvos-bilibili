@@ -12,7 +12,7 @@ import {
   type TVTabItem
 } from "@cora/sdk";
 import { ArrowLeft, Bookmark, Coins, Eye, Flame, MessageSquare, Play, ThumbsUp, UserCheck, UserPlus, Zap } from "lucide-react";
-import { biliApi, formatPubDate, formatStatCount, imgUrl } from "../services/biliRpc";
+import { biliApi, formatPubDate, formatStatCount, imgUrl, resolveDetailEpisodes } from "../services/biliRpc";
 import type { BiliComment, BiliEpisode, BiliMediaCard, BiliSubReply, BiliVideoDetailResponse } from "../types";
 
 interface VideoDetailProps {
@@ -297,24 +297,7 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
   }
 
   const backdropSrc = imgUrl(video.backdrop || video.cover);
-  const rawParts = (
-    video as { parts?: Array<{ cid?: number; page?: number; title?: string; duration?: string }> }
-  ).parts;
-  const episodes: BiliEpisode[] =
-    Array.isArray(detail.episodes) && detail.episodes.length > 0
-      ? detail.episodes
-      : Array.isArray(rawParts)
-        ? rawParts.map((p, idx) => ({
-            id: `p${p.page ?? idx + 1}-${p.cid ?? idx}`,
-            bvid: video.bvid,
-            aid: video.aid,
-            cid: p.cid,
-            page: p.page ?? idx + 1,
-            title: p.title || `P${p.page ?? idx + 1}`,
-            duration: p.duration,
-            url: video.bvid ? `https://www.bilibili.com/video/${video.bvid}?p=${p.page ?? idx + 1}` : video.url
-          }))
-        : [];
+  const episodes: BiliEpisode[] = resolveDetailEpisodes(detail);
   const related = Array.isArray(detail.related) ? detail.related : [];
   const comments = Array.isArray(detail.comments) ? detail.comments : [];
   const stat = video.stat;

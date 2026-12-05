@@ -6,6 +6,7 @@ import {
 } from "@cora/sdk";
 import type {
   BiliComment,
+  BiliEpisode,
   BiliFeedResponse,
   BiliLocalStoreState,
   BiliPlayUrlResponse,
@@ -154,6 +155,30 @@ export function createProgressReporter(rpc: BiliRpcCaller = callBiliRpc, throttl
       lastSec = -1;
     }
   };
+}
+
+export function resolveDetailEpisodes(detail?: BiliVideoDetailResponse | null): BiliEpisode[] {
+  if (!detail?.video) return [];
+  if (Array.isArray(detail.episodes) && detail.episodes.length > 0) {
+    return detail.episodes;
+  }
+  const video = detail.video;
+  const rawParts = video.parts;
+  if (!Array.isArray(rawParts) || rawParts.length === 0) return [];
+  return rawParts.map((p, idx) => {
+    const pageNum = p.page ?? idx + 1;
+    return {
+      id: `p${pageNum}-${p.cid ?? idx}`,
+      bvid: video.bvid,
+      aid: video.aid,
+      cid: p.cid,
+      page: pageNum,
+      title: p.title || `P${pageNum}`,
+      duration: p.duration,
+      durationSec: p.durationSec,
+      url: video.bvid ? `https://www.bilibili.com/video/${video.bvid}?p=${pageNum}` : video.url
+    };
+  });
 }
 
 export const biliApi = {

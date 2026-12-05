@@ -35,6 +35,7 @@ import {
   getLocalResumeSeconds,
   imgUrl,
   recordLocalWatchHistory,
+  resolveDetailEpisodes,
   resolveVideoStreamUrl
 } from "../services/biliRpc";
 import type {
@@ -104,6 +105,19 @@ export function buildPlayerStreamKey(target: {
   return `${target.bvid || ""}:${target.epId || ""}:${target.seasonId || ""}:${target.page || 1}:${target.cid || 0}:${target.url || ""}`;
 }
 
+function latestRenderIdsRefSnapshot(
+  target: PlayerStageProps["target"],
+  detail: BiliVideoDetailResponse | null
+) {
+  return {
+    bvid: target.bvid || detail?.video?.bvid || "",
+    aid: target.aid || detail?.video?.aid || 0,
+    cid: target.cid || detail?.video?.cid || 0,
+    epId: target.epId || detail?.video?.epId || "",
+    seasonId: target.seasonId || detail?.video?.seasonId || ""
+  };
+}
+
 export const PlayerStage: React.FC<PlayerStageProps> = ({
   detail,
   target,
@@ -121,17 +135,33 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
   const danmakuHalfScreen = storeState.danmakuHalfScreen;
   const preferredQn = storeState.preferredQn || 80;
 
-  const [playData, setPlayData] = useState<BiliPlayUrlResponse | null>(null);
-  const [playLoading, setPlayLoading] = useState(true);
-  const [playError, setPlayError] = useState<string | null>(null);
+  // Immutable stream identity derived strictly from target route props (NEVER from async detail hydration)
+  const streamKey = buildPlayerStreamKey(target);
+
+  const [playState, setPlayState] = useState<{
+    key: string;
+    data: BiliPlayUrlResponse | null;
+    loading: boolean;
+    error: string | null;
+  }>({ key: streamKey, data: null, loading: true, error: null });
+  const playData = playState.key === streamKey ? playState.data : null;
+  const playLoading = playState.key === streamKey ? playState.loading : true;
+  const playError = playState.key === streamKey ? playState.error : null;
+
   const [danmakuItems, setDanmakuItems] = useState<DanmakuItem[]>([]);
 
-  // CRITICAL: playStartSec is ONLY updated on initial open, episode switch, or quality switch — NEVER on time ticks!
-  const [playStartSec, setPlayStartSec] = useState<number>(() => {
-    if (target.startSeconds && target.startSeconds > 0) return Math.floor(target.startSeconds);
-    const id = target.epId || target.bvid || target.seasonId || "";
+  const computeInitialStartSec = useCallback((t: PlayerStageProps["target"]): number => {
+    if (t.startSeconds && t.startSeconds > 0) return Math.floor(t.startSeconds);
+    const id = t.epId || t.bvid || t.seasonId || "";
     return id ? getLocalResumeSeconds(id) : 0;
-  });
+  }, []);
+
+  // CRITICAL: playStartSec is ONLY updated on initial open, episode switch, or quality switch — NEVER on time ticks!
+  const [playStartState, setPlayStartState] = useState<{ key: string; sec: number }>(() => ({
+    key: streamKey,
+    sec: computeInitialStartSec(target)
+  }));
+  const playStartSec = playStartState.key === streamKey ? playStartState.sec : computeInitialStartSec(target);
   const [danmakuClock, setDanmakuClock] = useState<number>(playStartSec);
 
   const latestTimeRef = useRef<number>(playStartSec);
@@ -143,82 +173,94 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
   const video = detail?.video;
   const owner = detail?.owner;
   const relation = detail?.relation;
-  const episodes = detail?.episodes || [];
+  const episodes = useMemo(() => resolveDetailEpisodes(detail), [detail]);
   const related = detail?.related || [];
 
-  // Immutable stream identity derived strictly from target route props (NEVER from async detail hydration)
-  const streamKey = buildPlayerStreamKey(target);
-  const activeStreamKeyRef = useRef(streamKey);
-  const mountedTitleRef = useRef<string>("");
-  const loadSeqRef = useRef<number>(0);
-  const resolvedIdsRef = useRef({
-    bvid: target.bvid || "",
-    aid: target.aid || 0,
-    cid: target.cid || 0,
-    epId: target.epId || "",
-    seasonId: target.seasonId || ""
+  const mountedTitleRef = useRef<{ streamKey: string; title: string; hasRealTitle: boolean }>({
+    streamKey: "",
+    title: "",
+    hasRealTitle: false
   });
+  const loadSeqRef = useRef<number>(0);
 
-  if (activeStreamKeyRef.current !== streamKey) {
-    activeStreamKeyRef.current = streamKey;
-    mountedTitleRef.current = "";
-    resolvedIdsRef.current = {
-      bvid: target.bvid || "",
-      aid: target.aid || 0,
-      cid: target.cid || 0,
-      epId: target.epId || "",
-      seasonId: target.seasonId || ""
-    };
-  }
+  const currentIds = useMemo(
+    () => ({
+      bvid: target.bvid || playData?.bvid || video?.bvid || "",
+      aid: target.aid || playData?.aid || video?.aid || 0,
+      cid: target.cid || playData?.cid || video?.cid || 0,
+      epId: target.epId || playData?.epId || video?.epId || "",
+      seasonId: target.seasonId || video?.seasonId || ""
+    }),
+    [
+      target.bvid,
+      target.aid,
+      target.cid,
+      target.epId,
+      target.seasonId,
+      playData?.bvid,
+      playData?.aid,
+      playData?.cid,
+      playData?.epId,
+      video?.bvid,
+      video?.aid,
+      video?.cid,
+      video?.epId,
+      video?.seasonId
+    ]
+  );
 
-  resolvedIdsRef.current = {
-    bvid: target.bvid || playData?.bvid || video?.bvid || resolvedIdsRef.current.bvid || "",
-    aid: target.aid || playData?.aid || video?.aid || resolvedIdsRef.current.aid || 0,
-    cid: target.cid || playData?.cid || video?.cid || resolvedIdsRef.current.cid || 0,
-    epId: target.epId || playData?.epId || video?.epId || resolvedIdsRef.current.epId || "",
-    seasonId: target.seasonId || video?.seasonId || resolvedIdsRef.current.seasonId || ""
-  };
+  // Render-time IDs ref used by loadStream / active handlers; NEVER read by previous-stream cleanup
+  const resolvedIdsRef = useRef(currentIds);
+  resolvedIdsRef.current = currentIds;
 
-  const detailSnapshotRef = useRef<{
+  // Effect-owned session snapshot for progress flushing so render on streamKey change NEVER corrupts cleanup
+  interface StreamSessionSnapshot {
+    streamKey: string;
+    ids: typeof currentIds;
     video?: BiliVideoDetailResponse["video"];
     ownerName?: string;
     durationSec: number;
-  }>({
+    timeSec: number;
+    actualDurationSec: number;
+    flushedAtSec: number | null;
+  }
+
+  const committedSessionRef = useRef<StreamSessionSnapshot>({
+    streamKey,
+    ids: currentIds,
     video,
     ownerName: owner?.name,
-    durationSec: playData?.duration || 0
+    durationSec: playData?.duration || 0,
+    timeSec: playStartSec,
+    actualDurationSec: 0,
+    flushedAtSec: null
   });
-  detailSnapshotRef.current = {
-    video,
-    ownerName: owner?.name,
-    durationSec: playData?.duration || 0
-  };
 
-  const activeBvid = resolvedIdsRef.current.bvid;
-  const activeAid = resolvedIdsRef.current.aid;
-  const activeCid = resolvedIdsRef.current.cid;
-  const activeEpId = resolvedIdsRef.current.epId;
-  const activePage = target.page || 1;
-
-  // Reset startSeconds only when immutable target route changes
   useEffect(() => {
-    const resume =
-      target.startSeconds && target.startSeconds > 0
-        ? Math.floor(target.startSeconds)
-        : getLocalResumeSeconds(target.epId || target.bvid || target.seasonId || "");
-    setPlayStartSec(resume);
-    setDanmakuClock(resume);
-    latestTimeRef.current = resume;
-    reporterRef.current.reset();
-  }, [streamKey, target.startSeconds, target.epId, target.bvid, target.seasonId]);
+    if (committedSessionRef.current.streamKey !== streamKey) return;
+    committedSessionRef.current.ids = currentIds;
+    committedSessionRef.current.video = video;
+    committedSessionRef.current.ownerName = owner?.name;
+    committedSessionRef.current.durationSec = playData?.duration || 0;
+  }, [streamKey, currentIds, video, owner?.name, playData?.duration]);
+
+  const activeBvid = currentIds.bvid;
+  const activeAid = currentIds.aid;
+  const activeCid = currentIds.cid;
+  const activeEpId = currentIds.epId;
+  const activePage = target.page || 1;
 
   // Load stream + danmaku
   const loadStream = useCallback(
     async (qnToUse: number, preserveTimeSec?: number) => {
       const seq = ++loadSeqRef.current;
       const ids = resolvedIdsRef.current;
-      setPlayLoading(true);
-      setPlayError(null);
+      setPlayState((prev) => ({
+        key: streamKey,
+        data: prev.key === streamKey ? prev.data : null,
+        loading: true,
+        error: null
+      }));
       try {
         const res = await biliApi.playUrl({
           bvid: ids.bvid || undefined,
@@ -232,14 +274,18 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
         });
         if (seq !== loadSeqRef.current) return;
         if (!res.ok || !res.videoUrl) {
-          setPlayData(null);
-          setPlayError(res.error || "无法解析该视频播放地址");
+          setPlayState({
+            key: streamKey,
+            data: null,
+            loading: false,
+            error: res.error || "无法解析该视频播放地址"
+          });
           return;
         }
         if (typeof preserveTimeSec === "number") {
-          setPlayStartSec(Math.max(0, Math.floor(preserveTimeSec)));
+          setPlayStartState({ key: streamKey, sec: Math.max(0, Math.floor(preserveTimeSec)) });
         }
-        setPlayData(res);
+        setPlayState({ key: streamKey, data: res, loading: false, error: null });
         if (res.cid) {
           const dmRes = await biliApi.danmaku({ cid: res.cid });
           if (seq === loadSeqRef.current && dmRes.ok && Array.isArray(dmRes.items)) {
@@ -248,7 +294,9 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
         }
       } finally {
         if (seq === loadSeqRef.current) {
-          setPlayLoading(false);
+          setPlayState((prev) =>
+            prev.key === streamKey && prev.loading ? { ...prev, loading: false } : prev
+          );
         }
       }
     },
@@ -256,45 +304,77 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
     [streamKey]
   );
 
-  useEffect(() => {
-    setDanmakuItems([]);
-    void loadStream(preferredQn);
-    // Only re-fetch automatically when the immutable target route changes; quality switches call loadStream directly
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [streamKey]);
-
-  const flushProgress = useCallback((force = true) => {
-    const ids = resolvedIdsRef.current;
-    const snap = detailSnapshotRef.current;
-    const pos = latestTimeRef.current;
-    if (ids.aid && ids.cid && pos > 0) {
-      void reporterRef.current.report(ids.aid, ids.cid, pos, force);
+  const flushSessionProgress = useCallback((sess: StreamSessionSnapshot, force = true) => {
+    const { ids, video: sessVideo, ownerName, durationSec, timeSec, actualDurationSec, flushedAtSec } = sess;
+    const secFloor = Math.floor(Number(timeSec) || 0);
+    if (force && flushedAtSec !== null && secFloor === flushedAtSec) {
+      return;
     }
-    if (snap.video && pos > 2) {
+    if (ids.aid && ids.cid && timeSec > 0) {
+      if (force) sess.flushedAtSec = secFloor;
+      void reporterRef.current.report(ids.aid, ids.cid, timeSec, force);
+    }
+    if (sessVideo && timeSec > 2) {
       recordLocalWatchHistory({
         id: ids.epId || ids.bvid || String(ids.aid),
         bvid: ids.bvid || undefined,
         epId: ids.epId || undefined,
-        url: snap.video.url,
-        title: snap.video.title,
-        author: snap.ownerName,
-        cover: snap.video.cover,
-        progressSec: Math.floor(pos),
-        durationSec: Math.floor(latestDurationRef.current || snap.durationSec || 0),
+        url: sessVideo.url,
+        title: sessVideo.title,
+        author: ownerName,
+        cover: sessVideo.cover,
+        progressSec: secFloor,
+        durationSec: Math.floor(actualDurationSec || durationSec || 0),
         updatedAt: Date.now()
       });
     }
   }, []);
 
+  const flushProgress = useCallback(
+    (force = true) => {
+      flushSessionProgress(committedSessionRef.current, force);
+    },
+    [flushSessionProgress]
+  );
+
+  // Stream lifecycle: flush previous stream before switching committedSessionRef to the new stream
   useEffect(() => {
-    return () => {
-      flushProgress(true);
+    const resume = computeInitialStartSec(target);
+    reporterRef.current.reset();
+    latestTimeRef.current = resume;
+    latestDurationRef.current = 0;
+    lastLocalSaveRef.current = 0;
+    lastClockSyncRef.current = 0;
+    committedSessionRef.current = {
+      streamKey,
+      ids: latestRenderIdsRefSnapshot(target, detail),
+      video: detail?.video,
+      ownerName: detail?.owner?.name,
+      durationSec: 0,
+      timeSec: resume,
+      actualDurationSec: 0,
+      flushedAtSec: null
     };
-  }, [streamKey, flushProgress]);
+    setPlayStartState({ key: streamKey, sec: resume });
+    setDanmakuClock(resume);
+    setDanmakuItems([]);
+    void loadStream(preferredQn);
+
+    return () => {
+      flushSessionProgress(committedSessionRef.current, true);
+    };
+    // Only re-fetch automatically when the immutable target route changes; quality switches call loadStream directly
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [streamKey]);
 
   const handleTimeUpdate = useCallback((currentTime: number, duration: number) => {
     latestTimeRef.current = currentTime;
     if (duration > 0) latestDurationRef.current = duration;
+
+    const sess = committedSessionRef.current;
+    sess.timeSec = currentTime;
+    sess.flushedAtSec = null;
+    if (duration > 0) sess.actualDurationSec = duration;
 
     const now = Date.now();
     if (now - lastClockSyncRef.current >= 220) {
@@ -302,24 +382,23 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
       setDanmakuClock(currentTime);
     }
 
-    const ids = resolvedIdsRef.current;
-    const snap = detailSnapshotRef.current;
+    const ids = sess.ids;
     if (ids.aid && ids.cid) {
       void reporterRef.current.report(ids.aid, ids.cid, currentTime, false);
     }
 
-    if (snap.video && now - lastLocalSaveRef.current >= 5000 && currentTime > 2) {
+    if (sess.video && now - lastLocalSaveRef.current >= 5000 && currentTime > 2) {
       lastLocalSaveRef.current = now;
       recordLocalWatchHistory({
         id: ids.epId || ids.bvid || String(ids.aid),
         bvid: ids.bvid || undefined,
         epId: ids.epId || undefined,
-        url: snap.video.url,
-        title: snap.video.title,
-        author: snap.ownerName,
-        cover: snap.video.cover,
+        url: sess.video.url,
+        title: sess.video.title,
+        author: sess.ownerName,
+        cover: sess.video.cover,
         progressSec: Math.floor(currentTime),
-        durationSec: Math.floor(duration || snap.durationSec || 0),
+        durationSec: Math.floor(duration || sess.durationSec || 0),
         updatedAt: now
       });
     }
@@ -802,14 +881,24 @@ export const PlayerStage: React.FC<PlayerStageProps> = ({
   }
 
   const activeEp = activeEpIdx >= 0 ? episodes[activeEpIdx] : null;
+  const baseRealTitle = video?.title || target.title || "";
+  const hasRealTitle = Boolean(baseRealTitle);
   const resolvedTitle =
     activeEp && episodes.length > 1
-      ? `${video?.title || target.title || ""} · ${activeEp.title}`
-      : video?.title || target.title || activeBvid || "哔哩哔哩";
-  if (!mountedTitleRef.current) {
-    mountedTitleRef.current = resolvedTitle;
+      ? `${baseRealTitle || activeBvid || "哔哩哔哩"} · ${activeEp.title}`
+      : baseRealTitle || activeBvid || "哔哩哔哩";
+  if (
+    mountedTitleRef.current.streamKey !== streamKey ||
+    !mountedTitleRef.current.title ||
+    (!mountedTitleRef.current.hasRealTitle && hasRealTitle)
+  ) {
+    mountedTitleRef.current = {
+      streamKey,
+      title: resolvedTitle,
+      hasRealTitle
+    };
   }
-  const stablePlayerTitle = mountedTitleRef.current;
+  const stablePlayerTitle = mountedTitleRef.current.title;
 
   return (
     <div className="bili-screen bili-player-screen">

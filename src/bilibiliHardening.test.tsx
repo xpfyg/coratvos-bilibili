@@ -1,0 +1,532 @@
+import React, { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const sdkCaptured = {
+  playerProps: null as Record<string, unknown> | null,
+  onTabChange: null as ((id: string) => void) | null
+};
+
+vi.mock("@cora/sdk", async () => {
+  const ReactMod = await import("react");
+  const actual = await vi.importActual<typeof import("./sdk-shim")>("./sdk-shim");
+
+  return {
+    ...actual,
+    TVNavigationStack: ({
+      stack,
+      renderScreen
+    }: {
+      stack: Array<{ key: string }>;
+      renderScreen: (route: unknown, idx: number, meta: { isTop: boolean; pop: () => void }) => React.ReactNode;
+    }) => {
+      const top = stack[stack.length - 1];
+      return ReactMod.createElement("div", { className: "mock-nav-stack" }, renderScreen(top, stack.length - 1, { isTop: true, pop: () => {} }));
+    },
+    TVScrollView: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
+      ReactMod.createElement("div", { className }, children),
+    FocusGroup: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
+      ReactMod.createElement("div", { className }, children),
+    TVButton: ({ children, onSelect }: { children?: React.ReactNode; onSelect?: () => void }) =>
+      ReactMod.createElement("button", { type: "button", onClick: () => onSelect?.() }, children),
+    TVTabs: ({
+      items,
+      value,
+      onChange
+    }: {
+      items: ReadonlyArray<{ id: string; label: string }>;
+      value: string;
+      onChange: (id: string) => void;
+    }) => {
+      sdkCaptured.onTabChange = onChange;
+      return ReactMod.createElement(
+        "div",
+        { className: "mock-tabs", "data-active": value },
+        items.map((it) =>
+          ReactMod.createElement(
+            "button",
+            {
+              key: it.id,
+              type: "button",
+              "data-tab-id": it.id,
+              onClick: () => onChange(it.id)
+            },
+            it.label
+          )
+        )
+      );
+    },
+    Shelf: ({ title, children }: { title?: string; children?: React.ReactNode }) =>
+      ReactMod.createElement("section", { className: "mock-shelf" }, ReactMod.createElement("h3", null, title), children),
+    Poster: ({ title }: { title: string }) => ReactMod.createElement("div", { className: "mock-poster" }, title),
+    PosterGrid: ({ children }: { children?: React.ReactNode }) =>
+      ReactMod.createElement("div", { className: "mock-grid" }, children),
+    TVPlayerViewController: (props: Record<string, unknown>) => {
+      sdkCaptured.playerProps = props;
+      const eps = Array.isArray(props.episodes) ? (props.episodes as Array<{ id: string; title: string }>) : [];
+      const nextEp = props.nextEpisode as { title?: string } | undefined;
+      return ReactMod.createElement(
+        "div",
+        { className: "mock-player-controller" },
+        ReactMod.createElement("div", { className: "mock-player-title" }, String(props.title || "")),
+        eps.length > 0 &&
+          ReactMod.createElement(
+            "div",
+            { className: "mock-player-episodes" },
+            ReactMod.createElement("span", null, "选集"),
+            eps.map((ep) => ReactMod.createElement("span", { key: ep.id }, ep.title))
+          ),
+        nextEp?.title && ReactMod.createElement("div", { className: "mock-player-next" }, nextEp.title)
+      );
+    }
+  };
+});
+
+class FakeNode {
+  parentNode: FakeNode | null = null;
+  childNodes: FakeNode[] = [];
+  ownerDocument: unknown = null;
+  appendChild(child: FakeNode) {
+    if (child.parentNode) child.parentNode.removeChild(child);
+    child.parentNode = this;
+    this.childNodes.push(child);
+    return child;
+  }
+  insertBefore(child: FakeNode, ref: FakeNode | null) {
+    if (!ref) return this.appendChild(child);
+    if (child.parentNode) child.parentNode.removeChild(child);
+    const idx = this.childNodes.indexOf(ref);
+    if (idx < 0) return this.appendChild(child);
+    child.parentNode = this;
+    this.childNodes.splice(idx, 0, child);
+    return child;
+  }
+  removeChild(child: FakeNode) {
+    const idx = this.childNodes.indexOf(child);
+    if (idx >= 0) {
+      this.childNodes.splice(idx, 1);
+      child.parentNode = null;
+    }
+    return child;
+  }
+  get textContent(): string {
+    return this.childNodes.map((c) => c.textContent).join("");
+  }
+  set textContent(v: string) {
+    this.childNodes = v ? [new FakeText(v)] : [];
+  }
+}
+
+class FakeFragment extends FakeNode {}
+
+class FakeText extends FakeNode {
+  nodeType = 3;
+  nodeValue: string;
+  constructor(text: string) {
+    super();
+    this.nodeValue = text;
+  }
+  override get textContent(): string {
+    return this.nodeValue;
+  }
+  override set textContent(v: string) {
+    this.nodeValue = v;
+  }
+}
+
+class FakeComment extends FakeNode {
+  nodeType = 8;
+  nodeValue: string;
+  constructor(v: string) {
+    super();
+    this.nodeValue = v;
+  }
+  override get textContent(): string {
+    return "";
+  }
+}
+
+class FakeElement extends FakeNode {
+  nodeType = 1;
+  tagName: string;
+  namespaceURI = "http://www.w3.org/1999/xhtml";
+  attributes = new Map<string, string>();
+  style: Record<string, string> = {};
+  listeners = new Map<string, Set<(ev: unknown) => void>>();
+  constructor(tag: string) {
+    super();
+    this.tagName = tag.toUpperCase();
+  }
+  override appendChild(child: FakeNode) {
+    if (child instanceof FakeFragment) {
+      for (const c of [...child.childNodes]) this.appendChild(c);
+      child.childNodes = [];
+      return child;
+    }
+    return super.appendChild(child);
+  }
+  override insertBefore(child: FakeNode, ref: FakeNode | null) {
+    if (!ref) return this.appendChild(child);
+    if (child instanceof FakeFragment) {
+      for (const c of [...child.childNodes]) this.insertBefore(c, ref);
+      child.childNodes = [];
+      return child;
+    }
+    return super.insertBefore(child, ref);
+  }
+  setAttribute(name: string, val: string) {
+    this.attributes.set(name, String(val));
+  }
+  getAttribute(name: string) {
+    return this.attributes.get(name) ?? null;
+  }
+  removeAttribute(name: string) {
+    this.attributes.delete(name);
+  }
+  addEventListener(type: string, fn: (ev: unknown) => void) {
+    let set = this.listeners.get(type);
+    if (!set) {
+      set = new Set();
+      this.listeners.set(type, set);
+    }
+    set.add(fn);
+  }
+  removeEventListener(type: string, fn: (ev: unknown) => void) {
+    this.listeners.get(type)?.delete(fn);
+  }
+  dispatchEvent(ev: Record<string, unknown>) {
+    if (!ev.target) ev.target = this;
+    ev.stopPropagation = () => {};
+    ev.preventDefault = () => {};
+    let cur: FakeNode | null = this;
+    while (cur) {
+      if (cur instanceof FakeElement) {
+        ev.currentTarget = cur;
+        for (const fn of cur.listeners.get(String(ev.type)) || []) fn(ev);
+      }
+      cur = cur.parentNode;
+    }
+    return true;
+  }
+  querySelectorAll(sel: string): FakeElement[] {
+    const out: FakeElement[] = [];
+    const walk = (node: FakeNode) => {
+      for (const ch of node.childNodes) {
+        if (ch instanceof FakeElement) {
+          if (sel.startsWith(".") && String(ch.getAttribute("class") || "").split(/\s+/).includes(sel.slice(1))) {
+            out.push(ch);
+          } else if (ch.tagName.toLowerCase() === sel.toLowerCase()) {
+            out.push(ch);
+          }
+          walk(ch);
+        }
+      }
+    };
+    walk(this);
+    return out;
+  }
+}
+
+class FakeHTMLIFrameElement extends FakeElement {}
+
+function setupDom() {
+  const documentElement = new FakeElement("html");
+  const head = new FakeElement("head");
+  const body = new FakeElement("body");
+  const container = new FakeElement("div");
+  body.appendChild(container);
+  const doc: Record<string, unknown> = {
+    nodeType: 9,
+    documentElement,
+    head,
+    body,
+    activeElement: body,
+    createElement: (tag: string) => {
+      const el = new FakeElement(tag);
+      el.ownerDocument = doc;
+      return el;
+    },
+    createElementNS: (_ns: string, tag: string) => {
+      const el = new FakeElement(tag);
+      el.ownerDocument = doc;
+      return el;
+    },
+    createTextNode: (t: string) => {
+      const tn = new FakeText(t);
+      tn.ownerDocument = doc;
+      return tn;
+    },
+    createComment: (t: string) => {
+      const cm = new FakeComment(t);
+      cm.ownerDocument = doc;
+      return cm;
+    },
+    createDocumentFragment: () => {
+      const fr = new FakeFragment();
+      fr.ownerDocument = doc;
+      return fr;
+    },
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
+  documentElement.ownerDocument = doc;
+  head.ownerDocument = doc;
+  body.ownerDocument = doc;
+  container.ownerDocument = doc;
+  const win = {
+    document: doc,
+    HTMLIFrameElement: FakeHTMLIFrameElement,
+    navigator: { userAgent: "vitest" },
+    setTimeout: globalThis.setTimeout.bind(globalThis),
+    clearTimeout: globalThis.clearTimeout.bind(globalThis),
+    setInterval: globalThis.setInterval.bind(globalThis),
+    clearInterval: globalThis.clearInterval.bind(globalThis),
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
+  Object.assign(globalThis, {
+    window: win,
+    document: doc,
+    Element: FakeElement,
+    HTMLElement: FakeElement,
+    HTMLIFrameElement: FakeHTMLIFrameElement,
+    Node: FakeNode
+  });
+  return { container };
+}
+
+function deferred<T>() {
+  let resolve!: (v: T) => void;
+  let reject!: (e: unknown) => void;
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
+describe("Tier 5 Adversarial Hardening: Bilibili App & PlayerStage (Findings 2, 3, 4, 5)", () => {
+  let root: Root | null = null;
+  const origFetch = globalThis.fetch;
+
+  beforeEach(() => {
+    (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+    sdkCaptured.playerProps = null;
+    sdkCaptured.onTabChange = null;
+  });
+
+  afterEach(async () => {
+    if (root) {
+      await act(async () => {
+        root!.unmount();
+      });
+      root = null;
+    }
+    globalThis.fetch = origFetch;
+    vi.restoreAllMocks();
+  });
+
+  it("Finding 2: home <-> bangumi async tab race clears stale shelves while loading and discards stale home response", async () => {
+    const { container } = setupDom();
+    const { BilibiliApp } = await import("./App");
+
+    const home1 = deferred<Record<string, unknown>>();
+    const bangumi1 = deferred<Record<string, unknown>>();
+    const home2 = deferred<Record<string, unknown>>();
+    let homeCall = 0;
+
+    globalThis.fetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const payload = JSON.parse(String(init?.body || "{}")) as { operation?: string };
+      let data: unknown = { ok: true };
+      if (payload.operation === "userProfile") {
+        data = { ok: true, loggedIn: false };
+      } else if (payload.operation === "homeFeed") {
+        homeCall++;
+        data = homeCall === 1 ? await home1.promise : await home2.promise;
+      } else if (payload.operation === "bangumiFeed") {
+        data = await bangumi1.promise;
+      }
+      return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
+    }) as typeof fetch;
+
+    root = createRoot(container as unknown as HTMLElement);
+    await act(async () => {
+      root!.render(React.createElement(BilibiliApp, { launch: {} }));
+      await new Promise((r) => setTimeout(r, 10));
+    });
+
+    // Resolve home1 so home shelves are populated
+    await act(async () => {
+      home1.resolve({
+        ok: true,
+        heroItems: [],
+        shelves: [{ id: "h1", title: "STALE_HOME_SHELF", items: [{ id: "v1", url: "https://www.bilibili.com/video/BV1x", title: "HomeVid", cover: "", backdrop: "" }] }]
+      });
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    expect(container.textContent).toContain("STALE_HOME_SHELF");
+
+    // Switch to bangumi while bangumi1 is still pending -> stale home shelf must vanish immediately
+    await act(async () => {
+      sdkCaptured.onTabChange?.("bangumi");
+      await new Promise((r) => setTimeout(r, 10));
+    });
+    expect(container.textContent).not.toContain("STALE_HOME_SHELF");
+    expect(container.textContent).toContain("正在加载");
+
+    // Switch home -> bangumi rapidly and resolve bangumi1 first, then late home2
+    await act(async () => {
+      sdkCaptured.onTabChange?.("home");
+      await new Promise((r) => setTimeout(r, 5));
+      sdkCaptured.onTabChange?.("bangumi");
+      await new Promise((r) => setTimeout(r, 5));
+    });
+
+    await act(async () => {
+      bangumi1.resolve({
+        ok: true,
+        heroItems: [],
+        shelves: [{ id: "b1", title: "CORRECT_BANGUMI_SHELF", items: [{ id: "ep1", url: "https://www.bilibili.com/bangumi/play/ep1", title: "Anime1", cover: "", backdrop: "" }] }]
+      });
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    expect(container.textContent).toContain("CORRECT_BANGUMI_SHELF");
+
+    await act(async () => {
+      home2.resolve({
+        ok: true,
+        heroItems: [],
+        shelves: [{ id: "h2", title: "HIJACKED_BY_LATE_HOME", items: [{ id: "v2", url: "https://www.bilibili.com/video/BV2x", title: "LateVid", cover: "", backdrop: "" }] }]
+      });
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    expect(container.textContent).toContain("CORRECT_BANGUMI_SHELF");
+    expect(container.textContent).not.toContain("HIJACKED_BY_LATE_HOME");
+  });
+
+  it("Finding 3, 4, 5: PlayerStage handles video.parts fallback, safe cross-episode progress flush, and deferred title hydration", async () => {
+    const { container } = setupDom();
+    const { PlayerStage } = await import("./screens/PlayerStage");
+
+    const reportCalls: Array<Record<string, unknown>> = [];
+    globalThis.fetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const payload = JSON.parse(String(init?.body || "{}")) as { operation?: string; params?: Record<string, unknown> };
+      if (payload.operation === "playUrl") {
+        const cid = Number(payload.params?.cid || 222);
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            mode: "mp4",
+            videoUrl: `https://upos.bilivideo.com/${cid}.mp4`,
+            cid,
+            aid: 111,
+            bvid: String(payload.params?.bvid || "BV1MULTI"),
+            qualities: [{ qn: 80, label: "1080P" }],
+            currentQn: 80,
+            duration: 300
+          }),
+          { status: 200 }
+        );
+      }
+      if (payload.operation === "danmaku") {
+        return new Response(JSON.stringify({ ok: true, items: [] }), { status: 200 });
+      }
+      if (payload.operation === "reportProgress") {
+        reportCalls.push(payload.params || {});
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }) as typeof fetch;
+
+    root = createRoot(container as unknown as HTMLElement);
+
+    // Finding 5: playUrl resolves BEFORE videoDetail when target has only bvid (no target.title)
+    await act(async () => {
+      root!.render(
+        React.createElement(PlayerStage, {
+          detail: null,
+          target: { bvid: "BV1NOINIT", cid: 222, aid: 111, page: 1 },
+          onBack: () => {},
+          onSwitchEpisodeOrVideo: () => {},
+          onOpenUpSpace: () => {},
+          onRequireLogin: () => {},
+          onPatchDetail: () => {}
+        })
+      );
+      await new Promise((r) => setTimeout(r, 25));
+    });
+    expect(sdkCaptured.playerProps?.title).toBe("BV1NOINIT");
+
+    // Now videoDetail arrives with video.title AND video.parts (Finding 3 & Finding 5)
+    const multiPartDetail = {
+      ok: true,
+      kind: "ugc" as const,
+      video: {
+        bvid: "BV1NOINIT",
+        aid: 111,
+        cid: 222,
+        url: "https://www.bilibili.com/video/BV1NOINIT",
+        title: "真正的视频标题",
+        desc: "简介",
+        cover: "",
+        backdrop: "",
+        pubdate: 0,
+        duration: "10:00",
+        tname: "科技",
+        tags: [],
+        parts: [
+          { cid: 222, page: 1, title: "第1讲 导论", duration: "05:00" },
+          { cid: 333, page: 2, title: "第2讲 进阶", duration: "05:00" }
+        ],
+        stat: { view: 1, danmaku: 1, reply: 1, favorite: 1, coin: 1, share: 1, like: 1 }
+      }
+    };
+
+    await act(async () => {
+      root!.render(
+        React.createElement(PlayerStage, {
+          detail: multiPartDetail,
+          target: { bvid: "BV1NOINIT", cid: 222, aid: 111, page: 1 },
+          onBack: () => {},
+          onSwitchEpisodeOrVideo: () => {},
+          onOpenUpSpace: () => {},
+          onRequireLogin: () => {},
+          onPatchDetail: () => {}
+        })
+      );
+      await new Promise((r) => setTimeout(r, 20));
+    });
+
+    expect(String(sdkCaptured.playerProps?.title)).toContain("真正的视频标题");
+    expect(String(sdkCaptured.playerProps?.title)).not.toContain("BV1NOINIT");
+    const eps = sdkCaptured.playerProps?.episodes as Array<{ title: string }>;
+    expect(eps?.map((e) => e.title)).toEqual(["第1讲 导论", "第2讲 进阶"]);
+    expect((sdkCaptured.playerProps?.nextEpisode as { title: string })?.title).toBe("第2讲 进阶");
+
+    // Finding 4: simulate playing EP1 (cid: 222) to 42s, then switch target prop to EP2 (cid: 333)
+    reportCalls.length = 0;
+    const onTimeUpdate = sdkCaptured.playerProps?.onTimeUpdate as (t: number, d: number) => void;
+    await act(async () => {
+      onTimeUpdate(42, 300);
+      await new Promise((r) => setTimeout(r, 10));
+    });
+
+    await act(async () => {
+      root!.render(
+        React.createElement(PlayerStage, {
+          detail: multiPartDetail,
+          target: { bvid: "BV1NOINIT", cid: 333, aid: 111, page: 2 },
+          onBack: () => {},
+          onSwitchEpisodeOrVideo: () => {},
+          onOpenUpSpace: () => {},
+          onRequireLogin: () => {},
+          onPatchDetail: () => {}
+        })
+      );
+      await new Promise((r) => setTimeout(r, 25));
+    });
+
+    expect(reportCalls.some((c) => c.cid === 222 && c.progressSec === 42)).toBe(true);
+    expect(reportCalls.some((c) => c.cid === 333 && c.progressSec === 42)).toBe(false);
+  });
+});

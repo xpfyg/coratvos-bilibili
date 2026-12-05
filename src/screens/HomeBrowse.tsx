@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   FocusGroup,
   Poster,
@@ -58,6 +58,11 @@ export const HomeBrowse: React.FC<HomeBrowseProps> = ({
 }) => {
   const [heroIndex, setHeroIndex] = useState(0);
   const [focusedBackdrop, setFocusedBackdrop] = useState("");
+
+  useEffect(() => {
+    setHeroIndex(0);
+    setFocusedBackdrop("");
+  }, [activeTab]);
 
   const safeHeroes = heroItems.length > 0 ? heroItems : [];
   const activeHero = safeHeroes[heroIndex % Math.max(1, safeHeroes.length)] || null;

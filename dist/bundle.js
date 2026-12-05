@@ -1,200 +1,220 @@
-const yi = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20480'%3e%3cdefs%3e%3clinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%23FF9DBD'/%3e%3cstop%20offset='.5'%20stop-color='%23FB7299'/%3e%3cstop%20offset='1'%20stop-color='%23E04A80'/%3e%3c/linearGradient%3e%3cradialGradient%20id='h'%20cx='.2'%20cy='0'%20r='.9'%3e%3cstop%20offset='0'%20stop-color='%23fff'%20stop-opacity='.35'/%3e%3cstop%20offset='1'%20stop-color='%23fff'%20stop-opacity='0'/%3e%3c/radialGradient%3e%3c/defs%3e%3crect%20width='800'%20height='480'%20fill='url(%23g)'/%3e%3crect%20width='800'%20height='480'%20fill='url(%23h)'/%3e%3c/svg%3e", ki = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20480'%3e%3cdefs%3e%3cfilter%20id='s'%20x='-30%25'%20y='-30%25'%20width='160%25'%20height='160%25'%3e%3cfeDropShadow%20dx='0'%20dy='8'%20stdDeviation='12'%20flood-color='%238A1240'%20flood-opacity='.35'/%3e%3c/filter%3e%3c/defs%3e%3cg%20filter='url(%23s)'%20fill='none'%20stroke='%23fff'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M340%20120l40%2040M460%20120l-40%2040'%20stroke-width='22'/%3e%3crect%20x='250'%20y='160'%20width='300'%20height='200'%20rx='46'%20stroke-width='24'/%3e%3cpath%20d='M335%20245l28-12M465%20245l-28-12'%20stroke-width='22'/%3e%3c/g%3e%3c/svg%3e", wi = globalThis.__CORA_RUNTIME__.CoraSDK, {
-  Focusable: gt,
-  FocusGroup: ye,
-  FocusScope: vt,
-  useFocusable: yt,
-  useIsFocused: kt,
-  useSystem: Ee,
-  useIsAppActive: Si,
-  useParallax: wt,
-  useDesignUnit: St,
-  spring: It,
-  ease: Nt,
-  duration: Ct,
-  fade: Mt,
-  stagger: _t,
-  NativeBridge: ri,
-  isNativeHost: Ke,
-  CoraSpeech: xt,
-  useSystemPrefs: At,
-  updateSystemPrefs: Pt,
-  triggerScreensaverNow: $t,
-  getActiveProfile: Ft,
-  getSystemPrefs: Lt,
-  inferWallpaperKindFromUrl: Tt,
-  useI18n: Bt,
-  t: Ut,
-  translate: Vt,
-  getActiveLocale: Rt,
-  resolveSystemLocale: Ht,
-  localizeAppManifest: Et,
-  localizeProfileName: Kt,
-  registerAppI18n: qt,
-  useAppI18n: jt,
-  LOCALE_DESCRIPTORS: zt,
-  LANGUAGE_CYCLE_ORDER: Ot,
-  useCommercialEntitlement: Qt,
-  getEntitlementSnapshot: Gt,
-  validateProLicenseKey: Wt,
-  generateProLicenseKey: Dt,
-  hasProFeature: Jt,
-  TRIAL_DAYS: Zt,
-  PinPadSheet: Yt,
-  useBack: Ii,
-  useRemoteCommand: Xt,
-  useRemoteProfile: Ni,
-  useInputPassthrough: en,
-  useRawKey: tn,
-  useAIContext: Ci,
-  useAIAction: Pe,
-  TVScrollView: Ze,
+const _t = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20480'%3e%3cdefs%3e%3clinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%23FF9DBD'/%3e%3cstop%20offset='.5'%20stop-color='%23FB7299'/%3e%3cstop%20offset='1'%20stop-color='%23E04A80'/%3e%3c/linearGradient%3e%3cradialGradient%20id='h'%20cx='.2'%20cy='0'%20r='.9'%3e%3cstop%20offset='0'%20stop-color='%23fff'%20stop-opacity='.35'/%3e%3cstop%20offset='1'%20stop-color='%23fff'%20stop-opacity='0'/%3e%3c/radialGradient%3e%3c/defs%3e%3crect%20width='800'%20height='480'%20fill='url(%23g)'/%3e%3crect%20width='800'%20height='480'%20fill='url(%23h)'/%3e%3c/svg%3e", xt = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20480'%3e%3cdefs%3e%3cfilter%20id='s'%20x='-30%25'%20y='-30%25'%20width='160%25'%20height='160%25'%3e%3cfeDropShadow%20dx='0'%20dy='8'%20stdDeviation='12'%20flood-color='%238A1240'%20flood-opacity='.35'/%3e%3c/filter%3e%3c/defs%3e%3cg%20filter='url(%23s)'%20fill='none'%20stroke='%23fff'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M340%20120l40%2040M460%20120l-40%2040'%20stroke-width='22'/%3e%3crect%20x='250'%20y='160'%20width='300'%20height='200'%20rx='46'%20stroke-width='24'/%3e%3cpath%20d='M335%20245l28-12M465%20245l-28-12'%20stroke-width='22'/%3e%3c/g%3e%3c/svg%3e", At = globalThis.__CORA_RUNTIME__.CoraSDK, {
+  Focusable: _i,
+  FocusGroup: ke,
+  FocusScope: xi,
+  useFocusable: Ai,
+  useIsFocused: Pi,
+  useSystem: ze,
+  useIsAppActive: Pt,
+  useParallax: $i,
+  useDesignUnit: Fi,
+  spring: Li,
+  ease: Ti,
+  duration: Bi,
+  fade: Ri,
+  stagger: Vi,
+  NativeBridge: pt,
+  isNativeHost: Ge,
+  CoraSpeech: Ui,
+  useSystemPrefs: Hi,
+  updateSystemPrefs: Ei,
+  triggerScreensaverNow: Ki,
+  getActiveProfile: qi,
+  getSystemPrefs: ji,
+  inferWallpaperKindFromUrl: zi,
+  useI18n: Oi,
+  t: Qi,
+  translate: Gi,
+  getActiveLocale: Wi,
+  resolveSystemLocale: Ji,
+  localizeAppManifest: Zi,
+  localizeProfileName: Yi,
+  registerAppI18n: Di,
+  useAppI18n: Xi,
+  LOCALE_DESCRIPTORS: en,
+  LANGUAGE_CYCLE_ORDER: tn,
+  useCommercialEntitlement: nn,
+  getEntitlementSnapshot: sn,
+  validateProLicenseKey: rn,
+  generateProLicenseKey: an,
+  hasProFeature: on,
+  TRIAL_DAYS: ln,
+  PinPadSheet: cn,
+  useBack: $t,
+  useRemoteCommand: dn,
+  useRemoteProfile: Ft,
+  useInputPassthrough: un,
+  useRawKey: mn,
+  useAIContext: Lt,
+  useAIAction: Fe,
+  TVScrollView: nt,
   TVButton: W,
-  TVTabs: je,
-  Poster: He,
-  Shelf: Ge,
-  PosterGrid: Ye,
-  TVCard: Qe,
-  TVTextField: Mi,
-  TVSection: Ue,
-  TVListRow: Fe,
-  TVToggleRow: ti,
-  TVCycleRow: nn,
-  Sheet: Xe,
-  ProgressBar: an,
-  TVNavigationStack: _i,
-  useNavigationStack: xi,
-  createAppStore: Ai,
-  useAppStore: Pi,
-  shallowEqual: sn,
-  TVVideoPlayer: on,
-  TVPlayerViewController: $i,
-  usePlaybackProgress: rn,
-  createProgressTracker: ln,
-  useDrmAuth: cn,
-  acquireUnderlaySurface: dn,
-  releaseUnderlaySurface: un,
-  resolveCachedImageUrl: li,
-  resolveProxiedMediaUrl: Fi,
-  QRCodeSVG: Li,
-  encodeQRMatrix: pn,
-  AudioSession: mn,
-  useAudioSession: fn,
-  useAudioTime: hn,
-  AppAIRegistry: bn
-} = wi;
-async function ae(e, i = {}) {
+  TVTabs: Je,
+  Poster: je,
+  Shelf: Xe,
+  PosterGrid: st,
+  TVCard: De,
+  TVTextField: Tt,
+  TVSection: Ee,
+  TVListRow: Be,
+  TVToggleRow: ct,
+  TVCycleRow: pn,
+  Sheet: rt,
+  ProgressBar: fn,
+  TVNavigationStack: Bt,
+  useNavigationStack: Rt,
+  createAppStore: Vt,
+  useAppStore: Ut,
+  shallowEqual: hn,
+  TVVideoPlayer: bn,
+  TVPlayerViewController: Ht,
+  usePlaybackProgress: gn,
+  createProgressTracker: vn,
+  useDrmAuth: yn,
+  acquireUnderlaySurface: kn,
+  releaseUnderlaySurface: Sn,
+  resolveCachedImageUrl: ft,
+  resolveProxiedMediaUrl: Et,
+  QRCodeSVG: Kt,
+  encodeQRMatrix: wn,
+  AudioSession: Nn,
+  useAudioSession: In,
+  useAudioTime: Cn,
+  AppAIRegistry: Mn
+} = At;
+async function ne(e, t = {}) {
   try {
     return await (await fetch("/api/app-rpc/bilibili", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ operation: e, params: i })
+      body: JSON.stringify({ operation: e, params: t })
     })).json();
-  } catch (d) {
-    return { ok: !1, error: (d == null ? void 0 : d.message) || "网络请求失败" };
+  } catch (l) {
+    return { ok: !1, error: (l == null ? void 0 : l.message) || "网络请求失败" };
   }
 }
-const ze = Ai("bilibili", {
+const Ze = Vt("bilibili", {
   danmakuEnabled: !0,
   danmakuHalfScreen: !1,
   preferredQn: 80,
   watchHistory: []
 });
-function ni(e) {
-  ze.set((i) => {
-    const k = (Array.isArray(i.watchHistory) ? i.watchHistory : []).filter((v) => v.id !== e.id);
+function dt(e) {
+  Ze.set((t) => {
+    const g = (Array.isArray(t.watchHistory) ? t.watchHistory : []).filter((v) => v.id !== e.id);
     return {
-      ...i,
-      watchHistory: [e, ...k].slice(0, 48)
+      ...t,
+      watchHistory: [e, ...g].slice(0, 48)
     };
   });
 }
-function ai(e) {
-  const d = (ze.get().watchHistory || []).find((k) => k.id === e || k.bvid === e || k.epId === e);
-  return !d || d.progressSec <= 5 || d.durationSec > 0 && d.progressSec >= d.durationSec - 12 ? 0 : Math.floor(d.progressSec);
+function qt(e) {
+  const l = (Ze.get().watchHistory || []).find((g) => g.id === e || g.bvid === e || g.epId === e);
+  return !l || l.progressSec <= 5 || l.durationSec > 0 && l.progressSec >= l.durationSec - 12 ? 0 : Math.floor(l.progressSec);
 }
-function Ve(e) {
-  const i = String(e || "").trim();
-  if (!i) return {};
-  let d, k;
+function Ke(e) {
+  const t = String(e || "").trim();
+  if (!t) return {};
+  let l, g;
   try {
-    if (i.includes("?")) {
-      const y = new URL(i.startsWith("http") ? i : `https://www.bilibili.com${i.startsWith("/") ? "" : "/"}${i}`), w = Number(y.searchParams.get("p") || 0);
-      w > 1 && (d = w);
-      const r = Number(y.searchParams.get("t") || 0);
-      r > 0 && (k = Math.floor(r));
+    if (t.includes("?")) {
+      const S = new URL(t.startsWith("http") ? t : `https://www.bilibili.com${t.startsWith("/") ? "" : "/"}${t}`), w = Number(S.searchParams.get("p") || 0);
+      w > 1 && (l = w);
+      const o = Number(S.searchParams.get("t") || 0);
+      o > 0 && (g = Math.floor(o));
     }
   } catch {
   }
-  const v = i.match(/\/bangumi\/play\/(ep|ss)(\d+)/i) || i.match(/^(ep|ss)(\d+)$/i);
+  const v = t.match(/\/bangumi\/play\/(ep|ss)(\d+)/i) || t.match(/^(ep|ss)(\d+)$/i);
   if (v)
-    return v[1].toLowerCase() === "ep" ? { epId: v[2], t: k } : { seasonId: v[2], t: k };
-  const h = i.match(/(BV[0-9A-Za-z]+)/i);
-  return h ? { bvid: h[1], page: d, t: k } : {};
+    return v[1].toLowerCase() === "ep" ? { epId: v[2], t: g } : { seasonId: v[2], t: g };
+  const u = t.match(/(BV[0-9A-Za-z]+)/i);
+  return u ? { bvid: u[1], page: l, t: g } : {};
 }
-function he(e) {
-  return e ? li(e) : "";
+function ve(e) {
+  return e ? ft(e) : "";
 }
-function si(e) {
-  return e ? Ke() ? e : Fi(e) : "";
+function ut(e) {
+  return e ? Ge() ? e : Et(e) : "";
 }
-function fe(e) {
-  const i = Number(e || 0);
-  return !Number.isFinite(i) || i <= 0 ? "0" : i >= 1e8 ? `${(i / 1e8).toFixed(1)}亿` : i >= 1e4 ? `${(i / 1e4).toFixed(1)}万` : String(Math.floor(i));
+function be(e) {
+  const t = Number(e || 0);
+  return !Number.isFinite(t) || t <= 0 ? "0" : t >= 1e8 ? `${(t / 1e8).toFixed(1)}亿` : t >= 1e4 ? `${(t / 1e4).toFixed(1)}万` : String(Math.floor(t));
 }
-function Ti(e) {
-  const i = Number(e || 0);
-  if (!i) return "";
-  const d = new Date(i * 1e3);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function jt(e) {
+  const t = Number(e || 0);
+  if (!t) return "";
+  const l = new Date(t * 1e3);
+  return `${l.getFullYear()}-${String(l.getMonth() + 1).padStart(2, "0")}-${String(l.getDate()).padStart(2, "0")}`;
 }
-function Bi(e) {
-  const i = Math.max(0, Math.floor(Number(e || 0))), d = Math.floor(i / 3600), k = Math.floor(i % 3600 / 60), v = i % 60, h = (y) => String(y).padStart(2, "0");
-  return d > 0 ? `${d}:${h(k)}:${h(v)}` : `${h(k)}:${h(v)}`;
+function zt(e) {
+  const t = Math.max(0, Math.floor(Number(e || 0))), l = Math.floor(t / 3600), g = Math.floor(t % 3600 / 60), v = t % 60, u = (S) => String(S).padStart(2, "0");
+  return l > 0 ? `${l}:${u(g)}:${u(v)}` : `${u(g)}:${u(v)}`;
 }
-function Ui(e = ae, i = 1e4) {
-  let d = 0, k = "", v = -1;
+function Ot(e = ne, t = 1e4) {
+  let l = 0, g = "", v = -1;
   return {
-    async report(h, y, w, r = !1) {
-      if (!h || !y) return { skipped: !0 };
-      const n = Math.max(0, Math.floor(Number(w) || 0)), m = `${h}:${y}`, o = Date.now();
-      if (!r) {
-        if (m === k && Math.abs(n - v) < 3) return { skipped: !0 };
-        if (m === k && o - d < i) return { skipped: !0 };
+    async report(u, S, w, o = !1) {
+      if (!u || !S) return { skipped: !0 };
+      const n = Math.max(0, Math.floor(Number(w) || 0)), p = `${u}:${S}`, a = Date.now();
+      if (!o) {
+        if (p === g && Math.abs(n - v) < 3) return { skipped: !0 };
+        if (p === g && a - l < t) return { skipped: !0 };
       }
-      return k = m, v = n, d = o, e("reportProgress", { aid: h, cid: y, progressSec: n });
+      return g = p, v = n, l = a, e("reportProgress", { aid: u, cid: S, progressSec: n });
     },
     reset() {
-      d = 0, k = "", v = -1;
+      l = 0, g = "", v = -1;
     }
   };
 }
-const K = {
-  userProfile: () => ae("userProfile"),
-  qrGenerate: () => ae("qrGenerate"),
-  qrPoll: (e) => ae("qrPoll", { qrcodeKey: e }),
-  logout: () => ae("logout"),
-  homeFeed: (e = 1) => ae("homeFeed", { page: e }),
-  popularFeed: (e = 1, i = 24) => ae("popularFeed", { page: e, pageSize: i }),
-  bangumiFeed: (e = 1) => ae("bangumiFeed", { page: e }),
-  dynamicFeed: (e = 1) => ae("dynamicFeed", { page: e }),
-  historyFeed: () => ae("historyFeed", {}),
-  searchVideos: (e, i = 1, d = "totalrank") => ae("searchVideos", { keyword: e, page: i, order: d }),
-  videoDetail: (e) => ae("videoDetail", e),
-  videoComments: (e) => ae("videoComments", e),
-  commentReplies: (e) => ae("commentReplies", e),
-  playUrl: (e) => ae("playUrl", e),
-  danmaku: (e) => ae("danmaku", e),
-  reportProgress: (e) => ae("reportProgress", e),
-  likeVideo: (e, i) => ae("likeVideo", { bvid: e, like: i }),
-  coinVideo: (e, i = 1) => ae("coinVideo", { bvid: e, multiply: i }),
-  favVideo: (e, i) => ae("favVideo", { aid: e, fav: i }),
-  tripleVideo: (e) => ae(
+function ht(e) {
+  if (!(e != null && e.video)) return [];
+  if (Array.isArray(e.episodes) && e.episodes.length > 0)
+    return e.episodes;
+  const t = e.video, l = t.parts;
+  return !Array.isArray(l) || l.length === 0 ? [] : l.map((g, v) => {
+    const u = g.page ?? v + 1;
+    return {
+      id: `p${u}-${g.cid ?? v}`,
+      bvid: t.bvid,
+      aid: t.aid,
+      cid: g.cid,
+      page: u,
+      title: g.title || `P${u}`,
+      duration: g.duration,
+      durationSec: g.durationSec,
+      url: t.bvid ? `https://www.bilibili.com/video/${t.bvid}?p=${u}` : t.url
+    };
+  });
+}
+const q = {
+  userProfile: () => ne("userProfile"),
+  qrGenerate: () => ne("qrGenerate"),
+  qrPoll: (e) => ne("qrPoll", { qrcodeKey: e }),
+  logout: () => ne("logout"),
+  homeFeed: (e = 1) => ne("homeFeed", { page: e }),
+  popularFeed: (e = 1, t = 24) => ne("popularFeed", { page: e, pageSize: t }),
+  bangumiFeed: (e = 1) => ne("bangumiFeed", { page: e }),
+  dynamicFeed: (e = 1) => ne("dynamicFeed", { page: e }),
+  historyFeed: () => ne("historyFeed", {}),
+  searchVideos: (e, t = 1, l = "totalrank") => ne("searchVideos", { keyword: e, page: t, order: l }),
+  videoDetail: (e) => ne("videoDetail", e),
+  videoComments: (e) => ne("videoComments", e),
+  commentReplies: (e) => ne("commentReplies", e),
+  playUrl: (e) => ne("playUrl", e),
+  danmaku: (e) => ne("danmaku", e),
+  reportProgress: (e) => ne("reportProgress", e),
+  likeVideo: (e, t) => ne("likeVideo", { bvid: e, like: t }),
+  coinVideo: (e, t = 1) => ne("coinVideo", { bvid: e, multiply: t }),
+  favVideo: (e, t) => ne("favVideo", { aid: e, fav: t }),
+  tripleVideo: (e) => ne(
     "tripleVideo",
     { bvid: e }
   ),
-  followUser: (e, i) => ae("followUser", { mid: e, follow: i }),
-  upSpace: (e) => ae("upSpace", e)
-}, gn = [
+  followUser: (e, t) => ne("followUser", { mid: e, follow: t }),
+  upSpace: (e) => ne("upSpace", e)
+}, _n = [
   "get_feed",
   "open_up_space",
   "follow_up",
@@ -204,7 +224,7 @@ const K = {
   "open_login_qr",
   "go_back",
   "player_control"
-], vn = {
+], xn = {
   id: "bilibili",
   tier: "external",
   category: "流媒体",
@@ -216,8 +236,8 @@ const K = {
   tint: "#FB7299",
   icon: {
     layers: [
-      { src: yi, depth: 0 },
-      { src: ki, depth: 1 }
+      { src: _t, depth: 0 },
+      { src: xt, depth: 1 }
     ]
   },
   i18n: {
@@ -242,12 +262,12 @@ const K = {
       category: "動画配信"
     }
   },
-  topShelf: () => Promise.resolve().then(() => qi).then((e) => e.provider),
-  entry: () => Promise.resolve().then(() => bt),
+  topShelf: () => Promise.resolve().then(() => Yt).then((e) => e.provider),
+  entry: () => Promise.resolve().then(() => Mi),
   ai: {
     summary: "哔哩哔哩 TV 原生大屏客户端：支持推荐/热门/番剧/动态/历史频道浏览、搜索、影视级详情页（一键三连/点赞/投币/收藏/评论/楼中楼/相关推荐）、UP 主空间、扫码登录以及系统播放器 DASH 4K/HDR/杜比硬解与实时弹幕控制。",
     getState: () => {
-      const e = ze.get();
+      const e = Ze.get();
       return {
         route: "unmounted",
         danmakuEnabled: e.danmakuEnabled,
@@ -261,16 +281,16 @@ const K = {
         name: "get_feed",
         description: "读取当前 B 站界面路由（browse/detail/up_space/play）、登录状态、视频详情、评论或正在播放的选集信息",
         parameters: {},
-        handler(e, i) {
-          return i.launch({ route: "browse" }), { ok: !0, launched: "browse" };
+        handler(e, t) {
+          return t.launch({ route: "browse" }), { ok: !0, launched: "browse" };
         }
       },
       {
         name: "open_up_space",
         description: "在视频详情页中进入当前 UP 主个人主页查看其投稿作品与粉丝数据",
         parameters: {},
-        handler(e, i) {
-          return i.launch({ route: "ai", command: { tool: "open_up_space" } }), { ok: !0, dispatched: "open_up_space" };
+        handler(e, t) {
+          return t.launch({ route: "ai", command: { tool: "open_up_space" } }), { ok: !0, dispatched: "open_up_space" };
         }
       },
       {
@@ -282,8 +302,8 @@ const K = {
             description: "true 为关注，false 为取消关注"
           }
         },
-        handler(e, i) {
-          return i.launch({ route: "ai", command: { tool: "follow_up", args: e } }), { ok: !0, dispatched: "follow_up" };
+        handler(e, t) {
+          return t.launch({ route: "ai", command: { tool: "follow_up", args: e } }), { ok: !0, dispatched: "follow_up" };
         }
       },
       {
@@ -297,9 +317,9 @@ const K = {
             enum: ["home", "popular", "bangumi", "dynamic", "history"]
           }
         },
-        handler(e, i) {
-          const d = String(e.tabId || "home");
-          return i.launch({ route: "browse", params: { tabId: d } }), { ok: !0, tabId: d };
+        handler(e, t) {
+          const l = String(e.tabId || "home");
+          return t.launch({ route: "browse", params: { tabId: l } }), { ok: !0, tabId: l };
         }
       },
       {
@@ -312,9 +332,9 @@ const K = {
             required: !0
           }
         },
-        handler(e, i) {
-          const d = String(e.keyword || "").trim();
-          return i.launch({ route: "search", params: { keyword: d } }), { ok: !0, keyword: d };
+        handler(e, t) {
+          const l = String(e.keyword || "").trim();
+          return t.launch({ route: "search", params: { keyword: l } }), { ok: !0, keyword: l };
         }
       },
       {
@@ -334,24 +354,24 @@ const K = {
             description: "BV 号或视频 URL"
           }
         },
-        handler(e, i) {
-          return e.id ? (i.launch({ route: "play", params: { id: String(e.id) } }), { ok: !0, id: String(e.id) }) : (i.launch({ route: "ai", command: { tool: "open_video", args: e } }), { ok: !0, dispatched: "open_video" });
+        handler(e, t) {
+          return e.id ? (t.launch({ route: "play", params: { id: String(e.id) } }), { ok: !0, id: String(e.id) }) : (t.launch({ route: "ai", command: { tool: "open_video", args: e } }), { ok: !0, dispatched: "open_video" });
         }
       },
       {
         name: "open_login_qr",
         description: "直接在应用内打开 B 站扫码登录弹窗二维码",
         parameters: {},
-        handler(e, i) {
-          return i.launch({ route: "login" }), { ok: !0, launched: "login" };
+        handler(e, t) {
+          return t.launch({ route: "login" }), { ok: !0, launched: "login" };
         }
       },
       {
         name: "go_back",
         description: "执行一次应用内返回（关闭弹窗/退出播放返回首页/回到桌面）",
         parameters: {},
-        handler(e, i) {
-          return i.exit(), { ok: !0 };
+        handler(e, t) {
+          return t.exit(), { ok: !0 };
         }
       },
       {
@@ -369,128 +389,128 @@ const K = {
             description: "当 action 为 set_quality 时的画质名称（如 1080P、4K）"
           }
         },
-        handler(e, i) {
-          return i.launch({ route: "ai", command: { tool: "player_control", args: e } }), { ok: !0, dispatched: "player_control" };
+        handler(e, t) {
+          return t.launch({ route: "ai", command: { tool: "player_control", args: e } }), { ok: !0, dispatched: "player_control" };
         }
       }
     ]
   }
-}, ci = "coraos.bili.topshelf.v1";
-function Vi(e) {
+}, bt = "coraos.bili.topshelf.v1";
+function Qt(e) {
   if (!e) return "";
-  const i = e.trim();
-  return i.startsWith("//") ? `https:${i}` : i.startsWith("http://") ? i.replace("http://", "https://") : i;
+  const t = e.trim();
+  return t.startsWith("//") ? `https:${t}` : t.startsWith("http://") ? t.replace("http://", "https://") : t;
 }
-function Ri(e) {
-  const i = Number(e || 0);
-  return !Number.isFinite(i) || i <= 0 ? "" : i >= 1e8 ? `${(i / 1e8).toFixed(1)}亿播放` : i >= 1e4 ? `${(i / 1e4).toFixed(1)}万播放` : `${i}播放`;
+function Gt(e) {
+  const t = Number(e || 0);
+  return !Number.isFinite(t) || t <= 0 ? "" : t >= 1e8 ? `${(t / 1e8).toFixed(1)}亿播放` : t >= 1e4 ? `${(t / 1e4).toFixed(1)}万播放` : `${t}播放`;
 }
-function Hi() {
+function Wt() {
   try {
-    const e = localStorage.getItem(ci);
+    const e = localStorage.getItem(bt);
     if (!e) return [];
-    const i = JSON.parse(e);
-    if (Array.isArray(i.items) && i.items.length > 0 && Date.now() - (i.ts || 0) < 900 * 1e3)
-      return i.items;
+    const t = JSON.parse(e);
+    if (Array.isArray(t.items) && t.items.length > 0 && Date.now() - (t.ts || 0) < 900 * 1e3)
+      return t.items;
   } catch {
   }
   return [];
 }
-function Ei(e) {
+function Jt(e) {
   try {
-    localStorage.setItem(ci, JSON.stringify({ ts: Date.now(), items: e }));
+    localStorage.setItem(bt, JSON.stringify({ ts: Date.now(), items: e }));
   } catch {
   }
 }
-const Ki = {
+const Zt = {
   async load() {
-    var i;
-    const e = Hi();
+    var t;
+    const e = Wt();
     if (e.length > 0)
       return { style: "carousel", items: e };
     try {
-      const d = await ri.proxyFetch({
+      const l = await pt.proxyFetch({
         url: "https://api.bilibili.com/x/web-interface/popular?ps=8&pn=1",
         headers: {
           "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
           Referer: "https://www.bilibili.com/"
         }
       });
-      if (!d.ok || !d.body) return null;
-      const k = JSON.parse(d.body);
-      if (k.code !== 0 || !Array.isArray((i = k.data) == null ? void 0 : i.list)) return null;
-      const v = k.data.list.filter((h) => h.bvid && h.title && h.pic).slice(0, 5).map((h) => {
-        var n, m, o;
-        const y = Vi(h.pic).replace(/@.*$/, ""), w = li(y), r = `https://www.bilibili.com/video/${h.bvid}`;
+      if (!l.ok || !l.body) return null;
+      const g = JSON.parse(l.body);
+      if (g.code !== 0 || !Array.isArray((t = g.data) == null ? void 0 : t.list)) return null;
+      const v = g.data.list.filter((u) => u.bvid && u.title && u.pic).slice(0, 5).map((u) => {
+        var n, p, a;
+        const S = Qt(u.pic).replace(/@.*$/, ""), w = ft(S), o = `https://www.bilibili.com/video/${u.bvid}`;
         return {
-          id: h.bvid,
-          title: h.title,
+          id: u.bvid,
+          title: u.title,
           meta: [
-            (n = h.owner) != null && n.name ? `UP · ${h.owner.name}` : "",
-            Ri((m = h.stat) == null ? void 0 : m.view),
-            ((o = h.rcmd_reason) == null ? void 0 : o.content) || ""
+            (n = u.owner) != null && n.name ? `UP · ${u.owner.name}` : "",
+            Gt((p = u.stat) == null ? void 0 : p.view),
+            ((a = u.rcmd_reason) == null ? void 0 : a.content) || ""
           ].filter(Boolean),
-          overview: h.desc || "哔哩哔哩全站热门精选",
+          overview: u.desc || "哔哩哔哩全站热门精选",
           image: w,
           actionLabel: "立即观看",
-          action: { appId: "bilibili", route: "play", params: { bvid: h.bvid, url: r, title: h.title } }
+          action: { appId: "bilibili", route: "play", params: { bvid: u.bvid, url: o, title: u.title } }
         };
       });
-      return v.length === 0 ? null : (Ei(v), { style: "carousel", items: v });
+      return v.length === 0 ? null : (Jt(v), { style: "carousel", items: v });
     } catch {
       return null;
     }
   }
-}, qi = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+}, Yt = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  provider: Ki
-}, Symbol.toStringTag, { value: "Module" })), ji = globalThis.__CORA_RUNTIME__.jsxRuntime, { Fragment: Te, jsx: t, jsxs: f } = ji, zi = globalThis.__CORA_RUNTIME__.React, {
-  Children: yn,
-  Component: kn,
-  Fragment: wn,
-  PureComponent: Sn,
-  StrictMode: In,
-  Suspense: Nn,
-  cloneElement: Cn,
-  createContext: Mn,
-  createElement: We,
-  createRef: _n,
-  forwardRef: di,
-  isValidElement: xn,
-  lazy: An,
-  memo: Pn,
-  startTransition: $n,
+  provider: Zt
+}, Symbol.toStringTag, { value: "Module" })), Dt = globalThis.__CORA_RUNTIME__.jsxRuntime, { Fragment: Ve, jsx: i, jsxs: h } = Dt, Xt = globalThis.__CORA_RUNTIME__.React, {
+  Children: An,
+  Component: Pn,
+  Fragment: $n,
+  PureComponent: Fn,
+  StrictMode: Ln,
+  Suspense: Tn,
+  cloneElement: Bn,
+  createContext: Rn,
+  createElement: et,
+  createRef: Vn,
+  forwardRef: gt,
+  isValidElement: Un,
+  lazy: Hn,
+  memo: En,
+  startTransition: Kn,
   useCallback: V,
-  useContext: Fn,
-  useDebugValue: Ln,
-  useDeferredValue: Tn,
-  useEffect: pe,
-  useId: Bn,
-  useImperativeHandle: Un,
-  useInsertionEffect: Vn,
-  useLayoutEffect: Rn,
-  useMemo: Me,
-  useReducer: Hn,
-  useRef: de,
-  useState: P,
-  useSyncExternalStore: En,
-  useTransition: Kn,
-  version: qn
-} = zi;
+  useContext: qn,
+  useDebugValue: jn,
+  useDeferredValue: zn,
+  useEffect: fe,
+  useId: On,
+  useImperativeHandle: Qn,
+  useInsertionEffect: Gn,
+  useLayoutEffect: Wn,
+  useMemo: Ne,
+  useReducer: Jn,
+  useRef: le,
+  useState: F,
+  useSyncExternalStore: Zn,
+  useTransition: Yn,
+  version: Dn
+} = Xt;
 /**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Oi = (e) => e.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase(), ui = (...e) => e.filter((i, d, k) => !!i && i.trim() !== "" && k.indexOf(i) === d).join(" ").trim();
+const ei = (e) => e.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase(), vt = (...e) => e.filter((t, l, g) => !!t && t.trim() !== "" && g.indexOf(t) === l).join(" ").trim();
 /**
  * @license lucide-react v0.468.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-var Qi = {
+var ti = {
   xmlns: "http://www.w3.org/2000/svg",
   width: 24,
   height: 24,
@@ -507,31 +527,31 @@ var Qi = {
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Gi = di(
+const ii = gt(
   ({
     color: e = "currentColor",
-    size: i = 24,
-    strokeWidth: d = 2,
-    absoluteStrokeWidth: k,
+    size: t = 24,
+    strokeWidth: l = 2,
+    absoluteStrokeWidth: g,
     className: v = "",
-    children: h,
-    iconNode: y,
+    children: u,
+    iconNode: S,
     ...w
-  }, r) => We(
+  }, o) => et(
     "svg",
     {
-      ref: r,
-      ...Qi,
-      width: i,
-      height: i,
+      ref: o,
+      ...ti,
+      width: t,
+      height: t,
       stroke: e,
-      strokeWidth: k ? Number(d) * 24 / Number(i) : d,
-      className: ui("lucide", v),
+      strokeWidth: g ? Number(l) * 24 / Number(t) : l,
+      className: vt("lucide", v),
       ...w
     },
     [
-      ...y.map(([n, m]) => We(n, m)),
-      ...Array.isArray(h) ? h : [h]
+      ...S.map(([n, p]) => et(n, p)),
+      ...Array.isArray(u) ? u : [u]
     ]
   )
 );
@@ -541,16 +561,16 @@ const Gi = di(
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ce = (e, i) => {
-  const d = di(
-    ({ className: k, ...v }, h) => We(Gi, {
-      ref: h,
-      iconNode: i,
-      className: ui(`lucide-${Oi(e)}`, k),
+const ce = (e, t) => {
+  const l = gt(
+    ({ className: g, ...v }, u) => et(ii, {
+      ref: u,
+      iconNode: t,
+      className: vt(`lucide-${ei(e)}`, g),
       ...v
     })
   );
-  return d.displayName = `${e}`, d;
+  return l.displayName = `${e}`, l;
 };
 /**
  * @license lucide-react v0.468.0 - ISC
@@ -558,7 +578,7 @@ const ce = (e, i) => {
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Re = ce("ArrowLeft", [
+const qe = ce("ArrowLeft", [
   ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
   ["path", { d: "M19 12H5", key: "x3x0zl" }]
 ]);
@@ -568,7 +588,7 @@ const Re = ce("ArrowLeft", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const pi = ce("Bookmark", [
+const yt = ce("Bookmark", [
   ["path", { d: "m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z", key: "1fy3hk" }]
 ]);
 /**
@@ -577,7 +597,7 @@ const pi = ce("Bookmark", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const mi = ce("Coins", [
+const kt = ce("Coins", [
   ["circle", { cx: "8", cy: "8", r: "6", key: "3yglwk" }],
   ["path", { d: "M18.09 10.37A6 6 0 1 1 10.34 18", key: "t5s6rm" }],
   ["path", { d: "M7 6h1v4", key: "1obek4" }],
@@ -589,7 +609,7 @@ const mi = ce("Coins", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Wi = ce("Eye", [
+const ni = ce("Eye", [
   [
     "path",
     {
@@ -605,7 +625,7 @@ const Wi = ce("Eye", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Di = ce("Flame", [
+const si = ce("Flame", [
   [
     "path",
     {
@@ -620,7 +640,7 @@ const Di = ce("Flame", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Ji = ce("Info", [
+const ri = ce("Info", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M12 16v-4", key: "1dtifu" }],
   ["path", { d: "M12 8h.01", key: "e9boi3" }]
@@ -631,7 +651,7 @@ const Ji = ce("Info", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Zi = ce("LogOut", [
+const ai = ce("LogOut", [
   ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }],
   ["polyline", { points: "16 17 21 12 16 7", key: "1gabdz" }],
   ["line", { x1: "21", x2: "9", y1: "12", y2: "12", key: "1uyos4" }]
@@ -642,7 +662,7 @@ const Zi = ce("LogOut", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Yi = ce("MessageSquareOff", [
+const oi = ce("MessageSquareOff", [
   ["path", { d: "M21 15V5a2 2 0 0 0-2-2H9", key: "43el77" }],
   ["path", { d: "m2 2 20 20", key: "1ooewy" }],
   ["path", { d: "M3.6 3.6c-.4.3-.6.8-.6 1.4v16l4-4h10", key: "pwpm4a" }]
@@ -653,7 +673,7 @@ const Yi = ce("MessageSquareOff", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const fi = ce("MessageSquare", [
+const St = ce("MessageSquare", [
   ["path", { d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z", key: "1lielz" }]
 ]);
 /**
@@ -662,7 +682,7 @@ const fi = ce("MessageSquare", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const hi = ce("Play", [
+const wt = ce("Play", [
   ["polygon", { points: "6 3 20 12 6 21 6 3", key: "1oa8hb" }]
 ]);
 /**
@@ -671,7 +691,7 @@ const hi = ce("Play", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const bi = ce("RefreshCw", [
+const Nt = ce("RefreshCw", [
   ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "v9h5vc" }],
   ["path", { d: "M21 3v5h-5", key: "1q7to0" }],
   ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "3uifl3" }],
@@ -683,7 +703,7 @@ const bi = ce("RefreshCw", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const gi = ce("Search", [
+const It = ce("Search", [
   ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }],
   ["path", { d: "m21 21-4.3-4.3", key: "1qie3q" }]
 ]);
@@ -693,7 +713,7 @@ const gi = ce("Search", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Xi = ce("ShieldCheck", [
+const li = ce("ShieldCheck", [
   [
     "path",
     {
@@ -709,7 +729,7 @@ const Xi = ce("ShieldCheck", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const et = ce("SquareSplitVertical", [
+const ci = ce("SquareSplitVertical", [
   ["path", { d: "M5 8V5c0-1 1-2 2-2h10c1 0 2 1 2 2v3", key: "1pi83i" }],
   ["path", { d: "M19 16v3c0 1-1 2-2 2H7c-1 0-2-1-2-2v-3", key: "ido5k7" }],
   ["line", { x1: "4", x2: "20", y1: "12", y2: "12", key: "1e0a9i" }]
@@ -720,7 +740,7 @@ const et = ce("SquareSplitVertical", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const De = ce("ThumbsUp", [
+const tt = ce("ThumbsUp", [
   ["path", { d: "M7 10v12", key: "1qc93n" }],
   [
     "path",
@@ -736,7 +756,7 @@ const De = ce("ThumbsUp", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ei = ce("UserCheck", [
+const at = ce("UserCheck", [
   ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
   ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }],
   ["polyline", { points: "16 11 18 13 22 9", key: "1pwet4" }]
@@ -747,7 +767,7 @@ const ei = ce("UserCheck", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const ii = ce("UserPlus", [
+const ot = ce("UserPlus", [
   ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", key: "1yyitq" }],
   ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }],
   ["line", { x1: "19", x2: "19", y1: "8", y2: "14", key: "1bvyxn" }],
@@ -759,7 +779,7 @@ const ii = ce("UserPlus", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const it = ce("User", [
+const di = ce("User", [
   ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
   ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
 ]);
@@ -769,7 +789,7 @@ const it = ce("User", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const Je = ce("Zap", [
+const it = ce("Zap", [
   [
     "path",
     {
@@ -777,1243 +797,1287 @@ const Je = ce("Zap", [
       key: "1xq2db"
     }
   ]
-]), tt = [
+]), ui = [
   { id: "home", label: "精选推荐" },
   { id: "popular", label: "热门" },
   { id: "bangumi", label: "番剧影视" },
   { id: "dynamic", label: "关注动态" },
   { id: "history", label: "观看历史" }
-], nt = ({
+], mi = ({
   activeTab: e,
-  onTabChange: i,
-  user: d,
-  heroItems: k,
+  onTabChange: t,
+  user: l,
+  heroItems: g,
   shelves: v,
-  gridItems: h,
-  loading: y,
+  gridItems: u,
+  loading: S,
   needLogin: w,
-  hasMorePopular: r,
+  hasMorePopular: o,
   onRefresh: n,
-  onLoadMorePopular: m,
-  onOpenSearch: o,
+  onLoadMorePopular: p,
+  onOpenSearch: a,
   onOpenLogin: $,
   onOpenDetail: Q,
-  onPlayDirectly: c
+  onPlayDirectly: C
 }) => {
-  var F;
-  const [q, R] = P(0), [j, J] = P(""), T = k.length > 0 ? k : [], x = T[q % Math.max(1, T.length)] || null, re = Me(() => {
-    var Z;
-    const N = j || (x == null ? void 0 : x.backdrop) || (x == null ? void 0 : x.cover) || ((Z = h[0]) == null ? void 0 : Z.backdrop) || "";
-    return he(N);
-  }, [j, x, h]), ie = (e === "home" || e === "bangumi") && x !== null;
-  return /* @__PURE__ */ f("div", { className: "bili-screen bili-browse-screen", children: [
-    /* @__PURE__ */ f("div", { className: "bili-backdrop-stage", "aria-hidden": "true", children: [
-      re && /* @__PURE__ */ t("img", { className: "bili-backdrop-img", src: re, alt: "" }),
-      /* @__PURE__ */ t("div", { className: "bili-backdrop-scrim" }),
-      /* @__PURE__ */ t("div", { className: "bili-pink-glow" })
+  var B;
+  const [U, E] = F(0), [r, j] = F("");
+  fe(() => {
+    E(0), j("");
+  }, [e]);
+  const R = g.length > 0 ? g : [], P = R[U % Math.max(1, R.length)] || null, ae = Ne(() => {
+    var z;
+    const _ = r || (P == null ? void 0 : P.backdrop) || (P == null ? void 0 : P.cover) || ((z = u[0]) == null ? void 0 : z.backdrop) || "";
+    return ve(_);
+  }, [r, P, u]), ee = (e === "home" || e === "bangumi") && P !== null;
+  return /* @__PURE__ */ h("div", { className: "bili-screen bili-browse-screen", children: [
+    /* @__PURE__ */ h("div", { className: "bili-backdrop-stage", "aria-hidden": "true", children: [
+      ae && /* @__PURE__ */ i("img", { className: "bili-backdrop-img", src: ae, alt: "" }),
+      /* @__PURE__ */ i("div", { className: "bili-backdrop-scrim" }),
+      /* @__PURE__ */ i("div", { className: "bili-pink-glow" })
     ] }),
-    /* @__PURE__ */ f("header", { className: "bili-header", children: [
-      /* @__PURE__ */ f("div", { className: "bili-brand", children: [
-        /* @__PURE__ */ t("span", { className: "bili-brand-badge", children: "B" }),
-        /* @__PURE__ */ t("span", { className: "t-callout bili-brand-name", children: "哔哩哔哩" })
+    /* @__PURE__ */ h("header", { className: "bili-header", children: [
+      /* @__PURE__ */ h("div", { className: "bili-brand", children: [
+        /* @__PURE__ */ i("span", { className: "bili-brand-badge", children: "B" }),
+        /* @__PURE__ */ i("span", { className: "t-callout bili-brand-name", children: "哔哩哔哩" })
       ] }),
-      /* @__PURE__ */ t("div", { className: "bili-nav-pill glass-thin", children: /* @__PURE__ */ t(je, { id: "bili-main-tabs", items: tt, value: e, onChange: i, variant: "pill" }) }),
-      /* @__PURE__ */ f(ye, { id: "bili-header-tools", className: "bili-header-tools", children: [
-        /* @__PURE__ */ t(W, { variant: "glass", icon: /* @__PURE__ */ t(bi, {}), aiLabel: "刷新频道", onSelect: n }),
-        /* @__PURE__ */ t(W, { variant: "glass", icon: /* @__PURE__ */ t(gi, {}), aiLabel: "搜索视频", onSelect: o, children: "搜索" }),
-        /* @__PURE__ */ t(
+      /* @__PURE__ */ i("div", { className: "bili-nav-pill glass-thin", children: /* @__PURE__ */ i(Je, { id: "bili-main-tabs", items: ui, value: e, onChange: t, variant: "pill" }) }),
+      /* @__PURE__ */ h(ke, { id: "bili-header-tools", className: "bili-header-tools", children: [
+        /* @__PURE__ */ i(W, { variant: "glass", icon: /* @__PURE__ */ i(Nt, {}), aiLabel: "刷新频道", onSelect: n }),
+        /* @__PURE__ */ i(W, { variant: "glass", icon: /* @__PURE__ */ i(It, {}), aiLabel: "搜索视频", onSelect: a, children: "搜索" }),
+        /* @__PURE__ */ i(
           W,
           {
-            variant: d.loggedIn ? "glass" : "solid",
-            icon: d.loggedIn && d.avatar ? /* @__PURE__ */ t("img", { className: "bili-mini-avatar", src: he(d.avatar), alt: "" }) : /* @__PURE__ */ t(it, {}),
-            aiLabel: d.loggedIn ? d.name || "账号" : "扫码登录",
+            variant: l.loggedIn ? "glass" : "solid",
+            icon: l.loggedIn && l.avatar ? /* @__PURE__ */ i("img", { className: "bili-mini-avatar", src: ve(l.avatar), alt: "" }) : /* @__PURE__ */ i(di, {}),
+            aiLabel: l.loggedIn ? l.name || "账号" : "扫码登录",
             onSelect: $,
-            children: d.loggedIn ? d.name || "已登录" : "登录"
+            children: l.loggedIn ? l.name || "已登录" : "登录"
           }
         )
       ] })
     ] }),
-    /* @__PURE__ */ f(Ze, { className: "bili-browse-scroll", maskTop: !0, children: [
-      ie && x && /* @__PURE__ */ t("section", { className: "bili-hero-stage", children: /* @__PURE__ */ f("div", { className: "bili-hero-content", children: [
-        /* @__PURE__ */ f("div", { className: "bili-hero-eyebrow t-footnote", children: [
-          /* @__PURE__ */ t("span", { className: "bili-pill is-pink", children: x.eyebrow || "哔哩哔哩精选" }),
-          (F = x.badges) == null ? void 0 : F.map((N) => /* @__PURE__ */ t("span", { className: "bili-pill", children: N }, N))
+    /* @__PURE__ */ h(nt, { className: "bili-browse-scroll", maskTop: !0, children: [
+      ee && P && /* @__PURE__ */ i("section", { className: "bili-hero-stage", children: /* @__PURE__ */ h("div", { className: "bili-hero-content", children: [
+        /* @__PURE__ */ h("div", { className: "bili-hero-eyebrow t-footnote", children: [
+          /* @__PURE__ */ i("span", { className: "bili-pill is-pink", children: P.eyebrow || "哔哩哔哩精选" }),
+          (B = P.badges) == null ? void 0 : B.map((_) => /* @__PURE__ */ i("span", { className: "bili-pill", children: _ }, _))
         ] }),
-        /* @__PURE__ */ t("h1", { className: "t-title2 bili-hero-title", children: x.title }),
-        /* @__PURE__ */ t("p", { className: "t-body bili-hero-desc", children: [x.author ? `UP · ${x.author}` : "", x.stat, x.duration, x.desc].filter(Boolean).join(" · ") }),
-        /* @__PURE__ */ f(ye, { id: "bili-hero-actions", className: "bili-hero-actions", children: [
-          /* @__PURE__ */ t(W, { variant: "solid", size: "lg", icon: /* @__PURE__ */ t(hi, {}), autoFocus: !0, onSelect: () => c(x), children: "立即播放" }),
-          /* @__PURE__ */ t(W, { variant: "glass", size: "lg", icon: /* @__PURE__ */ t(Ji, {}), onSelect: () => Q(x), children: "视频详情" }),
-          T.length > 1 && /* @__PURE__ */ f(
+        /* @__PURE__ */ i("h1", { className: "t-title2 bili-hero-title", children: P.title }),
+        /* @__PURE__ */ i("p", { className: "t-body bili-hero-desc", children: [P.author ? `UP · ${P.author}` : "", P.stat, P.duration, P.desc].filter(Boolean).join(" · ") }),
+        /* @__PURE__ */ h(ke, { id: "bili-hero-actions", className: "bili-hero-actions", children: [
+          /* @__PURE__ */ i(W, { variant: "solid", size: "lg", icon: /* @__PURE__ */ i(wt, {}), autoFocus: !0, onSelect: () => C(P), children: "立即播放" }),
+          /* @__PURE__ */ i(W, { variant: "glass", size: "lg", icon: /* @__PURE__ */ i(ri, {}), onSelect: () => Q(P), children: "视频详情" }),
+          R.length > 1 && /* @__PURE__ */ h(
             W,
             {
               variant: "glass",
               size: "md",
-              onSelect: () => R((N) => (N + 1) % T.length),
+              onSelect: () => E((_) => (_ + 1) % R.length),
               children: [
                 "下一条 (",
-                q % T.length + 1,
+                U % R.length + 1,
                 "/",
-                T.length,
+                R.length,
                 ")"
               ]
             }
           )
         ] })
       ] }) }),
-      /* @__PURE__ */ t("div", { className: `bili-content-body ${ie ? "has-hero" : "no-hero"}`, children: y && v.length === 0 && h.length === 0 ? /* @__PURE__ */ t("div", { className: "bili-loading-box t-callout", children: "正在加载哔哩哔哩精选内容…" }) : w ? /* @__PURE__ */ f("div", { className: "bili-login-prompt", children: [
-        /* @__PURE__ */ t("div", { className: "t-title3", children: e === "dynamic" ? "登录后同步 UP 主更新动态" : "登录后同步多端观看历史" }),
-        /* @__PURE__ */ t("p", { className: "t-body bili-secondary", children: "使用手机哔哩哔哩 App 扫码授权，即可同步个人关注动态、历史断点续播与 4K 高码率视频流。" }),
-        /* @__PURE__ */ t(ye, { id: "bili-empty-login", className: "bili-center-actions", children: /* @__PURE__ */ t(W, { variant: "solid", size: "lg", autoFocus: !0, onSelect: $, children: "扫码登录哔哩哔哩" }) })
-      ] }) : e === "home" || e === "bangumi" ? /* @__PURE__ */ t("div", { className: "bili-shelves-stack", children: v.map((N, Z) => /* @__PURE__ */ t(Ge, { id: `bili-shelf-${e}-${N.id}`, title: N.title, children: N.items.map((H, Y) => /* @__PURE__ */ t(
-        He,
+      /* @__PURE__ */ i("div", { className: `bili-content-body ${ee ? "has-hero" : "no-hero"}`, children: S && v.length === 0 && u.length === 0 ? /* @__PURE__ */ i("div", { className: "bili-loading-box t-callout", children: "正在加载哔哩哔哩精选内容…" }) : w ? /* @__PURE__ */ h("div", { className: "bili-login-prompt", children: [
+        /* @__PURE__ */ i("div", { className: "t-title3", children: e === "dynamic" ? "登录后同步 UP 主更新动态" : "登录后同步多端观看历史" }),
+        /* @__PURE__ */ i("p", { className: "t-body bili-secondary", children: "使用手机哔哩哔哩 App 扫码授权，即可同步个人关注动态、历史断点续播与 4K 高码率视频流。" }),
+        /* @__PURE__ */ i(ke, { id: "bili-empty-login", className: "bili-center-actions", children: /* @__PURE__ */ i(W, { variant: "solid", size: "lg", autoFocus: !0, onSelect: $, children: "扫码登录哔哩哔哩" }) })
+      ] }) : e === "home" || e === "bangumi" ? /* @__PURE__ */ i("div", { className: "bili-shelves-stack", children: v.map((_, z) => /* @__PURE__ */ i(Xe, { id: `bili-shelf-${e}-${_.id}`, title: _.title, children: _.items.map((G, Z) => /* @__PURE__ */ i(
+        je,
         {
-          aspect: N.cardAspect === "2:3" || H.cardAspect === "2:3" ? "poster" : "landscape",
-          image: he(H.cover),
-          title: H.title,
-          subtitle: [H.subtitle, H.stat].filter(Boolean).join(" · "),
-          badge: H.topBadge || H.duration,
-          autoFocus: !ie && Z === 0 && Y === 0,
-          onFocus: () => J(H.backdrop || H.cover),
-          onSelect: () => Q(H)
+          aspect: _.cardAspect === "2:3" || G.cardAspect === "2:3" ? "poster" : "landscape",
+          image: ve(G.cover),
+          title: G.title,
+          subtitle: [G.subtitle, G.stat].filter(Boolean).join(" · "),
+          badge: G.topBadge || G.duration,
+          autoFocus: !ee && z === 0 && Z === 0,
+          onFocus: () => j(G.backdrop || G.cover),
+          onSelect: () => Q(G)
         },
-        H.id || `${N.id}-${Y}`
-      )) }, N.id)) }) : h.length > 0 ? /* @__PURE__ */ f(Te, { children: [
-        /* @__PURE__ */ t("div", { className: "bili-grid-head", children: /* @__PURE__ */ t("h2", { className: "t-headline", children: e === "popular" ? "全站热门综合" : e === "dynamic" ? "关注动态更新" : "继续观看 · 历史记录" }) }),
-        /* @__PURE__ */ t(Ye, { id: `bili-grid-${e}`, columns: 4, children: h.map((N, Z) => /* @__PURE__ */ t(
-          He,
+        G.id || `${_.id}-${Z}`
+      )) }, _.id)) }) : u.length > 0 ? /* @__PURE__ */ h(Ve, { children: [
+        /* @__PURE__ */ i("div", { className: "bili-grid-head", children: /* @__PURE__ */ i("h2", { className: "t-headline", children: e === "popular" ? "全站热门综合" : e === "dynamic" ? "关注动态更新" : "继续观看 · 历史记录" }) }),
+        /* @__PURE__ */ i(st, { id: `bili-grid-${e}`, columns: 4, children: u.map((_, z) => /* @__PURE__ */ i(
+          je,
           {
             aspect: "landscape",
-            image: he(N.cover),
-            title: N.title,
-            subtitle: [N.author, N.stat].filter(Boolean).join(" · "),
-            badge: N.topBadge || N.duration,
-            progress: N.progressSec && N.durationSec ? Math.min(1, N.progressSec / Math.max(1, N.durationSec)) : void 0,
-            autoFocus: Z === 0,
-            onFocus: () => J(N.backdrop || N.cover),
-            onSelect: () => Q(N)
+            image: ve(_.cover),
+            title: _.title,
+            subtitle: [_.author, _.stat].filter(Boolean).join(" · "),
+            badge: _.topBadge || _.duration,
+            progress: _.progressSec && _.durationSec ? Math.min(1, _.progressSec / Math.max(1, _.durationSec)) : void 0,
+            autoFocus: z === 0,
+            onFocus: () => j(_.backdrop || _.cover),
+            onSelect: () => Q(_)
           },
-          N.id || `grid-${Z}`
+          _.id || `grid-${z}`
         )) }),
-        e === "popular" && r && /* @__PURE__ */ t(ye, { id: "bili-popular-more", className: "bili-center-actions", children: /* @__PURE__ */ t(W, { variant: "glass", onSelect: m, children: y ? "加载中…" : "加载更多热门视频" }) })
-      ] }) : /* @__PURE__ */ t("div", { className: "bili-empty-state t-body", children: "暂无内容，按刷新重试" }) })
+        e === "popular" && o && /* @__PURE__ */ i(ke, { id: "bili-popular-more", className: "bili-center-actions", children: /* @__PURE__ */ i(W, { variant: "glass", onSelect: p, children: S ? "加载中…" : "加载更多热门视频" }) })
+      ] }) : /* @__PURE__ */ i("div", { className: "bili-empty-state t-body", children: "暂无内容，按刷新重试" }) })
     ] })
   ] });
-}, at = [
+}, pi = [
   { id: "totalrank", label: "综合排序" },
   { id: "click", label: "最多播放" },
   { id: "pubdate", label: "最新发布" },
   { id: "dm", label: "最多弹幕" }
-], st = ({ open: e, initialKeyword: i = "", onClose: d, onSelectVideo: k }) => {
-  const [v, h] = P(i), [y, w] = P("totalrank"), [r, n] = P([]), [m, o] = P(!1), [$, Q] = P(""), [c, q] = P(1), [R, j] = P(!1), J = V(
-    async (x, re, ie = 1, F = !1) => {
-      const N = x.trim();
-      if (N) {
-        o(!0);
+], fi = ({ open: e, initialKeyword: t = "", onClose: l, onSelectVideo: g }) => {
+  const [v, u] = F(t), [S, w] = F("totalrank"), [o, n] = F([]), [p, a] = F(!1), [$, Q] = F(""), [C, U] = F(1), [E, r] = F(!1), j = V(
+    async (P, ae, ee = 1, B = !1) => {
+      const _ = P.trim();
+      if (_) {
+        a(!0);
         try {
-          const Z = await K.searchVideos(N, ie, re), H = Z.items || [];
-          Q(N), q(ie), j(ie < Number(Z.numPages || 1) && H.length > 0), n((Y) => {
-            if (!F) return H;
-            const E = new Set(Y.map((oe) => oe.id));
-            return [...Y, ...H.filter((oe) => !E.has(oe.id))];
+          const z = await q.searchVideos(_, ee, ae), G = z.items || [];
+          Q(_), U(ee), r(ee < Number(z.numPages || 1) && G.length > 0), n((Z) => {
+            if (!B) return G;
+            const H = new Set(Z.map((re) => re.id));
+            return [...Z, ...G.filter((re) => !H.has(re.id))];
           });
         } finally {
-          o(!1);
+          a(!1);
         }
       }
     },
     []
   );
-  return pe(() => {
-    e && i && i.trim() && i.trim() !== $ && (h(i.trim()), J(i.trim(), y, 1, !1));
-  }, [e, i, y, J, $]), /* @__PURE__ */ f(
-    Xe,
+  return fe(() => {
+    e && t && t.trim() && t.trim() !== $ && (u(t.trim()), j(t.trim(), S, 1, !1));
+  }, [e, t, S, j, $]), /* @__PURE__ */ h(
+    rt,
     {
       id: "bili-search",
       open: e,
-      onClose: d,
+      onClose: l,
       title: "搜索哔哩哔哩",
       subtitle: "选中输入框后可用手机遥控器直接输入，或使用外接键盘搜索",
       size: "tall",
       children: [
-        /* @__PURE__ */ f("div", { className: "bili-search-bar-row", children: [
-          /* @__PURE__ */ t(
-            Mi,
+        /* @__PURE__ */ h("div", { className: "bili-search-bar-row", children: [
+          /* @__PURE__ */ i(
+            Tt,
             {
               id: "bili-search-input",
               value: v,
-              onChange: h,
-              onSubmit: (x) => void J(x, y, 1, !1),
+              onChange: u,
+              onSubmit: (P) => void j(P, S, 1, !1),
               placeholder: "搜索视频标题、BV 号或 UP 主…",
-              icon: /* @__PURE__ */ t(gi, {}),
+              icon: /* @__PURE__ */ i(It, {}),
               wide: !0,
               autoFocus: !0,
               aiLabel: "搜索 B 站视频"
             }
           ),
-          /* @__PURE__ */ t(W, { variant: "solid", onSelect: () => void J(v, y, 1, !1), children: "搜索" })
+          /* @__PURE__ */ i(W, { variant: "solid", onSelect: () => void j(v, S, 1, !1), children: "搜索" })
         ] }),
-        /* @__PURE__ */ t("div", { className: "bili-search-orders", children: /* @__PURE__ */ t(je, { id: "bili-search-order", items: at, value: y, onChange: (x) => {
-          w(x), v.trim() && J(v, x, 1, !1);
+        /* @__PURE__ */ i("div", { className: "bili-search-orders", children: /* @__PURE__ */ i(Je, { id: "bili-search-order", items: pi, value: S, onChange: (P) => {
+          w(P), v.trim() && j(v, P, 1, !1);
         }, variant: "pill" }) }),
-        m && r.length === 0 ? /* @__PURE__ */ t("div", { className: "bili-empty-state t-body", children: "正在检索全站视频…" }) : r.length > 0 ? /* @__PURE__ */ f(Te, { children: [
-          /* @__PURE__ */ t(Ye, { id: "bili-search-grid", columns: 4, children: r.map((x) => /* @__PURE__ */ t(
-            He,
+        p && o.length === 0 ? /* @__PURE__ */ i("div", { className: "bili-empty-state t-body", children: "正在检索全站视频…" }) : o.length > 0 ? /* @__PURE__ */ h(Ve, { children: [
+          /* @__PURE__ */ i(st, { id: "bili-search-grid", columns: 4, children: o.map((P) => /* @__PURE__ */ i(
+            je,
             {
               aspect: "landscape",
-              image: he(x.cover),
-              title: x.title,
-              subtitle: [x.author, x.stat, x.duration].filter(Boolean).join(" · "),
-              badge: x.duration || x.topBadge,
+              image: ve(P.cover),
+              title: P.title,
+              subtitle: [P.author, P.stat, P.duration].filter(Boolean).join(" · "),
+              badge: P.duration || P.topBadge,
               onSelect: () => {
-                d(), k(x);
+                l(), g(P);
               }
             },
-            x.id
+            P.id
           )) }),
-          R && /* @__PURE__ */ t(ye, { id: "bili-search-more", className: "bili-center-actions", children: /* @__PURE__ */ t(W, { variant: "glass", onSelect: () => void J($, y, c + 1, !0), children: m ? "加载中…" : "加载更多搜索结果" }) })
-        ] }) : $ ? /* @__PURE__ */ f("div", { className: "bili-empty-state t-body", children: [
+          E && /* @__PURE__ */ i(ke, { id: "bili-search-more", className: "bili-center-actions", children: /* @__PURE__ */ i(W, { variant: "glass", onSelect: () => void j($, S, C + 1, !0), children: p ? "加载中…" : "加载更多搜索结果" }) })
+        ] }) : $ ? /* @__PURE__ */ h("div", { className: "bili-empty-state t-body", children: [
           "未找到与 “",
           $,
           "” 相关的视频"
-        ] }) : /* @__PURE__ */ t("div", { className: "bili-empty-state t-caption bili-secondary", children: "试试搜索 “黑神话”、“4K HDR 演示”、“纪录片” 或你喜欢的 UP 主名称" })
+        ] }) : /* @__PURE__ */ i("div", { className: "bili-empty-state t-caption bili-secondary", children: "试试搜索 “黑神话”、“4K HDR 演示”、“纪录片” 或你喜欢的 UP 主名称" })
       ]
     }
   );
-}, ot = ({ open: e, user: i, onClose: d, onAuthChanged: k }) => {
-  const { toast: v } = Ee(), [h, y] = P(""), [w, r] = P(""), [n, m] = P("请使用哔哩哔哩手机客户端扫描二维码"), [o, $] = P(!1), Q = de(null), c = V(() => {
+}, hi = ({ open: e, user: t, onClose: l, onAuthChanged: g }) => {
+  const { toast: v } = ze(), [u, S] = F(""), [w, o] = F(""), [n, p] = F("请使用哔哩哔哩手机客户端扫描二维码"), [a, $] = F(!1), Q = le(null), C = V(() => {
     Q.current !== null && (clearInterval(Q.current), Q.current = null);
-  }, []), q = V(async () => {
-    c(), $(!0), m("正在生成登录二维码…");
+  }, []), U = V(async () => {
+    C(), $(!0), p("正在生成登录二维码…");
     try {
-      const j = await K.qrGenerate();
-      if (!j.ok || !j.url || !j.qrcodeKey) {
-        m(j.error || "生成二维码失败，请重试"), y(""), r("");
+      const r = await q.qrGenerate();
+      if (!r.ok || !r.url || !r.qrcodeKey) {
+        p(r.error || "生成二维码失败，请重试"), S(""), o("");
         return;
       }
-      y(j.url), r(j.qrcodeKey), m("等待手机哔哩哔哩 App 扫码确认…");
+      S(r.url), o(r.qrcodeKey), p("等待手机哔哩哔哩 App 扫码确认…");
     } finally {
       $(!1);
     }
-  }, [c]);
-  pe(() => {
+  }, [C]);
+  fe(() => {
     if (!e) {
-      c();
+      C();
       return;
     }
-    return i.loggedIn || q(), c;
-  }, [e, i.loggedIn, q, c]), pe(() => {
-    if (!(!e || i.loggedIn || !w))
-      return c(), Q.current = setInterval(async () => {
-        const j = await K.qrPoll(w);
-        if (!(!j.ok && j.code === -1))
-          if (j.code === 0) {
-            c();
-            const J = j.profile || await K.userProfile();
-            k(J.loggedIn ? J : { loggedIn: !0, name: "B站用户" }), v("哔哩哔哩账号登录成功"), d();
-          } else j.code === 86090 ? m("已扫码，请在手机上点击确认登录") : j.code === 86038 && (m("二维码已过期，请点击刷新二维码"), c());
-      }, 2e3), c;
-  }, [e, i.loggedIn, w, c, k, d, v]);
-  const R = V(async () => {
-    await K.logout(), k({ loggedIn: !1 }), v("已退出哔哩哔哩登录");
-  }, [k, v]);
-  return /* @__PURE__ */ t(
-    Xe,
+    return t.loggedIn || U(), C;
+  }, [e, t.loggedIn, U, C]), fe(() => {
+    if (!(!e || t.loggedIn || !w))
+      return C(), Q.current = setInterval(async () => {
+        const r = await q.qrPoll(w);
+        if (!(!r.ok && r.code === -1))
+          if (r.code === 0) {
+            C();
+            const j = r.profile || await q.userProfile();
+            g(j.loggedIn ? j : { loggedIn: !0, name: "B站用户" }), v("哔哩哔哩账号登录成功"), l();
+          } else r.code === 86090 ? p("已扫码，请在手机上点击确认登录") : r.code === 86038 && (p("二维码已过期，请点击刷新二维码"), C());
+      }, 2e3), C;
+  }, [e, t.loggedIn, w, C, g, l, v]);
+  const E = V(async () => {
+    await q.logout(), g({ loggedIn: !1 }), v("已退出哔哩哔哩登录");
+  }, [g, v]);
+  return /* @__PURE__ */ i(
+    rt,
     {
       id: "bili-login",
       open: e,
-      onClose: d,
-      title: i.loggedIn ? "哔哩哔哩账号" : "扫码登录哔哩哔哩",
-      subtitle: i.loggedIn ? "已同步登录态与高画质权限" : "解锁 4K / HDR / 杜比视界、关注动态与一键三连",
+      onClose: l,
+      title: t.loggedIn ? "哔哩哔哩账号" : "扫码登录哔哩哔哩",
+      subtitle: t.loggedIn ? "已同步登录态与高画质权限" : "解锁 4K / HDR / 杜比视界、关注动态与一键三连",
       size: "auto",
-      children: i.loggedIn ? /* @__PURE__ */ f("div", { className: "bili-login-logged", children: [
-        /* @__PURE__ */ f("div", { className: "bili-login-profile", children: [
-          i.avatar ? /* @__PURE__ */ t("img", { className: "bili-login-avatar", src: he(i.avatar), alt: i.name || "用户" }) : /* @__PURE__ */ t("div", { className: "bili-login-avatar is-placeholder" }),
-          /* @__PURE__ */ f("div", { className: "bili-login-meta", children: [
-            /* @__PURE__ */ t("div", { className: "t-title3", children: i.name || "哔哩哔哩用户" }),
-            /* @__PURE__ */ f("div", { className: "bili-login-badges", children: [
-              i.vipLabel && /* @__PURE__ */ t("span", { className: "bili-pill is-pink t-footnote", children: i.vipLabel }),
-              /* @__PURE__ */ f("span", { className: "bili-pill t-footnote", children: [
-                /* @__PURE__ */ t(Xi, { className: "bili-inline-icon" }),
+      children: t.loggedIn ? /* @__PURE__ */ h("div", { className: "bili-login-logged", children: [
+        /* @__PURE__ */ h("div", { className: "bili-login-profile", children: [
+          t.avatar ? /* @__PURE__ */ i("img", { className: "bili-login-avatar", src: ve(t.avatar), alt: t.name || "用户" }) : /* @__PURE__ */ i("div", { className: "bili-login-avatar is-placeholder" }),
+          /* @__PURE__ */ h("div", { className: "bili-login-meta", children: [
+            /* @__PURE__ */ i("div", { className: "t-title3", children: t.name || "哔哩哔哩用户" }),
+            /* @__PURE__ */ h("div", { className: "bili-login-badges", children: [
+              t.vipLabel && /* @__PURE__ */ i("span", { className: "bili-pill is-pink t-footnote", children: t.vipLabel }),
+              /* @__PURE__ */ h("span", { className: "bili-pill t-footnote", children: [
+                /* @__PURE__ */ i(li, { className: "bili-inline-icon" }),
                 " UID ",
-                i.mid || "已验证"
+                t.mid || "已验证"
               ] })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ f(ye, { id: "bili-login-actions", className: "bili-sheet-actions", children: [
-          /* @__PURE__ */ t(W, { variant: "glass", icon: /* @__PURE__ */ t(Zi, {}), onSelect: () => void R(), children: "退出当前账号" }),
-          /* @__PURE__ */ t(W, { variant: "solid", autoFocus: !0, onSelect: d, children: "完成" })
+        /* @__PURE__ */ h(ke, { id: "bili-login-actions", className: "bili-sheet-actions", children: [
+          /* @__PURE__ */ i(W, { variant: "glass", icon: /* @__PURE__ */ i(ai, {}), onSelect: () => void E(), children: "退出当前账号" }),
+          /* @__PURE__ */ i(W, { variant: "solid", autoFocus: !0, onSelect: l, children: "完成" })
         ] })
-      ] }) : /* @__PURE__ */ f("div", { className: "bili-qr-stage", children: [
-        /* @__PURE__ */ t("div", { className: "bili-qr-box", children: h ? /* @__PURE__ */ t(Li, { value: h, size: 240, bgColor: "#ffffff", fgColor: "#0b0b0f" }) : /* @__PURE__ */ t("div", { className: "bili-qr-placeholder t-caption", children: o ? "生成中…" : "暂无二维码" }) }),
-        /* @__PURE__ */ f("div", { className: "bili-qr-copy", children: [
-          /* @__PURE__ */ t("div", { className: "t-callout", children: n }),
-          /* @__PURE__ */ t("p", { className: "t-caption bili-secondary", children: "打开手机「哔哩哔哩」App，点击右上角扫一扫即可完成大屏安全授权。" }),
-          /* @__PURE__ */ f(ye, { id: "bili-qr-actions", className: "bili-sheet-actions", children: [
-            /* @__PURE__ */ t(W, { variant: "solid", icon: /* @__PURE__ */ t(bi, {}), autoFocus: !0, onSelect: () => void q(), children: "刷新二维码" }),
-            /* @__PURE__ */ t(W, { variant: "glass", onSelect: d, children: "稍后再说" })
+      ] }) : /* @__PURE__ */ h("div", { className: "bili-qr-stage", children: [
+        /* @__PURE__ */ i("div", { className: "bili-qr-box", children: u ? /* @__PURE__ */ i(Kt, { value: u, size: 240, bgColor: "#ffffff", fgColor: "#0b0b0f" }) : /* @__PURE__ */ i("div", { className: "bili-qr-placeholder t-caption", children: a ? "生成中…" : "暂无二维码" }) }),
+        /* @__PURE__ */ h("div", { className: "bili-qr-copy", children: [
+          /* @__PURE__ */ i("div", { className: "t-callout", children: n }),
+          /* @__PURE__ */ i("p", { className: "t-caption bili-secondary", children: "打开手机「哔哩哔哩」App，点击右上角扫一扫即可完成大屏安全授权。" }),
+          /* @__PURE__ */ h(ke, { id: "bili-qr-actions", className: "bili-sheet-actions", children: [
+            /* @__PURE__ */ i(W, { variant: "solid", icon: /* @__PURE__ */ i(Nt, {}), autoFocus: !0, onSelect: () => void U(), children: "刷新二维码" }),
+            /* @__PURE__ */ i(W, { variant: "glass", onSelect: l, children: "稍后再说" })
           ] })
         ] })
       ] })
     }
   );
-}, rt = [
+}, bi = [
   { id: "3", label: "热门评论" },
   { id: "2", label: "最新评论" }
-], lt = ({
+], gi = ({
   detailRecord: e,
-  onBack: i,
-  onPlay: d,
-  onOpenRelated: k,
+  onBack: t,
+  onPlay: l,
+  onOpenRelated: g,
   onOpenUpSpace: v,
-  onRequireLogin: h,
-  onPatchDetail: y
+  onRequireLogin: u,
+  onPatchDetail: S
 }) => {
-  var X, D, G;
-  const { toast: w } = Ee(), r = e.detail, n = r == null ? void 0 : r.video, m = r == null ? void 0 : r.owner, o = r == null ? void 0 : r.relation, [$, Q] = P("3"), [c, q] = P(!1), [R, j] = P(null), [J, T] = P([]), [x, re] = P(1), [ie, F] = P(!1), [N, Z] = P(!1);
-  pe(() => {
-    var l;
-    (l = r == null ? void 0 : r.commentCursor) != null && l.mode && Q(r.commentCursor.mode === 2 ? "2" : "3");
-  }, [(X = r == null ? void 0 : r.video) == null ? void 0 : X.bvid, (D = r == null ? void 0 : r.commentCursor) == null ? void 0 : D.mode]);
-  const H = V(async () => {
+  var Se, pe, Y;
+  const { toast: w } = ze(), o = e.detail, n = o == null ? void 0 : o.video, p = o == null ? void 0 : o.owner, a = o == null ? void 0 : o.relation, [$, Q] = F("3"), [C, U] = F(!1), [E, r] = F(null), [j, R] = F([]), [P, ae] = F(1), [ee, B] = F(!1), [_, z] = F(!1);
+  fe(() => {
+    var d;
+    (d = o == null ? void 0 : o.commentCursor) != null && d.mode && Q(o.commentCursor.mode === 2 ? "2" : "3");
+  }, [(Se = o == null ? void 0 : o.video) == null ? void 0 : Se.bvid, (pe = o == null ? void 0 : o.commentCursor) == null ? void 0 : pe.mode]);
+  const G = V(async () => {
     if (!(n != null && n.bvid)) return;
-    const l = !(o != null && o.liked), M = await K.likeVideo(n.bvid, l);
-    if (M.needLogin) {
-      h();
+    const d = !(a != null && a.liked), I = await q.likeVideo(n.bvid, d);
+    if (I.needLogin) {
+      u();
       return;
     }
-    M.ok ? (y((A) => ({
-      ...A,
-      relation: { ...A.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, liked: l }
-    })), w(l ? "已点赞支持 UP 主" : "已取消点赞")) : w(M.error || "点赞失败");
-  }, [n == null ? void 0 : n.bvid, o == null ? void 0 : o.liked, h, y, w]), Y = V(async () => {
+    I.ok ? (S((N) => ({
+      ...N,
+      relation: { ...N.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, liked: d }
+    })), w(d ? "已点赞支持 UP 主" : "已取消点赞")) : w(I.error || "点赞失败");
+  }, [n == null ? void 0 : n.bvid, a == null ? void 0 : a.liked, u, S, w]), Z = V(async () => {
     if (!(n != null && n.bvid)) return;
-    const l = await K.coinVideo(n.bvid, 1);
-    if (l.needLogin) {
-      h();
+    const d = await q.coinVideo(n.bvid, 1);
+    if (d.needLogin) {
+      u();
       return;
     }
-    l.ok ? (y((M) => {
-      var A;
+    d.ok ? (S((I) => {
+      var N;
       return {
-        ...M,
+        ...I,
         relation: {
-          ...M.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 },
-          coinCount: Math.min(2, (((A = M.relation) == null ? void 0 : A.coinCount) || 0) + 1)
+          ...I.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 },
+          coinCount: Math.min(2, (((N = I.relation) == null ? void 0 : N.coinCount) || 0) + 1)
         }
       };
-    }), w("投币成功 +1")) : w(l.error || "投币失败");
-  }, [n == null ? void 0 : n.bvid, h, y, w]), E = V(async () => {
+    }), w("投币成功 +1")) : w(d.error || "投币失败");
+  }, [n == null ? void 0 : n.bvid, u, S, w]), H = V(async () => {
     if (!(n != null && n.aid)) return;
-    const l = !(o != null && o.favorited), M = await K.favVideo(n.aid, l);
-    if (M.needLogin) {
-      h();
+    const d = !(a != null && a.favorited), I = await q.favVideo(n.aid, d);
+    if (I.needLogin) {
+      u();
       return;
     }
-    M.ok ? (y((A) => ({
-      ...A,
-      relation: { ...A.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, favorited: l }
-    })), w(l ? "已加入默认收藏夹" : "已取消收藏")) : w(M.error || "收藏失败");
-  }, [n == null ? void 0 : n.aid, o == null ? void 0 : o.favorited, h, y, w]), oe = V(async () => {
+    I.ok ? (S((N) => ({
+      ...N,
+      relation: { ...N.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, favorited: d }
+    })), w(d ? "已加入默认收藏夹" : "已取消收藏")) : w(I.error || "收藏失败");
+  }, [n == null ? void 0 : n.aid, a == null ? void 0 : a.favorited, u, S, w]), re = V(async () => {
     if (!(n != null && n.bvid)) return;
-    const l = await K.tripleVideo(n.bvid);
-    if (l.needLogin) {
-      h();
+    const d = await q.tripleVideo(n.bvid);
+    if (d.needLogin) {
+      u();
       return;
     }
-    l.ok ? (y((M) => {
-      var A;
+    d.ok ? (S((I) => {
+      var N;
       return {
-        ...M,
+        ...I,
         relation: {
-          ...M.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 },
+          ...I.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 },
           liked: !0,
-          coinCount: Math.max(2, ((A = M.relation) == null ? void 0 : A.coinCount) || 0),
+          coinCount: Math.max(2, ((N = I.relation) == null ? void 0 : N.coinCount) || 0),
           favorited: !0
         }
       };
-    }), w("⚡ 一键三连成功！")) : w(l.error || "一键三连失败");
-  }, [n == null ? void 0 : n.bvid, h, y, w]), be = V(async () => {
-    if (!(m != null && m.mid)) return;
-    const l = !(o != null && o.following), M = await K.followUser(m.mid, l);
-    if (M.needLogin) {
-      h();
+    }), w("⚡ 一键三连成功！")) : w(d.error || "一键三连失败");
+  }, [n == null ? void 0 : n.bvid, u, S, w]), ye = V(async () => {
+    if (!(p != null && p.mid)) return;
+    const d = !(a != null && a.following), I = await q.followUser(p.mid, d);
+    if (I.needLogin) {
+      u();
       return;
     }
-    M.ok ? (y((A) => ({
-      ...A,
-      relation: { ...A.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, following: l },
-      owner: A.owner ? { ...A.owner, following: l } : A.owner
-    })), w(l ? `已关注 ${m.name}` : `已取消关注 ${m.name}`)) : w(M.error || "操作失败");
-  }, [m == null ? void 0 : m.mid, m == null ? void 0 : m.name, o == null ? void 0 : o.following, h, y, w]), S = V(
-    async (l) => {
+    I.ok ? (S((N) => ({
+      ...N,
+      relation: { ...N.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, following: d },
+      owner: N.owner ? { ...N.owner, following: d } : N.owner
+    })), w(d ? `已关注 ${p.name}` : `已取消关注 ${p.name}`)) : w(I.error || "操作失败");
+  }, [p == null ? void 0 : p.mid, p == null ? void 0 : p.name, a == null ? void 0 : a.following, u, S, w]), Me = V(
+    async (d) => {
       if (!(n != null && n.aid)) return;
-      const M = l === "2" ? 2 : 3;
-      Q(l), q(!0);
+      const I = d === "2" ? 2 : 3;
+      Q(d), U(!0);
       try {
-        const A = await K.videoComments({ oid: n.aid, mode: M, page: 1 });
-        A.ok && y((U) => ({
-          ...U,
-          comments: A.comments,
-          totalComments: A.totalCount,
+        const N = await q.videoComments({ oid: n.aid, mode: I, page: 1 });
+        N.ok && S((we) => ({
+          ...we,
+          comments: N.comments,
+          totalComments: N.totalCount,
           commentCursor: {
-            hasMore: A.hasMore,
-            nextOffset: A.nextOffset,
-            nextPage: A.nextPage,
-            sessionId: A.sessionId,
-            mode: M
+            hasMore: N.hasMore,
+            nextOffset: N.nextOffset,
+            nextPage: N.nextPage,
+            sessionId: N.sessionId,
+            mode: I
           }
         }));
       } finally {
-        q(!1);
+        U(!1);
       }
     },
-    [n == null ? void 0 : n.aid, y]
-  ), B = V(async () => {
-    var l;
-    if (!(!(n != null && n.aid) || !((l = r == null ? void 0 : r.commentCursor) != null && l.hasMore) || c)) {
-      q(!0);
+    [n == null ? void 0 : n.aid, S]
+  ), _e = V(async () => {
+    var d;
+    if (!(!(n != null && n.aid) || !((d = o == null ? void 0 : o.commentCursor) != null && d.hasMore) || C)) {
+      U(!0);
       try {
-        const M = r.commentCursor, A = await K.videoComments({
+        const I = o.commentCursor, N = await q.videoComments({
           oid: n.aid,
-          mode: M.mode,
-          page: M.nextPage,
-          nextOffset: M.nextOffset,
-          sessionId: M.sessionId
+          mode: I.mode,
+          page: I.nextPage,
+          nextOffset: I.nextOffset,
+          sessionId: I.sessionId
         });
-        A.ok && y((U) => {
-          const Ie = U.comments || [], Ne = new Set(Ie.map((ke) => ke.id));
+        N.ok && S((we) => {
+          const he = we.comments || [], Le = new Set(he.map((J) => J.id));
           return {
-            ...U,
-            comments: [...Ie, ...A.comments.filter((ke) => !Ne.has(ke.id))],
-            totalComments: A.totalCount || U.totalComments,
+            ...we,
+            comments: [...he, ...N.comments.filter((J) => !Le.has(J.id))],
+            totalComments: N.totalCount || we.totalComments,
             commentCursor: {
-              hasMore: A.hasMore,
-              nextOffset: A.nextOffset,
-              nextPage: A.nextPage,
-              sessionId: A.sessionId,
-              mode: M.mode
+              hasMore: N.hasMore,
+              nextOffset: N.nextOffset,
+              nextPage: N.nextPage,
+              sessionId: N.sessionId,
+              mode: I.mode
             }
           };
         });
       } finally {
-        q(!1);
+        U(!1);
       }
     }
-  }, [n == null ? void 0 : n.aid, r == null ? void 0 : r.commentCursor, c, y]), b = V(
-    async (l) => {
-      var M;
-      if (j(l), T(l.subReplies || []), re(1), F(l.subCount > (((M = l.subReplies) == null ? void 0 : M.length) || 0)), !(!(n != null && n.aid) || !l.id)) {
-        Z(!0);
+  }, [n == null ? void 0 : n.aid, o == null ? void 0 : o.commentCursor, C, S]), y = V(
+    async (d) => {
+      var I;
+      if (r(d), R(d.subReplies || []), ae(1), B(d.subCount > (((I = d.subReplies) == null ? void 0 : I.length) || 0)), !(!(n != null && n.aid) || !d.id)) {
+        z(!0);
         try {
-          const A = await K.commentReplies({ oid: n.aid, rpid: l.id, page: 1 });
-          A.ok && (T(A.replies), F(A.hasMore));
+          const N = await q.commentReplies({ oid: n.aid, rpid: d.id, page: 1 });
+          N.ok && (R(N.replies), B(N.hasMore));
         } finally {
-          Z(!1);
+          z(!1);
         }
       }
     },
     [n == null ? void 0 : n.aid]
-  ), le = V(async () => {
-    if (!(n != null && n.aid) || !(R != null && R.id) || !ie || N) return;
-    const l = x + 1;
-    Z(!0);
+  ), T = V(async () => {
+    if (!(n != null && n.aid) || !(E != null && E.id) || !ee || _) return;
+    const d = P + 1;
+    z(!0);
     try {
-      const M = await K.commentReplies({ oid: n.aid, rpid: R.id, page: l });
-      M.ok && (re(l), F(M.hasMore), T((A) => {
-        const U = new Set(A.map((Ie) => Ie.id));
-        return [...A, ...M.replies.filter((Ie) => !U.has(Ie.id))];
+      const I = await q.commentReplies({ oid: n.aid, rpid: E.id, page: d });
+      I.ok && (ae(d), B(I.hasMore), R((N) => {
+        const we = new Set(N.map((he) => he.id));
+        return [...N, ...I.replies.filter((he) => !we.has(he.id))];
       }));
     } finally {
-      Z(!1);
+      z(!1);
     }
-  }, [n == null ? void 0 : n.aid, R == null ? void 0 : R.id, ie, N, x]);
+  }, [n == null ? void 0 : n.aid, E == null ? void 0 : E.id, ee, _, P]);
   if (e.loading && !n)
-    return /* @__PURE__ */ f("div", { className: "bili-screen bili-detail-screen", children: [
-      /* @__PURE__ */ t("div", { className: "bili-detail-topbar", children: /* @__PURE__ */ t(W, { variant: "glass", icon: /* @__PURE__ */ t(Re, {}), autoFocus: !0, onSelect: i, children: "返回" }) }),
-      /* @__PURE__ */ t("div", { className: "bili-loading-box t-callout", children: "正在加载视频详情…" })
+    return /* @__PURE__ */ h("div", { className: "bili-screen bili-detail-screen", children: [
+      /* @__PURE__ */ i("div", { className: "bili-detail-topbar", children: /* @__PURE__ */ i(W, { variant: "glass", icon: /* @__PURE__ */ i(qe, {}), autoFocus: !0, onSelect: t, children: "返回" }) }),
+      /* @__PURE__ */ i("div", { className: "bili-loading-box t-callout", children: "正在加载视频详情…" })
     ] });
-  if (!r || !r.ok || !n)
-    return /* @__PURE__ */ f("div", { className: "bili-screen bili-detail-screen", children: [
-      /* @__PURE__ */ t("div", { className: "bili-detail-topbar", children: /* @__PURE__ */ t(W, { variant: "glass", icon: /* @__PURE__ */ t(Re, {}), autoFocus: !0, onSelect: i, children: "返回" }) }),
-      /* @__PURE__ */ t("div", { className: "bili-empty-state t-callout", children: e.error || (r == null ? void 0 : r.error) || "获取视频详情失败" })
+  if (!o || !o.ok || !n)
+    return /* @__PURE__ */ h("div", { className: "bili-screen bili-detail-screen", children: [
+      /* @__PURE__ */ i("div", { className: "bili-detail-topbar", children: /* @__PURE__ */ i(W, { variant: "glass", icon: /* @__PURE__ */ i(qe, {}), autoFocus: !0, onSelect: t, children: "返回" }) }),
+      /* @__PURE__ */ i("div", { className: "bili-empty-state t-callout", children: e.error || (o == null ? void 0 : o.error) || "获取视频详情失败" })
     ] });
-  const _e = he(n.backdrop || n.cover), ue = n.parts, Se = Array.isArray(r.episodes) && r.episodes.length > 0 ? r.episodes : Array.isArray(ue) ? ue.map((l, M) => ({
-    id: `p${l.page ?? M + 1}-${l.cid ?? M}`,
-    bvid: n.bvid,
-    aid: n.aid,
-    cid: l.cid,
-    page: l.page ?? M + 1,
-    title: l.title || `P${l.page ?? M + 1}`,
-    duration: l.duration,
-    url: n.bvid ? `https://www.bilibili.com/video/${n.bvid}?p=${l.page ?? M + 1}` : n.url
-  })) : [], ge = Array.isArray(r.related) ? r.related : [], me = Array.isArray(r.comments) ? r.comments : [], ee = n.stat, xe = Array.isArray(n.tags) ? n.tags : [];
-  return /* @__PURE__ */ f("div", { className: "bili-screen bili-detail-screen", children: [
-    /* @__PURE__ */ f("div", { className: "bili-backdrop-stage", "aria-hidden": "true", children: [
-      _e && /* @__PURE__ */ t("img", { className: "bili-backdrop-img is-detail", src: _e, alt: "" }),
-      /* @__PURE__ */ t("div", { className: "bili-backdrop-scrim is-detail" })
+  const f = ve(n.backdrop || n.cover), te = ht(o), xe = Array.isArray(o.related) ? o.related : [], ge = Array.isArray(o.comments) ? o.comments : [], me = n.stat, oe = Array.isArray(n.tags) ? n.tags : [];
+  return /* @__PURE__ */ h("div", { className: "bili-screen bili-detail-screen", children: [
+    /* @__PURE__ */ h("div", { className: "bili-backdrop-stage", "aria-hidden": "true", children: [
+      f && /* @__PURE__ */ i("img", { className: "bili-backdrop-img is-detail", src: f, alt: "" }),
+      /* @__PURE__ */ i("div", { className: "bili-backdrop-scrim is-detail" })
     ] }),
-    /* @__PURE__ */ f(Ze, { className: "bili-detail-scroll", maskTop: !0, children: [
-      /* @__PURE__ */ f("div", { className: "bili-detail-topbar", children: [
-        /* @__PURE__ */ t(W, { variant: "glass", icon: /* @__PURE__ */ t(Re, {}), onSelect: i, children: "返回" }),
-        /* @__PURE__ */ f("div", { className: "bili-detail-pills", children: [
-          n.tname && /* @__PURE__ */ t("span", { className: "bili-pill is-pink t-footnote", children: n.tname }),
-          n.rating && /* @__PURE__ */ t("span", { className: "bili-pill is-gold t-footnote", children: n.rating }),
-          n.onlineTotal && /* @__PURE__ */ f("span", { className: "bili-pill t-footnote", children: [
-            /* @__PURE__ */ t(Wi, { className: "bili-inline-icon" }),
+    /* @__PURE__ */ h(nt, { className: "bili-detail-scroll", maskTop: !0, children: [
+      /* @__PURE__ */ h("div", { className: "bili-detail-topbar", children: [
+        /* @__PURE__ */ i(W, { variant: "glass", icon: /* @__PURE__ */ i(qe, {}), onSelect: t, children: "返回" }),
+        /* @__PURE__ */ h("div", { className: "bili-detail-pills", children: [
+          n.tname && /* @__PURE__ */ i("span", { className: "bili-pill is-pink t-footnote", children: n.tname }),
+          n.rating && /* @__PURE__ */ i("span", { className: "bili-pill is-gold t-footnote", children: n.rating }),
+          n.onlineTotal && /* @__PURE__ */ h("span", { className: "bili-pill t-footnote", children: [
+            /* @__PURE__ */ i(ni, { className: "bili-inline-icon" }),
             " ",
             n.onlineTotal,
             " 人正在看"
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ t("section", { className: "bili-detail-hero", children: /* @__PURE__ */ f("div", { className: "bili-detail-info", children: [
-        /* @__PURE__ */ t("h1", { className: "t-title2 bili-detail-title", children: n.title }),
-        /* @__PURE__ */ f("div", { className: "bili-stat-strip t-caption", children: [
-          ee && /* @__PURE__ */ f(Te, { children: [
-            /* @__PURE__ */ f("span", { children: [
-              fe(ee.view ?? 0),
+      /* @__PURE__ */ i("section", { className: "bili-detail-hero", children: /* @__PURE__ */ h("div", { className: "bili-detail-info", children: [
+        /* @__PURE__ */ i("h1", { className: "t-title2 bili-detail-title", children: n.title }),
+        /* @__PURE__ */ h("div", { className: "bili-stat-strip t-caption", children: [
+          me && /* @__PURE__ */ h(Ve, { children: [
+            /* @__PURE__ */ h("span", { children: [
+              be(me.view ?? 0),
               " 播放"
             ] }),
-            /* @__PURE__ */ f("span", { children: [
-              fe(ee.danmaku ?? 0),
+            /* @__PURE__ */ h("span", { children: [
+              be(me.danmaku ?? 0),
               " 弹幕"
             ] }),
-            /* @__PURE__ */ f("span", { children: [
-              fe(ee.like ?? 0),
+            /* @__PURE__ */ h("span", { children: [
+              be(me.like ?? 0),
               " 点赞"
             ] }),
-            /* @__PURE__ */ f("span", { children: [
-              fe(ee.coin ?? 0),
+            /* @__PURE__ */ h("span", { children: [
+              be(me.coin ?? 0),
               " 投币"
             ] }),
-            /* @__PURE__ */ f("span", { children: [
-              fe(ee.favorite ?? 0),
+            /* @__PURE__ */ h("span", { children: [
+              be(me.favorite ?? 0),
               " 收藏"
             ] })
           ] }),
-          n.duration && /* @__PURE__ */ f("span", { children: [
+          n.duration && /* @__PURE__ */ h("span", { children: [
             "时长 ",
             n.duration
           ] }),
-          (n.pubdate ?? 0) > 0 && /* @__PURE__ */ t("span", { children: Ti(n.pubdate) })
+          (n.pubdate ?? 0) > 0 && /* @__PURE__ */ i("span", { children: jt(n.pubdate) })
         ] }),
-        n.desc && /* @__PURE__ */ t("p", { className: "t-body bili-detail-desc", children: n.desc }),
-        xe.length > 0 && /* @__PURE__ */ t("div", { className: "bili-tag-row", children: xe.map((l) => /* @__PURE__ */ f("span", { className: "bili-tag-chip t-footnote", children: [
+        n.desc && /* @__PURE__ */ i("p", { className: "t-body bili-detail-desc", children: n.desc }),
+        oe.length > 0 && /* @__PURE__ */ i("div", { className: "bili-tag-row", children: oe.map((d) => /* @__PURE__ */ h("span", { className: "bili-tag-chip t-footnote", children: [
           "#",
-          l
-        ] }, l)) }),
-        m && /* @__PURE__ */ f("div", { className: "bili-up-row", children: [
-          /* @__PURE__ */ t(
-            Qe,
+          d
+        ] }, d)) }),
+        p && /* @__PURE__ */ h("div", { className: "bili-up-row", children: [
+          /* @__PURE__ */ i(
+            De,
             {
               variant: "glass",
               padding: "sm",
               className: "bili-up-card",
-              aiLabel: `进入 ${m.name} 的主页`,
-              onSelect: () => m.mid > 0 && v(m.mid, m.name),
-              children: /* @__PURE__ */ f("div", { className: "bili-up-card-inner", children: [
-                m.avatar ? /* @__PURE__ */ t("img", { className: "bili-up-avatar", src: he(m.avatar), alt: m.name }) : /* @__PURE__ */ t("div", { className: "bili-up-avatar is-placeholder" }),
-                /* @__PURE__ */ f("div", { className: "bili-up-text", children: [
-                  /* @__PURE__ */ f("div", { className: "t-callout bili-up-name", children: [
-                    m.name,
-                    m.level ? /* @__PURE__ */ f("span", { className: "bili-lv-badge t-footnote", children: [
+              aiLabel: `进入 ${p.name} 的主页`,
+              onSelect: () => p.mid > 0 && v(p.mid, p.name),
+              children: /* @__PURE__ */ h("div", { className: "bili-up-card-inner", children: [
+                p.avatar ? /* @__PURE__ */ i("img", { className: "bili-up-avatar", src: ve(p.avatar), alt: p.name }) : /* @__PURE__ */ i("div", { className: "bili-up-avatar is-placeholder" }),
+                /* @__PURE__ */ h("div", { className: "bili-up-text", children: [
+                  /* @__PURE__ */ h("div", { className: "t-callout bili-up-name", children: [
+                    p.name,
+                    p.level ? /* @__PURE__ */ h("span", { className: "bili-lv-badge t-footnote", children: [
                       "LV",
-                      m.level
+                      p.level
                     ] }) : null
                   ] }),
-                  /* @__PURE__ */ t("div", { className: "t-footnote bili-secondary", children: [
-                    m.fans ? `${fe(m.fans)} 粉丝` : "",
-                    m.archiveCount ? `${m.archiveCount} 投稿` : "",
-                    m.officialTitle || ""
+                  /* @__PURE__ */ i("div", { className: "t-footnote bili-secondary", children: [
+                    p.fans ? `${be(p.fans)} 粉丝` : "",
+                    p.archiveCount ? `${p.archiveCount} 投稿` : "",
+                    p.officialTitle || ""
                   ].filter(Boolean).join(" · ") })
                 ] })
               ] })
             }
           ),
-          m.mid > 0 && /* @__PURE__ */ t(
+          p.mid > 0 && /* @__PURE__ */ i(
             W,
             {
-              variant: o != null && o.following ? "glass" : "solid",
-              icon: o != null && o.following ? /* @__PURE__ */ t(ei, {}) : /* @__PURE__ */ t(ii, {}),
-              onSelect: () => void be(),
-              children: o != null && o.following ? "已关注" : "关注 UP 主"
+              variant: a != null && a.following ? "glass" : "solid",
+              icon: a != null && a.following ? /* @__PURE__ */ i(at, {}) : /* @__PURE__ */ i(ot, {}),
+              onSelect: () => void ye(),
+              children: a != null && a.following ? "已关注" : "关注 UP 主"
             }
           )
         ] }),
-        /* @__PURE__ */ f(ye, { id: "bili-detail-cta", className: "bili-detail-cta", children: [
-          /* @__PURE__ */ t(W, { variant: "solid", size: "lg", icon: /* @__PURE__ */ t(hi, {}), autoFocus: !0, onSelect: () => d(r), children: "立即播放" }),
-          r.kind === "ugc" && /* @__PURE__ */ f(Te, { children: [
-            /* @__PURE__ */ t(
+        /* @__PURE__ */ h(ke, { id: "bili-detail-cta", className: "bili-detail-cta", children: [
+          /* @__PURE__ */ i(W, { variant: "solid", size: "lg", icon: /* @__PURE__ */ i(wt, {}), autoFocus: !0, onSelect: () => l(o), children: "立即播放" }),
+          o.kind === "ugc" && /* @__PURE__ */ h(Ve, { children: [
+            /* @__PURE__ */ i(
               W,
               {
                 variant: "glass",
                 size: "lg",
-                active: !!(o != null && o.liked && ((o == null ? void 0 : o.coinCount) || 0) > 0 && (o != null && o.favorited)),
-                icon: /* @__PURE__ */ t(Je, {}),
-                onSelect: () => void oe(),
+                active: !!(a != null && a.liked && ((a == null ? void 0 : a.coinCount) || 0) > 0 && (a != null && a.favorited)),
+                icon: /* @__PURE__ */ i(it, {}),
+                onSelect: () => void re(),
                 children: "一键三连"
               }
             ),
-            /* @__PURE__ */ t(
+            /* @__PURE__ */ i(
               W,
               {
                 variant: "glass",
-                active: !!(o != null && o.liked),
-                icon: /* @__PURE__ */ t(De, {}),
+                active: !!(a != null && a.liked),
+                icon: /* @__PURE__ */ i(tt, {}),
+                onSelect: () => void G(),
+                children: a != null && a.liked ? "已点赞" : "点赞"
+              }
+            ),
+            /* @__PURE__ */ i(
+              W,
+              {
+                variant: "glass",
+                active: ((a == null ? void 0 : a.coinCount) || 0) > 0,
+                icon: /* @__PURE__ */ i(kt, {}),
+                onSelect: () => void Z(),
+                children: ((a == null ? void 0 : a.coinCount) || 0) > 0 ? `已投 ${a == null ? void 0 : a.coinCount} 币` : "投币"
+              }
+            ),
+            /* @__PURE__ */ i(
+              W,
+              {
+                variant: "glass",
+                active: !!(a != null && a.favorited),
+                icon: /* @__PURE__ */ i(yt, {}),
                 onSelect: () => void H(),
-                children: o != null && o.liked ? "已点赞" : "点赞"
-              }
-            ),
-            /* @__PURE__ */ t(
-              W,
-              {
-                variant: "glass",
-                active: ((o == null ? void 0 : o.coinCount) || 0) > 0,
-                icon: /* @__PURE__ */ t(mi, {}),
-                onSelect: () => void Y(),
-                children: ((o == null ? void 0 : o.coinCount) || 0) > 0 ? `已投 ${o == null ? void 0 : o.coinCount} 币` : "投币"
-              }
-            ),
-            /* @__PURE__ */ t(
-              W,
-              {
-                variant: "glass",
-                active: !!(o != null && o.favorited),
-                icon: /* @__PURE__ */ t(pi, {}),
-                onSelect: () => void E(),
-                children: o != null && o.favorited ? "已收藏" : "收藏"
+                children: a != null && a.favorited ? "已收藏" : "收藏"
               }
             )
           ] })
         ] })
       ] }) }),
-      Se.length > 0 && /* @__PURE__ */ t(Ge, { id: "bili-detail-episodes", title: `选集 / 分P（共 ${Se.length} 集）`, children: Se.map((l) => /* @__PURE__ */ f(
-        Qe,
+      te.length > 0 && /* @__PURE__ */ i(Xe, { id: "bili-detail-episodes", title: `选集 / 分P（共 ${te.length} 集）`, children: te.map((d) => /* @__PURE__ */ h(
+        De,
         {
           variant: "surface",
-          active: !!l.active,
+          active: !!d.active,
           className: "bili-ep-card",
-          aiLabel: l.title,
-          onSelect: () => d(r, l),
+          aiLabel: d.title,
+          onSelect: () => l(o, d),
           children: [
-            /* @__PURE__ */ t("div", { className: "bili-ep-badge t-footnote", children: l.badge || l.duration }),
-            /* @__PURE__ */ t("div", { className: "t-caption bili-ep-title", children: l.title })
+            /* @__PURE__ */ i("div", { className: "bili-ep-badge t-footnote", children: d.badge || d.duration }),
+            /* @__PURE__ */ i("div", { className: "t-caption bili-ep-title", children: d.title })
           ]
         },
-        l.id
+        d.id
       )) }),
-      ge.length > 0 && /* @__PURE__ */ t(Ge, { id: "bili-detail-related", title: "相关推荐", children: ge.map((l) => /* @__PURE__ */ t(
-        He,
+      xe.length > 0 && /* @__PURE__ */ i(Xe, { id: "bili-detail-related", title: "相关推荐", children: xe.map((d) => /* @__PURE__ */ i(
+        je,
         {
           aspect: "landscape",
-          image: he(l.cover),
-          title: l.title,
-          subtitle: [l.author, l.view ? `${fe(l.view)}播放` : ""].filter(Boolean).join(" · "),
-          badge: l.duration,
-          onSelect: () => k(l)
+          image: ve(d.cover),
+          title: d.title,
+          subtitle: [d.author, d.view ? `${be(d.view)}播放` : ""].filter(Boolean).join(" · "),
+          badge: d.duration,
+          onSelect: () => g(d)
         },
-        l.id
+        d.id
       )) }),
-      /* @__PURE__ */ f("section", { className: "bili-comments-section", children: [
-        /* @__PURE__ */ f("div", { className: "bili-comments-head", children: [
-          /* @__PURE__ */ f("h2", { className: "t-headline", children: [
-            /* @__PURE__ */ t(fi, { className: "bili-inline-icon" }),
+      /* @__PURE__ */ h("section", { className: "bili-comments-section", children: [
+        /* @__PURE__ */ h("div", { className: "bili-comments-head", children: [
+          /* @__PURE__ */ h("h2", { className: "t-headline", children: [
+            /* @__PURE__ */ i(St, { className: "bili-inline-icon" }),
             " 评论区（",
-            fe(r.totalComments || me.length),
+            be(o.totalComments || ge.length),
             "）"
           ] }),
-          /* @__PURE__ */ t(
-            je,
+          /* @__PURE__ */ i(
+            Je,
             {
               id: "bili-comment-sort",
-              items: rt,
+              items: bi,
               value: $,
-              onChange: (l) => void S(l),
+              onChange: (d) => void Me(d),
               variant: "pill"
             }
           )
         ] }),
-        me.length > 0 ? /* @__PURE__ */ f(Te, { children: [
-          /* @__PURE__ */ t(ye, { id: "bili-comments-grid", className: "bili-comments-grid", children: me.map((l) => /* @__PURE__ */ f(
-            Qe,
+        ge.length > 0 ? /* @__PURE__ */ h(Ve, { children: [
+          /* @__PURE__ */ i(ke, { id: "bili-comments-grid", className: "bili-comments-grid", children: ge.map((d) => /* @__PURE__ */ h(
+            De,
             {
               variant: "surface",
               className: "bili-comment-card",
-              aiLabel: `${l.user}: ${l.message}`,
-              onSelect: () => void b(l),
+              aiLabel: `${d.user}: ${d.message}`,
+              onSelect: () => void y(d),
               children: [
-                /* @__PURE__ */ f("div", { className: "bili-comment-top", children: [
-                  l.avatar ? /* @__PURE__ */ t("img", { className: "bili-comment-avatar", src: he(l.avatar), alt: l.user }) : /* @__PURE__ */ t("div", { className: "bili-comment-avatar is-placeholder" }),
-                  /* @__PURE__ */ t("span", { className: "t-caption bili-comment-user", children: l.user }),
-                  l.isTop && /* @__PURE__ */ t("span", { className: "bili-pill is-pink t-footnote", children: "置顶" }),
-                  l.upLiked && /* @__PURE__ */ t("span", { className: "bili-pill is-gold t-footnote", children: "UP觉得很赞" }),
-                  /* @__PURE__ */ f("span", { className: "t-footnote bili-secondary bili-comment-likes", children: [
-                    /* @__PURE__ */ t(Di, { className: "bili-inline-icon" }),
+                /* @__PURE__ */ h("div", { className: "bili-comment-top", children: [
+                  d.avatar ? /* @__PURE__ */ i("img", { className: "bili-comment-avatar", src: ve(d.avatar), alt: d.user }) : /* @__PURE__ */ i("div", { className: "bili-comment-avatar is-placeholder" }),
+                  /* @__PURE__ */ i("span", { className: "t-caption bili-comment-user", children: d.user }),
+                  d.isTop && /* @__PURE__ */ i("span", { className: "bili-pill is-pink t-footnote", children: "置顶" }),
+                  d.upLiked && /* @__PURE__ */ i("span", { className: "bili-pill is-gold t-footnote", children: "UP觉得很赞" }),
+                  /* @__PURE__ */ h("span", { className: "t-footnote bili-secondary bili-comment-likes", children: [
+                    /* @__PURE__ */ i(si, { className: "bili-inline-icon" }),
                     " ",
-                    fe(l.likeCount)
+                    be(d.likeCount)
                   ] })
                 ] }),
-                /* @__PURE__ */ t("p", { className: "t-body bili-comment-msg", children: l.message }),
-                /* @__PURE__ */ f("div", { className: "t-footnote bili-secondary bili-comment-foot", children: [
-                  /* @__PURE__ */ t("span", { children: l.subCount > 0 ? `查看 ${l.subCount} 条回复` : "查看完整评论" }),
-                  l.location && /* @__PURE__ */ f("span", { children: [
+                /* @__PURE__ */ i("p", { className: "t-body bili-comment-msg", children: d.message }),
+                /* @__PURE__ */ h("div", { className: "t-footnote bili-secondary bili-comment-foot", children: [
+                  /* @__PURE__ */ i("span", { children: d.subCount > 0 ? `查看 ${d.subCount} 条回复` : "查看完整评论" }),
+                  d.location && /* @__PURE__ */ h("span", { children: [
                     "IP属地：",
-                    l.location
+                    d.location
                   ] })
                 ] })
               ]
             },
-            l.id
+            d.id
           )) }),
-          ((G = r.commentCursor) == null ? void 0 : G.hasMore) && /* @__PURE__ */ t(ye, { id: "bili-comments-more", className: "bili-center-actions", children: /* @__PURE__ */ t(W, { variant: "glass", onSelect: () => void B(), children: c ? "加载评论中…" : "加载更多评论" }) })
-        ] }) : /* @__PURE__ */ t("div", { className: "bili-empty-state t-caption bili-secondary", children: r.loggedIn ? "暂无评论" : "扫码登录后可查看更多精彩评论与楼中楼" })
+          ((Y = o.commentCursor) == null ? void 0 : Y.hasMore) && /* @__PURE__ */ i(ke, { id: "bili-comments-more", className: "bili-center-actions", children: /* @__PURE__ */ i(W, { variant: "glass", onSelect: () => void _e(), children: C ? "加载评论中…" : "加载更多评论" }) })
+        ] }) : /* @__PURE__ */ i("div", { className: "bili-empty-state t-caption bili-secondary", children: o.loggedIn ? "暂无评论" : "扫码登录后可查看更多精彩评论与楼中楼" })
       ] })
     ] }),
-    /* @__PURE__ */ t(
-      Xe,
+    /* @__PURE__ */ i(
+      rt,
       {
         id: "bili-comment-replies",
-        open: R !== null,
-        onClose: () => j(null),
-        title: R ? `${R.user} 的评论` : "评论详情",
-        subtitle: R ? `${fe(R.likeCount)} 赞 · ${R.subCount} 条回复` : void 0,
+        open: E !== null,
+        onClose: () => r(null),
+        title: E ? `${E.user} 的评论` : "评论详情",
+        subtitle: E ? `${be(E.likeCount)} 赞 · ${E.subCount} 条回复` : void 0,
         size: "tall",
-        children: R && /* @__PURE__ */ f("div", { className: "bili-reply-sheet", children: [
-          /* @__PURE__ */ t("div", { className: "bili-reply-root", children: /* @__PURE__ */ t("p", { className: "t-callout", children: R.message }) }),
-          /* @__PURE__ */ t("div", { className: "bili-reply-list", children: J.map((l, M) => /* @__PURE__ */ f("div", { className: "bili-reply-item", children: [
-            /* @__PURE__ */ f("div", { className: "bili-reply-head", children: [
-              l.avatar && /* @__PURE__ */ t("img", { className: "bili-comment-avatar", src: he(l.avatar), alt: l.user }),
-              /* @__PURE__ */ t("span", { className: "t-caption bili-comment-user", children: l.user }),
-              /* @__PURE__ */ f("span", { className: "t-footnote bili-secondary", children: [
-                fe(l.likeCount),
+        children: E && /* @__PURE__ */ h("div", { className: "bili-reply-sheet", children: [
+          /* @__PURE__ */ i("div", { className: "bili-reply-root", children: /* @__PURE__ */ i("p", { className: "t-callout", children: E.message }) }),
+          /* @__PURE__ */ i("div", { className: "bili-reply-list", children: j.map((d, I) => /* @__PURE__ */ h("div", { className: "bili-reply-item", children: [
+            /* @__PURE__ */ h("div", { className: "bili-reply-head", children: [
+              d.avatar && /* @__PURE__ */ i("img", { className: "bili-comment-avatar", src: ve(d.avatar), alt: d.user }),
+              /* @__PURE__ */ i("span", { className: "t-caption bili-comment-user", children: d.user }),
+              /* @__PURE__ */ h("span", { className: "t-footnote bili-secondary", children: [
+                be(d.likeCount),
                 " 赞"
               ] })
             ] }),
-            /* @__PURE__ */ t("p", { className: "t-body bili-reply-msg", children: l.message })
-          ] }, l.id || `sr-${M}`)) }),
-          ie && /* @__PURE__ */ t(ye, { id: "bili-subreply-more", className: "bili-center-actions", children: /* @__PURE__ */ t(W, { variant: "glass", autoFocus: !0, onSelect: () => void le(), children: N ? "加载回复中…" : "加载更多楼中楼回复" }) })
+            /* @__PURE__ */ i("p", { className: "t-body bili-reply-msg", children: d.message })
+          ] }, d.id || `sr-${I}`)) }),
+          ee && /* @__PURE__ */ i(ke, { id: "bili-subreply-more", className: "bili-center-actions", children: /* @__PURE__ */ i(W, { variant: "glass", autoFocus: !0, onSelect: () => void T(), children: _ ? "加载回复中…" : "加载更多楼中楼回复" }) })
         ] })
       }
     )
   ] });
-}, ct = [
+}, vi = [
   { id: "pubdate", label: "最新发布" },
   { id: "click", label: "最多播放" }
-], dt = ({
+], yi = ({
   mid: e,
-  name: i,
-  onBack: d,
-  onSelectVideo: k,
+  name: t,
+  onBack: l,
+  onSelectVideo: g,
   onFollowSynced: v,
-  onRequireLogin: h
+  onRequireLogin: u
 }) => {
-  var ie;
-  const { toast: y } = Ee(), [w, r] = P("pubdate"), [n, m] = P(null), [o, $] = P([]), [Q, c] = P(1), [q, R] = P(!1), [j, J] = P(!0), T = V(
-    async (F, N, Z) => {
-      J(!0);
+  var ee;
+  const { toast: S } = ze(), [w, o] = F("pubdate"), [n, p] = F(null), [a, $] = F([]), [Q, C] = F(1), [U, E] = F(!1), [r, j] = F(!0), R = V(
+    async (B, _, z) => {
+      j(!0);
       try {
-        const H = await K.upSpace({ mid: e, name: i, order: F, page: N });
-        if (H.ok) {
-          H.profile && m(H.profile);
-          const Y = H.videos || [];
-          c(N), R(!!H.hasMore), $((E) => {
-            if (!Z) return Y;
-            const oe = new Set(E.map((be) => be.id));
-            return [...E, ...Y.filter((be) => !oe.has(be.id))];
+        const G = await q.upSpace({ mid: e, name: t, order: B, page: _ });
+        if (G.ok) {
+          G.profile && p(G.profile);
+          const Z = G.videos || [];
+          C(_), E(!!G.hasMore), $((H) => {
+            if (!z) return Z;
+            const re = new Set(H.map((ye) => ye.id));
+            return [...H, ...Z.filter((ye) => !re.has(ye.id))];
           });
         }
       } finally {
-        J(!1);
+        j(!1);
       }
     },
-    [e, i]
+    [e, t]
   );
-  pe(() => {
-    T(w, 1, !1);
-  }, [w, T]);
-  const x = V(async () => {
-    const F = !((n == null ? void 0 : n.following) ?? !1), N = await K.followUser(e, F);
-    if (N.needLogin) {
-      h();
+  fe(() => {
+    R(w, 1, !1);
+  }, [w, R]);
+  const P = V(async () => {
+    const B = !((n == null ? void 0 : n.following) ?? !1), _ = await q.followUser(e, B);
+    if (_.needLogin) {
+      u();
       return;
     }
-    N.ok ? (m((Z) => Z && { ...Z, following: F }), v(e, F), y(F ? `已关注 ${(n == null ? void 0 : n.name) || "UP主"}` : "已取消关注")) : y(N.error || "操作失败");
-  }, [e, n == null ? void 0 : n.following, n == null ? void 0 : n.name, v, h, y]), re = he((n == null ? void 0 : n.banner) || ((ie = o[0]) == null ? void 0 : ie.backdrop) || "");
-  return /* @__PURE__ */ f("div", { className: "bili-screen bili-space-screen", children: [
-    /* @__PURE__ */ f("div", { className: "bili-backdrop-stage", "aria-hidden": "true", children: [
-      re && /* @__PURE__ */ t("img", { className: "bili-backdrop-img is-detail", src: re, alt: "" }),
-      /* @__PURE__ */ t("div", { className: "bili-backdrop-scrim is-detail" })
+    _.ok ? (p((z) => z && { ...z, following: B }), v(e, B), S(B ? `已关注 ${(n == null ? void 0 : n.name) || "UP主"}` : "已取消关注")) : S(_.error || "操作失败");
+  }, [e, n == null ? void 0 : n.following, n == null ? void 0 : n.name, v, u, S]), ae = ve((n == null ? void 0 : n.banner) || ((ee = a[0]) == null ? void 0 : ee.backdrop) || "");
+  return /* @__PURE__ */ h("div", { className: "bili-screen bili-space-screen", children: [
+    /* @__PURE__ */ h("div", { className: "bili-backdrop-stage", "aria-hidden": "true", children: [
+      ae && /* @__PURE__ */ i("img", { className: "bili-backdrop-img is-detail", src: ae, alt: "" }),
+      /* @__PURE__ */ i("div", { className: "bili-backdrop-scrim is-detail" })
     ] }),
-    /* @__PURE__ */ f(Ze, { className: "bili-detail-scroll", maskTop: !0, children: [
-      /* @__PURE__ */ f("div", { className: "bili-detail-topbar", children: [
-        /* @__PURE__ */ t(W, { variant: "glass", icon: /* @__PURE__ */ t(Re, {}), onSelect: d, children: "返回" }),
-        /* @__PURE__ */ t(
-          je,
+    /* @__PURE__ */ h(nt, { className: "bili-detail-scroll", maskTop: !0, children: [
+      /* @__PURE__ */ h("div", { className: "bili-detail-topbar", children: [
+        /* @__PURE__ */ i(W, { variant: "glass", icon: /* @__PURE__ */ i(qe, {}), onSelect: l, children: "返回" }),
+        /* @__PURE__ */ i(
+          Je,
           {
             id: "bili-space-sort",
-            items: ct,
+            items: vi,
             value: w,
-            onChange: (F) => r(F),
+            onChange: (B) => o(B),
             variant: "pill"
           }
         )
       ] }),
-      /* @__PURE__ */ f("section", { className: "bili-space-banner", children: [
-        /* @__PURE__ */ f("div", { className: "bili-space-profile", children: [
-          n != null && n.avatar ? /* @__PURE__ */ t("img", { className: "bili-space-avatar", src: he(n.avatar), alt: n.name }) : /* @__PURE__ */ t("div", { className: "bili-space-avatar is-placeholder" }),
-          /* @__PURE__ */ f("div", { className: "bili-space-meta", children: [
-            /* @__PURE__ */ f("h1", { className: "t-title2", children: [
-              (n == null ? void 0 : n.name) || i || "UP主空间",
-              n != null && n.level ? /* @__PURE__ */ f("span", { className: "bili-lv-badge t-footnote", children: [
+      /* @__PURE__ */ h("section", { className: "bili-space-banner", children: [
+        /* @__PURE__ */ h("div", { className: "bili-space-profile", children: [
+          n != null && n.avatar ? /* @__PURE__ */ i("img", { className: "bili-space-avatar", src: ve(n.avatar), alt: n.name }) : /* @__PURE__ */ i("div", { className: "bili-space-avatar is-placeholder" }),
+          /* @__PURE__ */ h("div", { className: "bili-space-meta", children: [
+            /* @__PURE__ */ h("h1", { className: "t-title2", children: [
+              (n == null ? void 0 : n.name) || t || "UP主空间",
+              n != null && n.level ? /* @__PURE__ */ h("span", { className: "bili-lv-badge t-footnote", children: [
                 "LV",
                 n.level
               ] }) : null
             ] }),
-            (n == null ? void 0 : n.officialTitle) && /* @__PURE__ */ t("div", { className: "t-caption bili-pink", children: n.officialTitle }),
-            /* @__PURE__ */ t("p", { className: "t-body bili-secondary", children: (n == null ? void 0 : n.sign) || "这个人很懒，什么都没有写~" }),
-            /* @__PURE__ */ f("div", { className: "bili-stat-strip t-caption", children: [
-              /* @__PURE__ */ f("span", { children: [
-                fe(n == null ? void 0 : n.fans),
+            (n == null ? void 0 : n.officialTitle) && /* @__PURE__ */ i("div", { className: "t-caption bili-pink", children: n.officialTitle }),
+            /* @__PURE__ */ i("p", { className: "t-body bili-secondary", children: (n == null ? void 0 : n.sign) || "这个人很懒，什么都没有写~" }),
+            /* @__PURE__ */ h("div", { className: "bili-stat-strip t-caption", children: [
+              /* @__PURE__ */ h("span", { children: [
+                be(n == null ? void 0 : n.fans),
                 " 粉丝"
               ] }),
-              /* @__PURE__ */ f("span", { children: [
-                fe(n == null ? void 0 : n.likeNum),
+              /* @__PURE__ */ h("span", { children: [
+                be(n == null ? void 0 : n.likeNum),
                 " 获赞"
               ] }),
-              /* @__PURE__ */ f("span", { children: [
-                (n == null ? void 0 : n.archiveCount) || o.length,
+              /* @__PURE__ */ h("span", { children: [
+                (n == null ? void 0 : n.archiveCount) || a.length,
                 " 投稿"
               ] })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ t(ye, { id: "bili-space-actions", className: "bili-space-actions", children: /* @__PURE__ */ t(
+        /* @__PURE__ */ i(ke, { id: "bili-space-actions", className: "bili-space-actions", children: /* @__PURE__ */ i(
           W,
           {
             variant: n != null && n.following ? "glass" : "solid",
             size: "lg",
-            icon: n != null && n.following ? /* @__PURE__ */ t(ei, {}) : /* @__PURE__ */ t(ii, {}),
+            icon: n != null && n.following ? /* @__PURE__ */ i(at, {}) : /* @__PURE__ */ i(ot, {}),
             autoFocus: !0,
-            onSelect: () => void x(),
+            onSelect: () => void P(),
             children: n != null && n.following ? "已关注" : "关注 UP 主"
           }
         ) })
       ] }),
-      j && o.length === 0 ? /* @__PURE__ */ t("div", { className: "bili-loading-box t-callout", children: "正在加载投稿列表…" }) : o.length > 0 ? /* @__PURE__ */ f(Te, { children: [
-        /* @__PURE__ */ t(Ye, { id: "bili-space-grid", columns: 4, children: o.map((F) => /* @__PURE__ */ t(
-          He,
+      r && a.length === 0 ? /* @__PURE__ */ i("div", { className: "bili-loading-box t-callout", children: "正在加载投稿列表…" }) : a.length > 0 ? /* @__PURE__ */ h(Ve, { children: [
+        /* @__PURE__ */ i(st, { id: "bili-space-grid", columns: 4, children: a.map((B) => /* @__PURE__ */ i(
+          je,
           {
             aspect: "landscape",
-            image: he(F.cover),
-            title: F.title,
-            subtitle: [F.view ? `${fe(F.view)}播放` : "", F.duration].filter(Boolean).join(" · "),
-            badge: F.duration,
-            onSelect: () => k(F)
+            image: ve(B.cover),
+            title: B.title,
+            subtitle: [B.view ? `${be(B.view)}播放` : "", B.duration].filter(Boolean).join(" · "),
+            badge: B.duration,
+            onSelect: () => g(B)
           },
-          F.id
+          B.id
         )) }),
-        q && /* @__PURE__ */ t(ye, { id: "bili-space-more", className: "bili-center-actions", children: /* @__PURE__ */ t(W, { variant: "glass", onSelect: () => void T(w, Q + 1, !0), children: j ? "加载中…" : "加载更多投稿" }) })
-      ] }) : /* @__PURE__ */ t("div", { className: "bili-empty-state t-body", children: "暂无投稿视频" })
+        U && /* @__PURE__ */ i(ke, { id: "bili-space-more", className: "bili-center-actions", children: /* @__PURE__ */ i(W, { variant: "glass", onSelect: () => void R(w, Q + 1, !0), children: r ? "加载中…" : "加载更多投稿" }) })
+      ] }) : /* @__PURE__ */ i("div", { className: "bili-empty-state t-body", children: "暂无投稿视频" })
     ] })
   ] });
 };
-function ut({
+function ki({
   items: e,
-  currentTime: i,
-  enabled: d,
-  halfScreen: k,
+  currentTime: t,
+  enabled: l,
+  halfScreen: g,
   maxLanesFull: v = 10,
-  maxLanesHalf: h = 5,
-  scrollDurationSec: y = 7.8
+  maxLanesHalf: u = 5,
+  scrollDurationSec: S = 7.8
 }) {
-  if (!d || !Array.isArray(e) || e.length === 0) return [];
-  const w = Math.max(0, Number(i || 0)), r = k ? Math.max(1, h) : Math.max(1, v), n = 5, o = (k ? 40 : 74) / r, $ = Math.max(0, w - y), Q = w + 0.08, c = new Array(r).fill(-1), q = new Array(Math.max(2, Math.floor(r / 2))).fill(-1), R = [], j = Math.max(0, $ - y);
-  for (let J = 0; J < e.length; J += 1) {
-    const T = e[J];
-    if (T.timeSec < j) continue;
-    if (T.timeSec > Q) break;
-    const x = T.mode === 4 || T.mode === 5, re = x ? 4 : y, ie = T.timeSec <= w + 0.08 && T.timeSec + re >= w;
-    let F = 0;
-    if (x) {
-      let Y = 0;
-      for (let E = 0; E < q.length; E += 1) {
-        if (q[E] <= T.timeSec) {
-          Y = E;
+  if (!l || !Array.isArray(e) || e.length === 0) return [];
+  const w = Math.max(0, Number(t || 0)), o = g ? Math.max(1, u) : Math.max(1, v), n = 5, a = (g ? 40 : 74) / o, $ = Math.max(0, w - S), Q = w + 0.08, C = new Array(o).fill(-1), U = new Array(Math.max(2, Math.floor(o / 2))).fill(-1), E = [], r = Math.max(0, $ - S);
+  for (let j = 0; j < e.length; j += 1) {
+    const R = e[j];
+    if (R.timeSec < r) continue;
+    if (R.timeSec > Q) break;
+    const P = R.mode === 4 || R.mode === 5, ae = P ? 4 : S, ee = R.timeSec <= w + 0.08 && R.timeSec + ae >= w;
+    let B = 0;
+    if (P) {
+      let Z = 0;
+      for (let H = 0; H < U.length; H += 1) {
+        if (U[H] <= R.timeSec) {
+          Z = H;
           break;
         }
-        q[E] < q[Y] && (Y = E);
+        U[H] < U[Z] && (Z = H);
       }
-      q[Y] = T.timeSec + 3.8, F = T.mode === 4 && !k ? Math.max(0, r - 1 - Y) : Y;
+      U[Z] = R.timeSec + 3.8, B = R.mode === 4 && !g ? Math.max(0, o - 1 - Z) : Z;
     } else {
-      const Y = Math.min(2.6, Math.max(1.2, T.text.length * 0.14));
-      let E = -1;
-      for (let oe = 0; oe < r; oe += 1)
-        if (c[oe] <= T.timeSec) {
-          E = oe;
+      const Z = Math.min(2.6, Math.max(1.2, R.text.length * 0.14));
+      let H = -1;
+      for (let re = 0; re < o; re += 1)
+        if (C[re] <= R.timeSec) {
+          H = re;
           break;
         }
-      if (E === -1) {
-        if (ie)
+      if (H === -1) {
+        if (ee)
           continue;
-        E = J % r;
+        H = j % o;
       }
-      c[E] = T.timeSec + Y, F = E;
+      C[H] = R.timeSec + Z, B = H;
     }
-    if (!ie) continue;
-    const N = Math.max(0, w - T.timeSec), Z = Math.min(1, N / re), H = Number((n + F * o).toFixed(2));
-    R.push({
-      id: T.id,
-      text: T.text,
-      colorHex: T.colorHex || "#ffffff",
-      mode: T.mode,
-      lane: F,
-      totalLanes: r,
-      topPercent: H,
-      progress: Z,
-      durationSec: re
+    if (!ee) continue;
+    const _ = Math.max(0, w - R.timeSec), z = Math.min(1, _ / ae), G = Number((n + B * a).toFixed(2));
+    E.push({
+      id: R.id,
+      text: R.text,
+      colorHex: R.colorHex || "#ffffff",
+      mode: R.mode,
+      lane: B,
+      totalLanes: o,
+      topPercent: G,
+      progress: z,
+      durationSec: ae
     });
   }
-  return R;
+  return E;
 }
-function pt(e, i) {
+function Si(e, t) {
   if (e.isActive === !1) return null;
-  const d = typeof e.currentTime == "number" ? e.currentTime : e.position, k = typeof e.paused == "boolean" ? e.paused : typeof e.isPlaying == "boolean" ? e.isPlaying === !1 : e.playing === !1, v = typeof e.playbackRate == "number" ? e.playbackRate : typeof e.rate == "number" ? e.rate : 1;
+  const l = typeof e.currentTime == "number" ? e.currentTime : e.position, g = typeof e.paused == "boolean" ? e.paused : typeof e.isPlaying == "boolean" ? e.isPlaying === !1 : e.playing === !1, v = typeof e.playbackRate == "number" ? e.playbackRate : typeof e.rate == "number" ? e.rate : 1;
   return {
-    mediaTime: typeof d == "number" ? d : i,
-    paused: k,
+    mediaTime: typeof l == "number" ? l : t,
+    paused: g,
     rate: Math.max(0.25, v)
   };
 }
-const mt = ({
+const wi = ({
   items: e,
-  currentTime: i,
-  enabled: d,
-  halfScreen: k,
+  currentTime: t,
+  enabled: l,
+  halfScreen: g,
   mediaKey: v
 }) => {
-  const [h, y] = P(i), w = de({
-    mediaTime: i,
+  const [u, S] = F(t), w = le({
+    mediaTime: t,
     perfMs: typeof performance < "u" ? performance.now() : Date.now(),
     paused: !1,
     rate: 1
-  }), r = de({ value: i, changedAt: Date.now() });
-  pe(() => {
-    const m = typeof performance < "u" ? performance.now() : Date.now();
+  }), o = le({ value: t, changedAt: Date.now() });
+  fe(() => {
+    const p = typeof performance < "u" ? performance.now() : Date.now();
     w.current = {
-      mediaTime: i,
-      perfMs: m,
+      mediaTime: t,
+      perfMs: p,
       paused: !1,
       rate: 1
-    }, r.current = { value: i, changedAt: Date.now() }, y(i);
-  }, [v]), pe(() => {
-    if (Ke())
-      return ri.onPlayerTick((m) => {
-        const o = pt(m, w.current.mediaTime);
-        if (!o) return;
+    }, o.current = { value: t, changedAt: Date.now() }, S(t);
+  }, [v]), fe(() => {
+    if (Ge())
+      return pt.onPlayerTick((p) => {
+        const a = Si(p, w.current.mediaTime);
+        if (!a) return;
         const $ = typeof performance < "u" ? performance.now() : Date.now();
         w.current = {
-          mediaTime: o.mediaTime,
+          mediaTime: a.mediaTime,
           perfMs: $,
-          paused: o.paused,
-          rate: o.rate
+          paused: a.paused,
+          rate: a.rate
         };
       });
-  }, []), pe(() => {
-    if (Ke()) return;
-    const m = typeof performance < "u" ? performance.now() : Date.now(), o = Date.now(), $ = r.current;
-    Math.abs(i - $.value) > 0.02 && (r.current = { value: i, changedAt: o }, w.current = {
-      mediaTime: i,
-      perfMs: m,
+  }, []), fe(() => {
+    if (Ge()) return;
+    const p = typeof performance < "u" ? performance.now() : Date.now(), a = Date.now(), $ = o.current;
+    Math.abs(t - $.value) > 0.02 && (o.current = { value: t, changedAt: a }, w.current = {
+      mediaTime: t,
+      perfMs: p,
       paused: !1,
       rate: w.current.rate
     });
-  }, [i]), pe(() => {
-    if (!d || e.length === 0) return;
-    let m = 0;
-    const o = () => {
+  }, [t]), fe(() => {
+    if (!l || e.length === 0) return;
+    let p = 0;
+    const a = () => {
       const $ = typeof performance < "u" ? performance.now() : Date.now(), Q = w.current;
-      let c = Q.paused;
-      !Ke() && Date.now() - r.current.changedAt > 650 && (c = !0);
-      const q = c ? 0 : Math.max(0, ($ - Q.perfMs) / 1e3) * Q.rate;
-      y(Q.mediaTime + q), m = requestAnimationFrame(o);
+      let C = Q.paused;
+      !Ge() && Date.now() - o.current.changedAt > 650 && (C = !0);
+      const U = C ? 0 : Math.max(0, ($ - Q.perfMs) / 1e3) * Q.rate;
+      S(Q.mediaTime + U), p = requestAnimationFrame(a);
     };
-    return m = requestAnimationFrame(o), () => cancelAnimationFrame(m);
-  }, [d, e.length]);
-  const n = Me(
-    () => ut({
+    return p = requestAnimationFrame(a), () => cancelAnimationFrame(p);
+  }, [l, e.length]);
+  const n = Ne(
+    () => ki({
       items: e,
-      currentTime: h,
-      enabled: d,
-      halfScreen: k
+      currentTime: u,
+      enabled: l,
+      halfScreen: g
     }),
-    [e, h, d, k]
+    [e, u, l, g]
   );
-  return !d || n.length === 0 ? null : /* @__PURE__ */ t(
+  return !l || n.length === 0 ? null : /* @__PURE__ */ i(
     "div",
     {
-      className: `bili-dm-stage ${k ? "is-half" : "is-full"}`,
+      className: `bili-dm-stage ${g ? "is-half" : "is-full"}`,
       "aria-hidden": "true",
-      "data-danmaku-mode": k ? "half" : "full",
-      children: n.map((m) => {
-        if (m.mode === 4 || m.mode === 5)
-          return /* @__PURE__ */ t(
+      "data-danmaku-mode": g ? "half" : "full",
+      children: n.map((p) => {
+        if (p.mode === 4 || p.mode === 5)
+          return /* @__PURE__ */ i(
             "span",
             {
               className: "bili-dm-item is-fixed",
               style: {
-                top: `${m.topPercent}%`,
-                color: m.colorHex,
+                top: `${p.topPercent}%`,
+                color: p.colorHex,
                 transform: "translate3d(-50%, 0, 0)"
               },
-              children: m.text
+              children: p.text
             },
-            m.id
+            p.id
           );
-        const $ = 102 - m.progress * 144;
-        return /* @__PURE__ */ t(
+        const $ = 102 - p.progress * 144;
+        return /* @__PURE__ */ i(
           "span",
           {
             className: "bili-dm-item is-scroll",
             style: {
-              top: `${m.topPercent}%`,
-              color: m.colorHex,
+              top: `${p.topPercent}%`,
+              color: p.colorHex,
               transform: `translate3d(${$.toFixed(3)}vw, 0, 0)`
             },
-            children: m.text
+            children: p.text
           },
-          m.id
+          p.id
         );
       })
     }
   );
 };
-function ft(e) {
+function Ni(e) {
   return `${e.bvid || ""}:${e.epId || ""}:${e.seasonId || ""}:${e.page || 1}:${e.cid || 0}:${e.url || ""}`;
 }
-const ht = ({
+function Ii(e, t) {
+  var l, g, v, u, S;
+  return {
+    bvid: e.bvid || ((l = t == null ? void 0 : t.video) == null ? void 0 : l.bvid) || "",
+    aid: e.aid || ((g = t == null ? void 0 : t.video) == null ? void 0 : g.aid) || 0,
+    cid: e.cid || ((v = t == null ? void 0 : t.video) == null ? void 0 : v.cid) || 0,
+    epId: e.epId || ((u = t == null ? void 0 : t.video) == null ? void 0 : u.epId) || "",
+    seasonId: e.seasonId || ((S = t == null ? void 0 : t.video) == null ? void 0 : S.seasonId) || ""
+  };
+}
+const Ci = ({
   detail: e,
-  target: i,
-  onBack: d,
-  onSwitchEpisodeOrVideo: k,
+  target: t,
+  onBack: l,
+  onSwitchEpisodeOrVideo: g,
   onOpenUpSpace: v,
-  onRequireLogin: h,
-  onPatchDetail: y,
+  onRequireLogin: u,
+  onPatchDetail: S,
   actionHandleRef: w
 }) => {
-  const { toast: r } = Ee(), [n, m] = Pi(ze), o = n.danmakuEnabled, $ = n.danmakuHalfScreen, Q = n.preferredQn || 80, [c, q] = P(null), [R, j] = P(!0), [J, T] = P(null), [x, re] = P([]), [ie, F] = P(() => {
-    if (i.startSeconds && i.startSeconds > 0) return Math.floor(i.startSeconds);
-    const s = i.epId || i.bvid || i.seasonId || "";
-    return s ? ai(s) : 0;
-  }), [N, Z] = P(ie), H = de(ie), Y = de(0), E = de(0), oe = de(0), be = de(Ui()), S = e == null ? void 0 : e.video, B = e == null ? void 0 : e.owner, b = e == null ? void 0 : e.relation, le = (e == null ? void 0 : e.episodes) || [], _e = (e == null ? void 0 : e.related) || [], ue = ft(i), Se = de(ue), ge = de(""), me = de(0), ee = de({
-    bvid: i.bvid || "",
-    aid: i.aid || 0,
-    cid: i.cid || 0,
-    epId: i.epId || "",
-    seasonId: i.seasonId || ""
+  const { toast: o } = ze(), [n, p] = Ut(Ze), a = n.danmakuEnabled, $ = n.danmakuHalfScreen, Q = n.preferredQn || 80, C = Ni(t), [U, E] = F({ key: C, data: null, loading: !0, error: null }), r = U.key === C ? U.data : null, j = U.key === C ? U.loading : !0, R = U.key === C ? U.error : null, [P, ae] = F([]), ee = V((c) => {
+    if (c.startSeconds && c.startSeconds > 0) return Math.floor(c.startSeconds);
+    const b = c.epId || c.bvid || c.seasonId || "";
+    return b ? qt(b) : 0;
+  }, []), [B, _] = F(() => ({
+    key: C,
+    sec: ee(t)
+  })), z = B.key === C ? B.sec : ee(t), [G, Z] = F(z), H = le(z), re = le(0), ye = le(0), Me = le(0), _e = le(Ot()), y = e == null ? void 0 : e.video, T = e == null ? void 0 : e.owner, f = e == null ? void 0 : e.relation, te = Ne(() => ht(e), [e]), xe = (e == null ? void 0 : e.related) || [], ge = le({
+    streamKey: "",
+    title: "",
+    hasRealTitle: !1
+  }), me = le(0), oe = Ne(
+    () => ({
+      bvid: t.bvid || (r == null ? void 0 : r.bvid) || (y == null ? void 0 : y.bvid) || "",
+      aid: t.aid || (r == null ? void 0 : r.aid) || (y == null ? void 0 : y.aid) || 0,
+      cid: t.cid || (r == null ? void 0 : r.cid) || (y == null ? void 0 : y.cid) || 0,
+      epId: t.epId || (r == null ? void 0 : r.epId) || (y == null ? void 0 : y.epId) || "",
+      seasonId: t.seasonId || (y == null ? void 0 : y.seasonId) || ""
+    }),
+    [
+      t.bvid,
+      t.aid,
+      t.cid,
+      t.epId,
+      t.seasonId,
+      r == null ? void 0 : r.bvid,
+      r == null ? void 0 : r.aid,
+      r == null ? void 0 : r.cid,
+      r == null ? void 0 : r.epId,
+      y == null ? void 0 : y.bvid,
+      y == null ? void 0 : y.aid,
+      y == null ? void 0 : y.cid,
+      y == null ? void 0 : y.epId,
+      y == null ? void 0 : y.seasonId
+    ]
+  ), Se = le(oe);
+  Se.current = oe;
+  const pe = le({
+    streamKey: C,
+    ids: oe,
+    video: y,
+    ownerName: T == null ? void 0 : T.name,
+    durationSec: (r == null ? void 0 : r.duration) || 0,
+    timeSec: z,
+    actualDurationSec: 0,
+    flushedAtSec: null
   });
-  Se.current !== ue && (Se.current = ue, ge.current = "", ee.current = {
-    bvid: i.bvid || "",
-    aid: i.aid || 0,
-    cid: i.cid || 0,
-    epId: i.epId || "",
-    seasonId: i.seasonId || ""
-  }), ee.current = {
-    bvid: i.bvid || (c == null ? void 0 : c.bvid) || (S == null ? void 0 : S.bvid) || ee.current.bvid || "",
-    aid: i.aid || (c == null ? void 0 : c.aid) || (S == null ? void 0 : S.aid) || ee.current.aid || 0,
-    cid: i.cid || (c == null ? void 0 : c.cid) || (S == null ? void 0 : S.cid) || ee.current.cid || 0,
-    epId: i.epId || (c == null ? void 0 : c.epId) || (S == null ? void 0 : S.epId) || ee.current.epId || "",
-    seasonId: i.seasonId || (S == null ? void 0 : S.seasonId) || ee.current.seasonId || ""
-  };
-  const xe = de({
-    video: S,
-    ownerName: B == null ? void 0 : B.name,
-    durationSec: (c == null ? void 0 : c.duration) || 0
-  });
-  xe.current = {
-    video: S,
-    ownerName: B == null ? void 0 : B.name,
-    durationSec: (c == null ? void 0 : c.duration) || 0
-  };
-  const X = ee.current.bvid, D = ee.current.aid, G = ee.current.cid, l = ee.current.epId, M = i.page || 1;
-  pe(() => {
-    const s = i.startSeconds && i.startSeconds > 0 ? Math.floor(i.startSeconds) : ai(i.epId || i.bvid || i.seasonId || "");
-    F(s), Z(s), H.current = s, be.current.reset();
-  }, [ue, i.startSeconds, i.epId, i.bvid, i.seasonId]);
-  const A = V(
-    async (s, u) => {
-      const _ = ++me.current, se = ee.current;
-      j(!0), T(null);
+  fe(() => {
+    pe.current.streamKey === C && (pe.current.ids = oe, pe.current.video = y, pe.current.ownerName = T == null ? void 0 : T.name, pe.current.durationSec = (r == null ? void 0 : r.duration) || 0);
+  }, [C, oe, y, T == null ? void 0 : T.name, r == null ? void 0 : r.duration]);
+  const Y = oe.bvid, d = oe.aid, I = oe.cid, N = oe.epId, we = t.page || 1, he = V(
+    async (c, b) => {
+      const A = ++me.current, ue = Se.current;
+      E((D) => ({
+        key: C,
+        data: D.key === C ? D.data : null,
+        loading: !0,
+        error: null
+      }));
       try {
-        const we = await K.playUrl({
-          bvid: se.bvid || void 0,
-          aid: se.aid || void 0,
-          cid: se.cid || void 0,
-          epId: se.epId || void 0,
-          seasonId: se.seasonId || void 0,
-          url: i.url || void 0,
-          page: i.page || 1,
-          qn: s
+        const D = await q.playUrl({
+          bvid: ue.bvid || void 0,
+          aid: ue.aid || void 0,
+          cid: ue.cid || void 0,
+          epId: ue.epId || void 0,
+          seasonId: ue.seasonId || void 0,
+          url: t.url || void 0,
+          page: t.page || 1,
+          qn: c
         });
-        if (_ !== me.current) return;
-        if (!we.ok || !we.videoUrl) {
-          q(null), T(we.error || "无法解析该视频播放地址");
+        if (A !== me.current) return;
+        if (!D.ok || !D.videoUrl) {
+          E({
+            key: C,
+            data: null,
+            loading: !1,
+            error: D.error || "无法解析该视频播放地址"
+          });
           return;
         }
-        if (typeof u == "number" && F(Math.max(0, Math.floor(u))), q(we), we.cid) {
-          const Oe = await K.danmaku({ cid: we.cid });
-          _ === me.current && Oe.ok && Array.isArray(Oe.items) && re(Oe.items);
+        if (typeof b == "number" && _({ key: C, sec: Math.max(0, Math.floor(b)) }), E({ key: C, data: D, loading: !1, error: null }), D.cid) {
+          const He = await q.danmaku({ cid: D.cid });
+          A === me.current && He.ok && Array.isArray(He.items) && ae(He.items);
         }
       } finally {
-        _ === me.current && j(!1);
+        A === me.current && E(
+          (D) => D.key === C && D.loading ? { ...D, loading: !1 } : D
+        );
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ue]
-  );
-  pe(() => {
-    re([]), A(Q);
-  }, [ue]);
-  const U = V((s = !0) => {
-    const u = ee.current, _ = xe.current, se = H.current;
-    u.aid && u.cid && se > 0 && be.current.report(u.aid, u.cid, se, s), _.video && se > 2 && ni({
-      id: u.epId || u.bvid || String(u.aid),
-      bvid: u.bvid || void 0,
-      epId: u.epId || void 0,
-      url: _.video.url,
-      title: _.video.title,
-      author: _.ownerName,
-      cover: _.video.cover,
-      progressSec: Math.floor(se),
-      durationSec: Math.floor(Y.current || _.durationSec || 0),
+    [C]
+  ), Le = V((c, b = !0) => {
+    const { ids: A, video: ue, ownerName: D, durationSec: He, timeSec: Qe, actualDurationSec: Mt, flushedAtSec: lt } = c, Ye = Math.floor(Number(Qe) || 0);
+    b && lt !== null && Ye === lt || (A.aid && A.cid && Qe > 0 && (b && (c.flushedAtSec = Ye), _e.current.report(A.aid, A.cid, Qe, b)), ue && Qe > 2 && dt({
+      id: A.epId || A.bvid || String(A.aid),
+      bvid: A.bvid || void 0,
+      epId: A.epId || void 0,
+      url: ue.url,
+      title: ue.title,
+      author: D,
+      cover: ue.cover,
+      progressSec: Ye,
+      durationSec: Math.floor(Mt || He || 0),
       updatedAt: Date.now()
-    });
-  }, []);
-  pe(() => () => {
-    U(!0);
-  }, [ue, U]);
-  const Ie = V((s, u) => {
-    H.current = s, u > 0 && (Y.current = u);
-    const _ = Date.now();
-    _ - oe.current >= 220 && (oe.current = _, Z(s));
-    const se = ee.current, we = xe.current;
-    se.aid && se.cid && be.current.report(se.aid, se.cid, s, !1), we.video && _ - E.current >= 5e3 && s > 2 && (E.current = _, ni({
-      id: se.epId || se.bvid || String(se.aid),
-      bvid: se.bvid || void 0,
-      epId: se.epId || void 0,
-      url: we.video.url,
-      title: we.video.title,
-      author: we.ownerName,
-      cover: we.video.cover,
-      progressSec: Math.floor(s),
-      durationSec: Math.floor(u || we.durationSec || 0),
-      updatedAt: _
     }));
-  }, []), Ne = V(() => {
-    const s = !o;
-    return m((u) => ({ ...u, danmakuEnabled: s })), r(s ? "弹幕已开启" : "弹幕已关闭"), s;
-  }, [o, m, r]), ke = V(() => {
-    const s = !$;
-    return m((u) => ({ ...u, danmakuHalfScreen: s })), r(s ? "已开启半屏防挡弹幕" : "已恢复全屏弹幕"), s;
-  }, [$, m, r]), Le = V(
-    async (s, u) => {
-      m((_) => ({ ..._, preferredQn: s })), r(`正在切换至 ${u}…`), await A(s, H.current);
+  }, []), J = V(
+    (c = !0) => {
+      Le(pe.current, c);
     },
-    [m, r, A]
-  ), Ae = V(async () => {
-    if (!X) return;
-    const s = !(b != null && b.liked), u = await K.likeVideo(X, s);
-    if (u.needLogin) {
-      h();
+    [Le]
+  );
+  fe(() => {
+    var b;
+    const c = ee(t);
+    return _e.current.reset(), H.current = c, re.current = 0, ye.current = 0, Me.current = 0, pe.current = {
+      streamKey: C,
+      ids: Ii(t, e),
+      video: e == null ? void 0 : e.video,
+      ownerName: (b = e == null ? void 0 : e.owner) == null ? void 0 : b.name,
+      durationSec: 0,
+      timeSec: c,
+      actualDurationSec: 0,
+      flushedAtSec: null
+    }, _({ key: C, sec: c }), Z(c), ae([]), he(Q), () => {
+      Le(pe.current, !0);
+    };
+  }, [C]);
+  const Oe = V((c, b) => {
+    H.current = c, b > 0 && (re.current = b);
+    const A = pe.current;
+    A.timeSec = c, A.flushedAtSec = null, b > 0 && (A.actualDurationSec = b);
+    const ue = Date.now();
+    ue - Me.current >= 220 && (Me.current = ue, Z(c));
+    const D = A.ids;
+    D.aid && D.cid && _e.current.report(D.aid, D.cid, c, !1), A.video && ue - ye.current >= 5e3 && c > 2 && (ye.current = ue, dt({
+      id: D.epId || D.bvid || String(D.aid),
+      bvid: D.bvid || void 0,
+      epId: D.epId || void 0,
+      url: A.video.url,
+      title: A.video.title,
+      author: A.ownerName,
+      cover: A.video.cover,
+      progressSec: Math.floor(c),
+      durationSec: Math.floor(b || A.durationSec || 0),
+      updatedAt: ue
+    }));
+  }, []), Ae = V(() => {
+    const c = !a;
+    return p((b) => ({ ...b, danmakuEnabled: c })), o(c ? "弹幕已开启" : "弹幕已关闭"), c;
+  }, [a, p, o]), Pe = V(() => {
+    const c = !$;
+    return p((b) => ({ ...b, danmakuHalfScreen: c })), o(c ? "已开启半屏防挡弹幕" : "已恢复全屏弹幕"), c;
+  }, [$, p, o]), Re = V(
+    async (c, b) => {
+      p((A) => ({ ...A, preferredQn: c })), o(`正在切换至 ${b}…`), await he(c, H.current);
+    },
+    [p, o, he]
+  ), $e = V(async () => {
+    if (!Y) return;
+    const c = !(f != null && f.liked), b = await q.likeVideo(Y, c);
+    if (b.needLogin) {
+      u();
       return;
     }
-    u.ok ? (y((_) => ({
-      ..._,
-      relation: { ..._.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, liked: s }
-    })), r(s ? "已点赞支持 UP 主" : "已取消点赞")) : r(u.error || "点赞失败");
-  }, [X, b == null ? void 0 : b.liked, h, y, r]), Be = V(async () => {
-    if (!X) return;
-    const s = await K.coinVideo(X, 1);
-    if (s.needLogin) {
-      h();
+    b.ok ? (S((A) => ({
+      ...A,
+      relation: { ...A.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, liked: c }
+    })), o(c ? "已点赞支持 UP 主" : "已取消点赞")) : o(b.error || "点赞失败");
+  }, [Y, f == null ? void 0 : f.liked, u, S, o]), Ue = V(async () => {
+    if (!Y) return;
+    const c = await q.coinVideo(Y, 1);
+    if (c.needLogin) {
+      u();
       return;
     }
-    s.ok ? (y((u) => {
-      var _;
+    c.ok ? (S((b) => {
+      var A;
       return {
-        ...u,
+        ...b,
         relation: {
-          ...u.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 },
-          coinCount: Math.min(2, (((_ = u.relation) == null ? void 0 : _.coinCount) || 0) + 1)
+          ...b.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 },
+          coinCount: Math.min(2, (((A = b.relation) == null ? void 0 : A.coinCount) || 0) + 1)
         }
       };
-    }), r("投币成功 +1")) : r(s.error || "投币失败");
-  }, [X, h, y, r]), a = V(async () => {
-    if (!D) return;
-    const s = !(b != null && b.favorited), u = await K.favVideo(D, s);
-    if (u.needLogin) {
-      h();
+    }), o("投币成功 +1")) : o(c.error || "投币失败");
+  }, [Y, u, S, o]), s = V(async () => {
+    if (!d) return;
+    const c = !(f != null && f.favorited), b = await q.favVideo(d, c);
+    if (b.needLogin) {
+      u();
       return;
     }
-    u.ok ? (y((_) => ({
-      ..._,
-      relation: { ..._.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, favorited: s }
-    })), r(s ? "已收藏" : "已取消收藏")) : r(u.error || "收藏失败");
-  }, [D, b == null ? void 0 : b.favorited, h, y, r]), I = V(async () => {
-    if (!X) return;
-    const s = await K.tripleVideo(X);
-    if (s.needLogin) {
-      h();
+    b.ok ? (S((A) => ({
+      ...A,
+      relation: { ...A.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, favorited: c }
+    })), o(c ? "已收藏" : "已取消收藏")) : o(b.error || "收藏失败");
+  }, [d, f == null ? void 0 : f.favorited, u, S, o]), x = V(async () => {
+    if (!Y) return;
+    const c = await q.tripleVideo(Y);
+    if (c.needLogin) {
+      u();
       return;
     }
-    s.ok ? (y((u) => {
-      var _;
+    c.ok ? (S((b) => {
+      var A;
       return {
-        ...u,
+        ...b,
         relation: {
-          ...u.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 },
+          ...b.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 },
           liked: !0,
-          coinCount: Math.max(2, ((_ = u.relation) == null ? void 0 : _.coinCount) || 0),
+          coinCount: Math.max(2, ((A = b.relation) == null ? void 0 : A.coinCount) || 0),
           favorited: !0
         }
       };
-    }), r("⚡ 一键三连成功！")) : r(s.error || "一键三连失败");
-  }, [X, h, y, r]), p = V(async () => {
-    if (!(B != null && B.mid)) return;
-    const s = !(b != null && b.following), u = await K.followUser(B.mid, s);
-    if (u.needLogin) {
-      h();
+    }), o("⚡ 一键三连成功！")) : o(c.error || "一键三连失败");
+  }, [Y, u, S, o]), m = V(async () => {
+    if (!(T != null && T.mid)) return;
+    const c = !(f != null && f.following), b = await q.followUser(T.mid, c);
+    if (b.needLogin) {
+      u();
       return;
     }
-    u.ok ? (y((_) => ({
-      ..._,
-      relation: { ..._.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, following: s },
-      owner: _.owner ? { ..._.owner, following: s } : _.owner
-    })), r(s ? `已关注 ${B.name}` : `已取消关注 ${B.name}`)) : r(u.error || "操作失败");
-  }, [B == null ? void 0 : B.mid, B == null ? void 0 : B.name, b == null ? void 0 : b.following, h, y, r]), g = Me(() => {
-    var u;
-    const s = (u = c == null ? void 0 : c.qualities) == null ? void 0 : u.find((_) => _.qn === c.currentQn);
-    return (s == null ? void 0 : s.label) || (c != null && c.currentQn ? `${c.currentQn}P` : "高清");
-  }, [c]);
-  pe(() => {
+    b.ok ? (S((A) => ({
+      ...A,
+      relation: { ...A.relation || { liked: !1, coinCount: 0, favorited: !1, following: !1 }, following: c },
+      owner: A.owner ? { ...A.owner, following: c } : A.owner
+    })), o(c ? `已关注 ${T.name}` : `已取消关注 ${T.name}`)) : o(b.error || "操作失败");
+  }, [T == null ? void 0 : T.mid, T == null ? void 0 : T.name, f == null ? void 0 : f.following, u, S, o]), M = Ne(() => {
+    var b;
+    const c = (b = r == null ? void 0 : r.qualities) == null ? void 0 : b.find((A) => A.qn === r.currentQn);
+    return (c == null ? void 0 : c.label) || (r != null && r.currentQn ? `${r.currentQn}P` : "高清");
+  }, [r]);
+  fe(() => {
     if (w)
       return w.current = {
-        toggleDanmaku: Ne,
-        toggleHalfScreen: ke,
-        setQualityByLabel: async (s) => {
-          const _ = ((c == null ? void 0 : c.qualities) || []).find((se) => se.label.toLowerCase().includes(s.toLowerCase()));
-          return _ ? (await Le(_.qn, _.label), !0) : !1;
+        toggleDanmaku: Ae,
+        toggleHalfScreen: Pe,
+        setQualityByLabel: async (c) => {
+          const A = ((r == null ? void 0 : r.qualities) || []).find((ue) => ue.label.toLowerCase().includes(c.toLowerCase()));
+          return A ? (await Re(A.qn, A.label), !0) : !1;
         },
-        like: Ae,
-        triple: I,
+        like: $e,
+        triple: x,
         getSnapshot: () => ({
-          title: (S == null ? void 0 : S.title) || i.title || "",
-          bvid: X,
-          cid: (c == null ? void 0 : c.cid) || G,
-          currentQn: c == null ? void 0 : c.currentQn,
-          qualities: ((c == null ? void 0 : c.qualities) || []).map((s) => s.label),
-          danmakuEnabled: o,
+          title: (y == null ? void 0 : y.title) || t.title || "",
+          bvid: Y,
+          cid: (r == null ? void 0 : r.cid) || I,
+          currentQn: r == null ? void 0 : r.currentQn,
+          qualities: ((r == null ? void 0 : r.qualities) || []).map((c) => c.label),
+          danmakuEnabled: a,
           danmakuHalfScreen: $,
           currentTime: Math.floor(H.current)
         })
@@ -2022,149 +2086,149 @@ const ht = ({
       };
   }, [
     w,
-    Ne,
-    ke,
-    c,
-    Le,
     Ae,
+    Pe,
+    r,
+    Re,
+    $e,
+    x,
+    y == null ? void 0 : y.title,
+    t.title,
+    Y,
     I,
-    S == null ? void 0 : S.title,
-    i.title,
-    X,
-    G,
-    o,
+    a,
     $
   ]);
-  const C = Me(() => {
-    if (le.length === 0) return -1;
-    if (l) {
-      const u = le.findIndex((_) => _.epId === l || _.id === `ep${l}`);
-      if (u >= 0) return u;
+  const k = Ne(() => {
+    if (te.length === 0) return -1;
+    if (N) {
+      const b = te.findIndex((A) => A.epId === N || A.id === `ep${N}`);
+      if (b >= 0) return b;
     }
-    if (M > 1) {
-      const u = le.findIndex((_) => _.page === M);
-      if (u >= 0) return u;
+    if (we > 1) {
+      const b = te.findIndex((A) => A.page === we);
+      if (b >= 0) return b;
     }
-    const s = le.findIndex((u) => G && u.cid === G || X && u.bvid === X);
-    return s >= 0 ? s : 0;
-  }, [le, l, M, G, X]), z = Me(() => {
-    if (le.length !== 0)
-      return le.map((s, u) => ({
-        id: s.id,
-        title: s.title,
-        subtitle: s.badge || s.duration,
-        duration: s.durationSec,
-        active: u === C,
+    const c = te.findIndex((b) => I && b.cid === I || Y && b.bvid === Y);
+    return c >= 0 ? c : 0;
+  }, [te, N, we, I, Y]), K = Ne(() => {
+    if (te.length !== 0)
+      return te.map((c, b) => ({
+        id: c.id,
+        title: c.title,
+        subtitle: c.badge || c.duration,
+        duration: c.durationSec,
+        active: b === k,
         onSelect: () => {
-          U(!0), k({
-            bvid: s.bvid || X,
-            aid: s.aid || D,
-            cid: s.cid,
-            epId: s.epId,
-            seasonId: i.seasonId || (S == null ? void 0 : S.seasonId),
-            url: s.url,
-            page: s.page,
-            title: s.title
+          J(!0), g({
+            bvid: c.bvid || Y,
+            aid: c.aid || d,
+            cid: c.cid,
+            epId: c.epId,
+            seasonId: t.seasonId || (y == null ? void 0 : y.seasonId),
+            url: c.url,
+            page: c.page,
+            title: c.title
           });
         }
       }));
-  }, [le, C, U, k, X, D, i.seasonId, S == null ? void 0 : S.seasonId]), ne = Me(() => {
-    if (C < 0 || C + 1 >= le.length) return;
-    const s = le[C + 1];
+  }, [te, k, J, g, Y, d, t.seasonId, y == null ? void 0 : y.seasonId]), X = Ne(() => {
+    if (k < 0 || k + 1 >= te.length) return;
+    const c = te[k + 1];
     return {
-      title: s.title,
-      subtitle: s.badge || "下一集",
+      title: c.title,
+      subtitle: c.badge || "下一集",
       onPlayNext: () => {
-        U(!0), k({
-          bvid: s.bvid || X,
-          aid: s.aid || D,
-          cid: s.cid,
-          epId: s.epId,
-          seasonId: i.seasonId || (S == null ? void 0 : S.seasonId),
-          url: s.url,
-          page: s.page,
-          title: s.title
+        J(!0), g({
+          bvid: c.bvid || Y,
+          aid: c.aid || d,
+          cid: c.cid,
+          epId: c.epId,
+          seasonId: t.seasonId || (y == null ? void 0 : y.seasonId),
+          url: c.url,
+          page: c.page,
+          title: c.title
         });
       }
     };
-  }, [C, le, U, k, X, D, i.seasonId, S == null ? void 0 : S.seasonId]), te = Me(
+  }, [k, te, J, g, Y, d, t.seasonId, y == null ? void 0 : y.seasonId]), ie = Ne(
     () => [
       {
         id: "bili-danmaku",
-        label: o ? "关闭弹幕" : "开启弹幕",
-        icon: o ? /* @__PURE__ */ t(fi, {}) : /* @__PURE__ */ t(Yi, {}),
-        active: o,
-        onSelect: () => {
-          Ne();
-        }
-      },
-      {
-        id: "bili-danmaku-half",
-        label: $ ? "全屏弹幕" : "半屏防挡弹幕",
-        icon: /* @__PURE__ */ t(et, {}),
-        active: $,
-        onSelect: () => {
-          ke();
-        }
-      },
-      {
-        id: "bili-like",
-        label: b != null && b.liked ? "已点赞" : "点赞",
-        icon: /* @__PURE__ */ t(De, {}),
-        active: !!(b != null && b.liked),
+        label: a ? "关闭弹幕" : "开启弹幕",
+        icon: a ? /* @__PURE__ */ i(St, {}) : /* @__PURE__ */ i(oi, {}),
+        active: a,
         onSelect: () => {
           Ae();
         }
       },
       {
+        id: "bili-danmaku-half",
+        label: $ ? "全屏弹幕" : "半屏防挡弹幕",
+        icon: /* @__PURE__ */ i(ci, {}),
+        active: $,
+        onSelect: () => {
+          Pe();
+        }
+      },
+      {
+        id: "bili-like",
+        label: f != null && f.liked ? "已点赞" : "点赞",
+        icon: /* @__PURE__ */ i(tt, {}),
+        active: !!(f != null && f.liked),
+        onSelect: () => {
+          $e();
+        }
+      },
+      {
         id: "bili-triple",
         label: "一键三连",
-        icon: /* @__PURE__ */ t(Je, {}),
-        active: !!(b != null && b.liked && ((b == null ? void 0 : b.coinCount) || 0) > 0 && (b != null && b.favorited)),
+        icon: /* @__PURE__ */ i(it, {}),
+        active: !!(f != null && f.liked && ((f == null ? void 0 : f.coinCount) || 0) > 0 && (f != null && f.favorited)),
         onSelect: () => {
-          I();
+          x();
         }
       }
     ],
     [
-      o,
+      a,
       $,
-      b == null ? void 0 : b.liked,
-      b == null ? void 0 : b.coinCount,
-      b == null ? void 0 : b.favorited,
-      Ne,
-      ke,
+      f == null ? void 0 : f.liked,
+      f == null ? void 0 : f.coinCount,
+      f == null ? void 0 : f.favorited,
       Ae,
-      I
+      Pe,
+      $e,
+      x
     ]
-  ), ve = Me(
+  ), de = Ne(
     () => [
       {
         id: "quality",
         label: "画质",
-        render: ({ closeDrawer: s }) => /* @__PURE__ */ f("div", { className: "bili-drawer-tab", children: [
-          /* @__PURE__ */ t(Ue, { title: "清晰度与音画规格", footer: "高码率 4K / HDR / 杜比视界需登录哔哩哔哩账号（或大会员）", children: ((c == null ? void 0 : c.qualities) || []).map((u) => /* @__PURE__ */ t(
-            Fe,
+        render: ({ closeDrawer: c }) => /* @__PURE__ */ h("div", { className: "bili-drawer-tab", children: [
+          /* @__PURE__ */ i(Ee, { title: "清晰度与音画规格", footer: "高码率 4K / HDR / 杜比视界需登录哔哩哔哩账号（或大会员）", children: ((r == null ? void 0 : r.qualities) || []).map((b) => /* @__PURE__ */ i(
+            Be,
             {
-              title: u.label,
-              subtitle: [u.hdr ? "HDR" : "", u.dolby ? "杜比音效" : "", u.codecs || ""].filter(Boolean).join(" · ") || void 0,
-              value: u.qn === (c == null ? void 0 : c.currentQn) ? "当前" : u.available === !1 ? "需登录/会员" : void 0,
-              checked: u.qn === (c == null ? void 0 : c.currentQn),
+              title: b.label,
+              subtitle: [b.hdr ? "HDR" : "", b.dolby ? "杜比音效" : "", b.codecs || ""].filter(Boolean).join(" · ") || void 0,
+              value: b.qn === (r == null ? void 0 : r.currentQn) ? "当前" : b.available === !1 ? "需登录/会员" : void 0,
+              checked: b.qn === (r == null ? void 0 : r.currentQn),
               onSelect: () => {
-                s(), Le(u.qn, u.label);
+                c(), Re(b.qn, b.label);
               }
             },
-            u.qn
+            b.qn
           )) }),
-          /* @__PURE__ */ f(Ue, { title: "弹幕显示设置", children: [
-            /* @__PURE__ */ t(ti, { title: "开启实时弹幕", checked: o, onToggle: () => Ne() }),
-            /* @__PURE__ */ t(
-              ti,
+          /* @__PURE__ */ h(Ee, { title: "弹幕显示设置", children: [
+            /* @__PURE__ */ i(ct, { title: "开启实时弹幕", checked: a, onToggle: () => Ae() }),
+            /* @__PURE__ */ i(
+              ct,
               {
                 title: "半屏防挡弹幕",
                 subtitle: "仅在屏幕上方 50% 区域展示弹幕，避免遮挡字幕与主体",
                 checked: $,
-                onToggle: () => ke()
+                onToggle: () => Pe()
               }
             )
           ] })
@@ -2173,467 +2237,479 @@ const ht = ({
       {
         id: "interact",
         label: "互动三连",
-        render: ({ closeDrawer: s }) => /* @__PURE__ */ f("div", { className: "bili-drawer-tab", children: [
-          /* @__PURE__ */ f(Ue, { title: "互动支持", children: [
-            /* @__PURE__ */ t(
-              Fe,
+        render: ({ closeDrawer: c }) => /* @__PURE__ */ h("div", { className: "bili-drawer-tab", children: [
+          /* @__PURE__ */ h(Ee, { title: "互动支持", children: [
+            /* @__PURE__ */ i(
+              Be,
               {
                 title: "一键三连（点赞 + 投币 + 收藏）",
-                icon: /* @__PURE__ */ t(Je, {}),
-                checked: !!(b != null && b.liked && ((b == null ? void 0 : b.coinCount) || 0) > 0 && (b != null && b.favorited)),
-                onSelect: () => void I()
+                icon: /* @__PURE__ */ i(it, {}),
+                checked: !!(f != null && f.liked && ((f == null ? void 0 : f.coinCount) || 0) > 0 && (f != null && f.favorited)),
+                onSelect: () => void x()
               }
             ),
-            /* @__PURE__ */ t(
-              Fe,
+            /* @__PURE__ */ i(
+              Be,
               {
-                title: b != null && b.liked ? "取消点赞" : "点赞视频",
-                icon: /* @__PURE__ */ t(De, {}),
-                checked: !!(b != null && b.liked),
-                onSelect: () => void Ae()
+                title: f != null && f.liked ? "取消点赞" : "点赞视频",
+                icon: /* @__PURE__ */ i(tt, {}),
+                checked: !!(f != null && f.liked),
+                onSelect: () => void $e()
               }
             ),
-            /* @__PURE__ */ t(
-              Fe,
+            /* @__PURE__ */ i(
+              Be,
               {
                 title: "投币支持 (+1)",
-                icon: /* @__PURE__ */ t(mi, {}),
-                value: b != null && b.coinCount ? `已投 ${b.coinCount} 枚` : void 0,
-                onSelect: () => void Be()
+                icon: /* @__PURE__ */ i(kt, {}),
+                value: f != null && f.coinCount ? `已投 ${f.coinCount} 枚` : void 0,
+                onSelect: () => void Ue()
               }
             ),
-            /* @__PURE__ */ t(
-              Fe,
+            /* @__PURE__ */ i(
+              Be,
               {
-                title: b != null && b.favorited ? "已加入收藏" : "收藏视频",
-                icon: /* @__PURE__ */ t(pi, {}),
-                checked: !!(b != null && b.favorited),
-                onSelect: () => void a()
+                title: f != null && f.favorited ? "已加入收藏" : "收藏视频",
+                icon: /* @__PURE__ */ i(yt, {}),
+                checked: !!(f != null && f.favorited),
+                onSelect: () => void s()
               }
             )
           ] }),
-          B && B.mid > 0 && /* @__PURE__ */ f(Ue, { title: "UP 主", children: [
-            /* @__PURE__ */ t(
-              Fe,
+          T && T.mid > 0 && /* @__PURE__ */ h(Ee, { title: "UP 主", children: [
+            /* @__PURE__ */ i(
+              Be,
               {
-                title: b != null && b.following ? `已关注 ${B.name}` : `关注 ${B.name}`,
-                subtitle: `${fe(B.fans)} 粉丝`,
-                icon: b != null && b.following ? /* @__PURE__ */ t(ei, {}) : /* @__PURE__ */ t(ii, {}),
-                checked: !!(b != null && b.following),
-                onSelect: () => void p()
+                title: f != null && f.following ? `已关注 ${T.name}` : `关注 ${T.name}`,
+                subtitle: `${be(T.fans)} 粉丝`,
+                icon: f != null && f.following ? /* @__PURE__ */ i(at, {}) : /* @__PURE__ */ i(ot, {}),
+                checked: !!(f != null && f.following),
+                onSelect: () => void m()
               }
             ),
-            /* @__PURE__ */ t(
-              Fe,
+            /* @__PURE__ */ i(
+              Be,
               {
-                title: `进入 ${B.name} 的个人空间`,
+                title: `进入 ${T.name} 的个人空间`,
                 chevron: !0,
                 onSelect: () => {
-                  s(), U(!0), v(B.mid, B.name);
+                  c(), J(!0), v(T.mid, T.name);
                 }
               }
             )
           ] })
         ] })
       },
-      ..._e.length > 0 ? [
+      ...xe.length > 0 ? [
         {
           id: "related",
           label: "相关推荐",
-          render: ({ closeDrawer: s }) => /* @__PURE__ */ t("div", { className: "bili-drawer-tab", children: /* @__PURE__ */ t(Ue, { title: "接下来播放推荐", children: _e.slice(0, 12).map((u) => /* @__PURE__ */ t(
-            Fe,
+          render: ({ closeDrawer: c }) => /* @__PURE__ */ i("div", { className: "bili-drawer-tab", children: /* @__PURE__ */ i(Ee, { title: "接下来播放推荐", children: xe.slice(0, 12).map((b) => /* @__PURE__ */ i(
+            Be,
             {
-              title: u.title,
-              subtitle: [u.author, u.view ? `${fe(u.view)}播放` : "", u.duration].filter(Boolean).join(" · "),
+              title: b.title,
+              subtitle: [b.author, b.view ? `${be(b.view)}播放` : "", b.duration].filter(Boolean).join(" · "),
               chevron: !0,
               onSelect: () => {
-                s(), U(!0), k({
-                  bvid: u.bvid || u.id,
-                  cid: u.cid,
-                  aid: u.aid,
-                  epId: u.epId,
-                  seasonId: u.seasonId,
-                  url: u.url,
-                  title: u.title
+                c(), J(!0), g({
+                  bvid: b.bvid || b.id,
+                  cid: b.cid,
+                  aid: b.aid,
+                  epId: b.epId,
+                  seasonId: b.seasonId,
+                  url: b.url,
+                  title: b.title
                 });
               }
             },
-            u.id
+            b.id
           )) }) })
         }
       ] : []
     ],
     [
-      c == null ? void 0 : c.qualities,
-      c == null ? void 0 : c.currentQn,
-      o,
-      $,
-      b,
-      B,
-      _e,
-      Le,
-      Ne,
-      ke,
-      I,
-      Ae,
-      Be,
+      r == null ? void 0 : r.qualities,
+      r == null ? void 0 : r.currentQn,
       a,
-      p,
-      U,
+      $,
+      f,
+      T,
+      xe,
+      Re,
+      Ae,
+      Pe,
+      x,
+      $e,
+      Ue,
+      s,
+      m,
+      J,
       v,
-      k
+      g
     ]
-  ), Ce = R || !(c != null && c.videoUrl);
-  if (Ii(() => (U(!0), d(), !0), Ce), Ce)
-    return /* @__PURE__ */ t("div", { className: "bili-screen bili-player-screen", children: /* @__PURE__ */ f("div", { className: "bili-player-loading", children: [
-      /* @__PURE__ */ t("div", { className: "t-title3", children: R ? "正在准备硬解播放流…" : J || "播放准备失败" }),
-      /* @__PURE__ */ f("p", { className: "t-body bili-secondary", children: [
-        (S == null ? void 0 : S.title) || i.title || X || "哔哩哔哩视频",
-        ie > 0 ? ` · 将从 ${Bi(ie)} 续播` : ""
+  ), Ie = j || !(r != null && r.videoUrl);
+  if ($t(() => (J(!0), l(), !0), Ie), Ie)
+    return /* @__PURE__ */ i("div", { className: "bili-screen bili-player-screen", children: /* @__PURE__ */ h("div", { className: "bili-player-loading", children: [
+      /* @__PURE__ */ i("div", { className: "t-title3", children: j ? "正在准备硬解播放流…" : R || "播放准备失败" }),
+      /* @__PURE__ */ h("p", { className: "t-body bili-secondary", children: [
+        (y == null ? void 0 : y.title) || t.title || Y || "哔哩哔哩视频",
+        z > 0 ? ` · 将从 ${zt(z)} 续播` : ""
       ] }),
-      /* @__PURE__ */ f(ye, { id: "bili-player-fallback-actions", className: "bili-center-actions", children: [
-        !R && /* @__PURE__ */ t(W, { variant: "solid", autoFocus: !0, onSelect: () => void A(Q), children: "重试解析" }),
-        /* @__PURE__ */ t(
+      /* @__PURE__ */ h(ke, { id: "bili-player-fallback-actions", className: "bili-center-actions", children: [
+        !j && /* @__PURE__ */ i(W, { variant: "solid", autoFocus: !0, onSelect: () => void he(Q), children: "重试解析" }),
+        /* @__PURE__ */ i(
           W,
           {
             variant: "glass",
-            icon: /* @__PURE__ */ t(Re, {}),
-            autoFocus: R,
+            icon: /* @__PURE__ */ i(qe, {}),
+            autoFocus: j,
             onSelect: () => {
-              U(!0), d();
+              J(!0), l();
             },
             children: "返回"
           }
         )
       ] })
     ] }) });
-  const $e = C >= 0 ? le[C] : null, L = $e && le.length > 1 ? `${(S == null ? void 0 : S.title) || i.title || ""} · ${$e.title}` : (S == null ? void 0 : S.title) || i.title || X || "哔哩哔哩";
-  ge.current || (ge.current = L);
-  const O = ge.current;
-  return /* @__PURE__ */ t("div", { className: "bili-screen bili-player-screen", children: /* @__PURE__ */ t(
-    $i,
+  const Te = k >= 0 ? te[k] : null, L = (y == null ? void 0 : y.title) || t.title || "", O = !!L, se = Te && te.length > 1 ? `${L || Y || "哔哩哔哩"} · ${Te.title}` : L || Y || "哔哩哔哩";
+  (ge.current.streamKey !== C || !ge.current.title || !ge.current.hasRealTitle && O) && (ge.current = {
+    streamKey: C,
+    title: se,
+    hasRealTitle: O
+  });
+  const Ce = ge.current.title;
+  return /* @__PURE__ */ i("div", { className: "bili-screen bili-player-screen", children: /* @__PURE__ */ i(
+    Ht,
     {
-      src: si(c.videoUrl),
-      audioSrc: c.audioUrl ? si(c.audioUrl) : void 0,
-      headers: c.headers,
+      src: ut(r.videoUrl),
+      audioSrc: r.audioUrl ? ut(r.audioUrl) : void 0,
+      headers: r.headers,
       preferNativeMpv: !0,
-      title: O,
-      subtitle: B != null && B.name ? `UP · ${B.name}` : (S == null ? void 0 : S.tname) || "哔哩哔哩",
-      description: S == null ? void 0 : S.desc,
+      title: Ce,
+      subtitle: T != null && T.name ? `UP · ${T.name}` : (y == null ? void 0 : y.tname) || "哔哩哔哩",
+      description: y == null ? void 0 : y.desc,
       metadataBadges: [
-        g,
-        c.mode === "dash" ? "DASH 硬解" : "MP4",
-        o ? $ ? "半屏弹幕" : "弹幕开" : "弹幕关"
+        M,
+        r.mode === "dash" ? "DASH 硬解" : "MP4",
+        a ? $ ? "半屏弹幕" : "弹幕开" : "弹幕关"
       ],
-      posterUrl: he((S == null ? void 0 : S.backdrop) || (S == null ? void 0 : S.cover)),
-      startSeconds: ie,
-      episodes: z,
-      nextEpisode: ne,
-      onTimeUpdate: Ie,
+      posterUrl: ve((y == null ? void 0 : y.backdrop) || (y == null ? void 0 : y.cover)),
+      startSeconds: z,
+      episodes: K,
+      nextEpisode: X,
+      onTimeUpdate: Oe,
       onEnded: () => {
-        U(!0), ne && ne.onPlayNext();
+        J(!0), X && X.onPlayNext();
       },
       onBack: () => {
-        U(!0), d();
+        J(!0), l();
       },
-      overlaySlot: /* @__PURE__ */ t(
-        mt,
+      overlaySlot: /* @__PURE__ */ i(
+        wi,
         {
-          items: x,
-          currentTime: N,
-          enabled: o,
+          items: P,
+          currentTime: G,
+          enabled: a,
           halfScreen: $,
-          mediaKey: ue
+          mediaKey: C
         }
       ),
-      quickActions: te,
-      extraTabs: ve
+      quickActions: ie,
+      extraTabs: de
     }
   ) });
 };
-function vi(e) {
+function Ct(e) {
   if (!e || e.route !== "ai" && !e.command) return null;
-  const i = e.command || {}, d = typeof i.tool == "string" ? i.tool.trim() : "";
-  if (!d) return null;
-  const k = i.args && typeof i.args == "object" && !Array.isArray(i.args) ? i.args : {};
-  return { tool: d, args: k };
+  const t = e.command || {}, l = typeof t.tool == "string" ? t.tool.trim() : "";
+  if (!l) return null;
+  const g = t.args && typeof t.args == "object" && !Array.isArray(t.args) ? t.args : {};
+  return { tool: l, args: g };
 }
-function qe(e) {
+function We(e) {
   if (e.detailKey) return e.detailKey;
-  const i = e.url ? Ve(e.url) : {}, d = e.id ? Ve(e.id) : {}, k = e.bvid ? Ve(e.bvid) : {}, v = e.seasonId || i.seasonId || d.seasonId, h = e.epId || i.epId || d.epId, y = e.bvid || i.bvid || d.bvid || k.bvid;
-  return v ? `ss${v}` : h ? `ep${h}` : y || String(e.id || e.url || "");
+  const t = e.url ? Ke(e.url) : {}, l = e.id ? Ke(e.id) : {}, g = e.bvid ? Ke(e.bvid) : {}, v = e.seasonId || t.seasonId || l.seasonId, u = e.epId || t.epId || l.epId, S = e.bvid || t.bvid || l.bvid || g.bvid;
+  return v ? `ss${v}` : u ? `ep${u}` : S || String(e.id || e.url || "");
 }
-const oi = ({ launch: e }) => {
-  var Ie, Ne, ke, Le, Ae, Be;
-  const { exit: i, toast: d } = Ee(), k = Si(), v = xi({ key: "browse", kind: "browse" }), [h, y] = P({ loggedIn: !1 }), [w, r] = P("home"), [n, m] = P([]), [o, $] = P([]), [Q, c] = P([]), [q, R] = P(!0), [j, J] = P(!1), [T, x] = P(1), [re, ie] = P(!1), [F, N] = P(!1), [Z, H] = P(""), [Y, E] = P(!1), [oe, be] = P({}), S = de(oe);
-  S.current = oe;
-  const B = de(null), b = de(null), le = de(null), _e = V(async () => {
-    const a = await K.userProfile();
-    a && typeof a.loggedIn == "boolean" && y(a);
+const mt = ({ launch: e }) => {
+  var Oe, Ae, Pe, Re, $e, Ue;
+  const { exit: t, toast: l } = ze(), g = Pt(), v = Rt({ key: "browse", kind: "browse" }), [u, S] = F({ loggedIn: !1 }), [w, o] = F("home"), [n, p] = F([]), [a, $] = F([]), [Q, C] = F([]), [U, E] = F(!0), [r, j] = F(!1), [R, P] = F(1), [ae, ee] = F(!1), [B, _] = F(!1), [z, G] = F(""), [Z, H] = F(!1), [re, ye] = F({}), Me = le(re);
+  Me.current = re;
+  const _e = le(null), y = le(null), T = le(null), f = le(0), te = le(w);
+  te.current = w;
+  const xe = V(async () => {
+    const s = await q.userProfile();
+    s && typeof s.loggedIn == "boolean" && S(s);
   }, []);
-  pe(() => {
-    _e();
-  }, [_e]);
-  const ue = V(async (a, I = 1, p = !1) => {
-    R(!0), J(!1);
+  fe(() => {
+    xe();
+  }, [xe]);
+  const ge = V(async (s, x = 1, m = !1) => {
+    const M = ++f.current;
+    m || (p([]), $([]), C([]), ee(!1)), E(!0), j(!1);
     try {
-      if (a === "home") {
-        const g = await K.homeFeed(I);
-        if (g.ok) {
-          const C = g.shelves && g.shelves.length > 0 ? g.shelves : Array.isArray(g.items) && g.items.length > 0 ? [{ id: "rcmd", title: "为你推荐", cardAspect: "16:9", items: g.items }] : [];
-          m(g.heroItems || []), $(C), c([]);
+      if (s === "home") {
+        const k = await q.homeFeed(x);
+        if (M !== f.current || te.current !== "home") return;
+        if (k.ok) {
+          const K = k.shelves && k.shelves.length > 0 ? k.shelves : Array.isArray(k.items) && k.items.length > 0 ? [{ id: "rcmd", title: "为你推荐", cardAspect: "16:9", items: k.items }] : [];
+          p(k.heroItems || []), $(K), C([]);
         }
-      } else if (a === "popular") {
-        const g = await K.popularFeed(I, 24);
-        if (g.ok) {
-          m([]), $([]), x(I), ie(!!g.hasMore);
-          const C = g.items || [];
-          c((z) => {
-            if (!p) return C;
-            const ne = new Set(z.map((te) => te.id));
-            return [...z, ...C.filter((te) => !ne.has(te.id))];
+      } else if (s === "popular") {
+        const k = await q.popularFeed(x, 24);
+        if (M !== f.current || te.current !== "popular") return;
+        if (k.ok) {
+          p([]), $([]), P(x), ee(!!k.hasMore);
+          const K = k.items || [];
+          C((X) => {
+            if (!m) return K;
+            const ie = new Set(X.map((de) => de.id));
+            return [...X, ...K.filter((de) => !ie.has(de.id))];
           });
         }
-      } else if (a === "bangumi") {
-        const g = await K.bangumiFeed(I);
-        if (g.ok) {
-          const C = g.shelves && g.shelves.length > 0 ? g.shelves : Array.isArray(g.items) && g.items.length > 0 ? [{ id: "rcmd", title: "番剧推荐", cardAspect: "16:9", items: g.items }] : [];
-          m(g.heroItems || []), $(C), c([]);
+      } else if (s === "bangumi") {
+        const k = await q.bangumiFeed(x);
+        if (M !== f.current || te.current !== "bangumi") return;
+        if (k.ok) {
+          const K = k.shelves && k.shelves.length > 0 ? k.shelves : Array.isArray(k.items) && k.items.length > 0 ? [{ id: "rcmd", title: "番剧推荐", cardAspect: "16:9", items: k.items }] : [];
+          p(k.heroItems || []), $(K), C([]);
         }
-      } else if (a === "dynamic") {
-        const g = await K.dynamicFeed(I);
-        m([]), $([]), g.needLogin ? (J(!0), c([])) : c(g.items || []);
-      } else if (a === "history") {
-        const g = await K.historyFeed();
-        m([]), $([]), g.needLogin ? (J(!0), c([])) : c(g.items || []);
+      } else if (s === "dynamic") {
+        const k = await q.dynamicFeed(x);
+        if (M !== f.current || te.current !== "dynamic") return;
+        p([]), $([]), k.needLogin ? (j(!0), C([])) : C(k.items || []);
+      } else if (s === "history") {
+        const k = await q.historyFeed();
+        if (M !== f.current || te.current !== "history") return;
+        p([]), $([]), k.needLogin ? (j(!0), C([])) : C(k.items || []);
       }
     } finally {
-      R(!1);
+      M === f.current && E(!1);
     }
   }, []);
-  pe(() => {
-    ue(w, 1, !1);
-  }, [w, ue]);
-  const Se = V(
-    async (a, I) => {
-      be((g) => {
-        var C;
+  fe(() => {
+    ge(w, 1, !1);
+  }, [w, ge]);
+  const me = V(
+    async (s, x) => {
+      ye((M) => {
+        var k;
         return {
-          ...g,
-          [a]: (C = g[a]) != null && C.detail ? g[a] : { detail: null, loading: !0, error: null }
+          ...M,
+          [s]: (k = M[s]) != null && k.detail ? M[s] : { detail: null, loading: !0, error: null }
         };
       });
-      const p = await K.videoDetail(I);
-      return be((g) => ({
-        ...g,
-        [a]: {
-          detail: p.ok ? p : null,
+      const m = await q.videoDetail(x);
+      return ye((M) => ({
+        ...M,
+        [s]: {
+          detail: m.ok ? m : null,
           loading: !1,
-          error: p.ok ? null : p.error || "获取视频详情失败"
+          error: m.ok ? null : m.error || "获取视频详情失败"
         }
-      })), p;
+      })), m;
     },
     []
-  ), ge = V(
-    (a) => {
-      const I = typeof a == "string" ? a : a.url || a.bvid || a.id, p = Ve(I), g = typeof a == "object" && a.bvid || p.bvid, C = typeof a == "object" && a.epId || p.epId, z = typeof a == "object" && a.seasonId || p.seasonId, ne = typeof a == "object" ? a.url : I.startsWith("http") ? I : void 0, te = qe({
-        seasonId: z,
-        epId: C,
-        bvid: g,
-        id: typeof a == "object" ? a.id : I,
-        url: ne
+  ), oe = V(
+    (s) => {
+      const x = typeof s == "string" ? s : s.url || s.bvid || s.id, m = Ke(x), M = typeof s == "object" && s.bvid || m.bvid, k = typeof s == "object" && s.epId || m.epId, K = typeof s == "object" && s.seasonId || m.seasonId, X = typeof s == "object" ? s.url : x.startsWith("http") ? x : void 0, ie = We({
+        seasonId: K,
+        epId: k,
+        bvid: M,
+        id: typeof s == "object" ? s.id : x,
+        url: X
       });
-      te && (v.push({
-        key: `detail-${te}-${Date.now()}`,
+      ie && (v.push({
+        key: `detail-${ie}-${Date.now()}`,
         kind: "detail",
-        mediaKey: te,
-        bvid: g,
-        epId: C,
-        seasonId: z,
-        url: ne,
-        page: p.page
-      }), Se(te, { bvid: g, epId: C, seasonId: z, id: te, url: ne, page: p.page }));
+        mediaKey: ie,
+        bvid: M,
+        epId: k,
+        seasonId: K,
+        url: X,
+        page: m.page
+      }), me(ie, { bvid: M, epId: k, seasonId: K, id: ie, url: X, page: m.page }));
     },
-    [v, Se]
-  ), me = V(
-    (a) => {
-      var Ce;
-      const I = a.url || a.bvid || a.id || "", p = Ve(I), g = a.bvid || p.bvid, C = a.epId || p.epId, z = a.seasonId || p.seasonId, ne = a.page || p.page || 1, te = a.startSeconds ?? p.t, ve = qe({
-        detailKey: a.detailKey,
-        seasonId: z,
-        epId: C,
-        bvid: g,
-        id: a.id,
-        url: a.url
+    [v, me]
+  ), Se = V(
+    (s) => {
+      var Ie;
+      const x = s.url || s.bvid || s.id || "", m = Ke(x), M = s.bvid || m.bvid, k = s.epId || m.epId, K = s.seasonId || m.seasonId, X = s.page || m.page || 1, ie = s.startSeconds ?? m.t, de = We({
+        detailKey: s.detailKey,
+        seasonId: K,
+        epId: k,
+        bvid: M,
+        id: s.id,
+        url: s.url
       });
-      ve && (v.push({
-        key: `play-${ve}-${ne}-${Date.now()}`,
+      de && (v.push({
+        key: `play-${de}-${X}-${Date.now()}`,
         kind: "play",
-        mediaKey: ve,
-        bvid: g,
-        aid: a.aid,
-        cid: a.cid,
-        epId: C,
-        seasonId: z,
-        url: a.url,
-        page: ne,
-        startSeconds: te,
-        title: a.title
-      }), (Ce = S.current[ve]) != null && Ce.detail || Se(ve, { bvid: g, epId: C, seasonId: z, id: ve, url: a.url, page: ne }));
+        mediaKey: de,
+        bvid: M,
+        aid: s.aid,
+        cid: s.cid,
+        epId: k,
+        seasonId: K,
+        url: s.url,
+        page: X,
+        startSeconds: ie,
+        title: s.title
+      }), (Ie = Me.current[de]) != null && Ie.detail || me(de, { bvid: M, epId: k, seasonId: K, id: de, url: s.url, page: X }));
     },
-    [v, Se]
-  ), ee = V(
-    (a, I) => {
-      a && v.push({
-        key: `space-${a}-${Date.now()}`,
+    [v, me]
+  ), pe = V(
+    (s, x) => {
+      s && v.push({
+        key: `space-${s}-${Date.now()}`,
         kind: "space",
-        mid: a,
-        name: I
+        mid: s,
+        name: x
       });
     },
     [v]
-  ), xe = V(
-    (a, I) => {
-      be((p) => {
-        const g = p[a];
-        return g != null && g.detail ? {
-          ...p,
-          [a]: { ...g, detail: I(g.detail) }
-        } : p;
+  ), Y = V(
+    (s, x) => {
+      ye((m) => {
+        const M = m[s];
+        return M != null && M.detail ? {
+          ...m,
+          [s]: { ...M, detail: x(M.detail) }
+        } : m;
       });
     },
     []
-  ), X = V((a, I) => {
-    be((p) => {
-      var C, z;
-      const g = { ...p };
-      for (const [ne, te] of Object.entries(g))
-        ((z = (C = te.detail) == null ? void 0 : C.owner) == null ? void 0 : z.mid) === a && (g[ne] = {
-          ...te,
+  ), d = V((s, x) => {
+    ye((m) => {
+      var k, K;
+      const M = { ...m };
+      for (const [X, ie] of Object.entries(M))
+        ((K = (k = ie.detail) == null ? void 0 : k.owner) == null ? void 0 : K.mid) === s && (M[X] = {
+          ...ie,
           detail: {
-            ...te.detail,
-            owner: { ...te.detail.owner, following: I },
+            ...ie.detail,
+            owner: { ...ie.detail.owner, following: x },
             relation: {
-              ...te.detail.relation || { liked: !1, coinCount: 0, favorited: !1, following: I },
-              following: I
+              ...ie.detail.relation || { liked: !1, coinCount: 0, favorited: !1, following: x },
+              following: x
             }
           }
         });
-      return g;
+      return M;
     });
-  }, []), D = v.current, G = (D.kind === "detail" || D.kind === "play") && ((Ie = oe[D.mediaKey]) == null ? void 0 : Ie.detail) || null, l = Me(() => {
-    var a, I;
-    return D.kind === "play" ? null : {
+  }, []), I = v.current, N = (I.kind === "detail" || I.kind === "play") && ((Oe = re[I.mediaKey]) == null ? void 0 : Oe.detail) || null, we = Ne(() => {
+    var s, x;
+    return I.kind === "play" ? null : {
       scene: "nas.browse",
-      title: D.kind === "detail" ? ((a = G == null ? void 0 : G.video) == null ? void 0 : a.title) || "视频详情" : D.kind === "space" ? D.name || "UP主空间" : "哔哩哔哩 TV",
-      subtitle: D.kind === "detail" ? (I = G == null ? void 0 : G.owner) == null ? void 0 : I.name : void 0
+      title: I.kind === "detail" ? ((s = N == null ? void 0 : N.video) == null ? void 0 : s.title) || "视频详情" : I.kind === "space" ? I.name || "UP主空间" : "哔哩哔哩 TV",
+      subtitle: I.kind === "detail" ? (x = N == null ? void 0 : N.owner) == null ? void 0 : x.name : void 0
     };
-  }, [D, G]);
-  Ni(l);
-  const M = Me(() => {
+  }, [I, N]);
+  Ft(we);
+  const he = Ne(() => {
     if (Q.length > 0) return Q;
-    const a = o.flatMap((I) => I.items);
-    return [...n, ...a];
-  }, [Q, o, n]), A = de({
-    currentRoute: D,
-    currentDetail: G,
-    visibleFeedItems: M,
-    feedLoading: q,
+    const s = a.flatMap((x) => x.items);
+    return [...n, ...s];
+  }, [Q, a, n]), Le = le({
+    currentRoute: I,
+    currentDetail: N,
+    visibleFeedItems: he,
+    feedLoading: U,
     activeTab: w,
-    user: h,
-    loginOpen: Y,
-    searchOpen: F
+    user: u,
+    loginOpen: Z,
+    searchOpen: B
   });
-  A.current = {
-    currentRoute: D,
-    currentDetail: G,
-    visibleFeedItems: M,
-    feedLoading: q,
+  Le.current = {
+    currentRoute: I,
+    currentDetail: N,
+    visibleFeedItems: he,
+    feedLoading: U,
     activeTab: w,
-    user: h,
-    loginOpen: Y,
-    searchOpen: F
+    user: u,
+    loginOpen: Z,
+    searchOpen: B
   };
-  const U = V(
-    async (a, I = {}) => {
-      var g, C, z, ne, te, ve, Ce, $e;
-      const p = A.current;
-      if (a === "get_feed")
+  const J = V(
+    async (s, x = {}) => {
+      var M, k, K, X, ie, de, Ie, Te;
+      const m = Le.current;
+      if (s === "get_feed")
         return {
           ok: !0,
-          route: p.currentRoute.kind || "browse",
-          activeTab: p.activeTab,
-          loggedIn: p.user.loggedIn,
-          itemCount: p.visibleFeedItems.length,
-          items: p.visibleFeedItems.slice(0, 12).map((L, O) => ({
+          route: m.currentRoute.kind || "browse",
+          activeTab: m.activeTab,
+          loggedIn: m.user.loggedIn,
+          itemCount: m.visibleFeedItems.length,
+          items: m.visibleFeedItems.slice(0, 12).map((L, O) => ({
             index: O,
             bvid: L.bvid || L.id,
             title: L.title,
             author: L.author
           })),
-          detail: (g = p.currentDetail) != null && g.video ? {
-            bvid: p.currentDetail.video.bvid,
-            title: p.currentDetail.video.title,
-            owner: (C = p.currentDetail.owner) == null ? void 0 : C.name,
-            episodes: ((z = p.currentDetail.episodes) == null ? void 0 : z.length) || 0
+          detail: (M = m.currentDetail) != null && M.video ? {
+            bvid: m.currentDetail.video.bvid,
+            title: m.currentDetail.video.title,
+            owner: (k = m.currentDetail.owner) == null ? void 0 : k.name,
+            episodes: ((K = m.currentDetail.episodes) == null ? void 0 : K.length) || 0
           } : null,
-          player: ((ne = b.current) == null ? void 0 : ne.getSnapshot()) || null
+          player: ((X = y.current) == null ? void 0 : X.getSnapshot()) || null
         };
-      if (a === "open_up_space")
-        return (ve = (te = p.currentDetail) == null ? void 0 : te.owner) != null && ve.mid ? (ee(p.currentDetail.owner.mid, p.currentDetail.owner.name), { ok: !0, mid: p.currentDetail.owner.mid, name: p.currentDetail.owner.name }) : { ok: !1, error: "当前页面没有可进入的 UP 主主页" };
-      if (a === "follow_up") {
-        const L = (($e = (Ce = p.currentDetail) == null ? void 0 : Ce.owner) == null ? void 0 : $e.mid) || (p.currentRoute.kind === "space" ? p.currentRoute.mid : 0);
+      if (s === "open_up_space")
+        return (de = (ie = m.currentDetail) == null ? void 0 : ie.owner) != null && de.mid ? (pe(m.currentDetail.owner.mid, m.currentDetail.owner.name), { ok: !0, mid: m.currentDetail.owner.mid, name: m.currentDetail.owner.name }) : { ok: !1, error: "当前页面没有可进入的 UP 主主页" };
+      if (s === "follow_up") {
+        const L = ((Te = (Ie = m.currentDetail) == null ? void 0 : Ie.owner) == null ? void 0 : Te.mid) || (m.currentRoute.kind === "space" ? m.currentRoute.mid : 0);
         if (!L) return { ok: !1, error: "当前页面没有可关注的 UP 主" };
-        const O = I.follow !== !1, s = await K.followUser(L, O);
-        return s.needLogin ? (E(!0), { ok: !1, needLogin: !0 }) : (s.ok && X(L, O), s);
+        const O = x.follow !== !1, se = await q.followUser(L, O);
+        return se.needLogin ? (H(!0), { ok: !1, needLogin: !0 }) : (se.ok && d(L, O), se);
       }
-      if (a === "switch_tab") {
-        const L = String(I.tabId || "home");
-        return ["home", "popular", "bangumi", "dynamic", "history"].includes(L) ? (v.reset({ key: "browse", kind: "browse" }), N(!1), E(!1), r(L), { ok: !0, tabId: L }) : { ok: !1, error: `未知标签: ${L}` };
+      if (s === "switch_tab") {
+        const L = String(x.tabId || "home");
+        return ["home", "popular", "bangumi", "dynamic", "history"].includes(L) ? (v.reset({ key: "browse", kind: "browse" }), _(!1), H(!1), o(L), { ok: !0, tabId: L }) : { ok: !1, error: `未知标签: ${L}` };
       }
-      if (a === "search_videos") {
-        const L = String(I.keyword || "").trim();
+      if (s === "search_videos") {
+        const L = String(x.keyword || "").trim();
         if (!L) return { ok: !1, error: "缺少搜索关键词" };
-        H(L), N(!0);
-        const O = await K.searchVideos(L, 1, "totalrank");
+        G(L), _(!0);
+        const O = await q.searchVideos(L, 1, "totalrank");
         return {
           ok: O.ok,
           keyword: L,
-          items: (O.items || []).slice(0, 10).map((s, u) => ({
-            index: u,
-            bvid: s.bvid || s.id,
-            title: s.title,
-            author: s.author
+          items: (O.items || []).slice(0, 10).map((se, Ce) => ({
+            index: Ce,
+            bvid: se.bvid || se.id,
+            title: se.title,
+            author: se.author
           }))
         };
       }
-      if (a === "open_video") {
-        if (I.id) {
-          const s = String(I.id).trim();
-          return me({ id: s, url: s.startsWith("http") ? s : void 0 }), { ok: !0, id: s };
+      if (s === "open_video") {
+        if (x.id) {
+          const se = String(x.id).trim();
+          return Se({ id: se, url: se.startsWith("http") ? se : void 0 }), { ok: !0, id: se };
         }
-        let L = p.visibleFeedItems;
-        if (L.length === 0 && p.feedLoading)
-          return le.current = { ...I }, { ok: !0, pending: !0 };
+        let L = m.visibleFeedItems;
+        if (L.length === 0 && m.feedLoading)
+          return T.current = { ...x }, { ok: !0, pending: !0 };
         if (L.length === 0) {
-          const s = await K.homeFeed(1);
-          if (s.ok) {
-            const u = (s.shelves || []).flatMap((_) => _.items);
-            L = [...s.heroItems || [], ...u];
+          const se = await q.homeFeed(1);
+          if (se.ok) {
+            const Ce = (se.shelves || []).flatMap((c) => c.items);
+            L = [...se.heroItems || [], ...Ce];
           }
           if (L.length === 0) {
-            const u = await K.popularFeed(1, 12);
-            u.ok && Array.isArray(u.items) && (L = u.items);
+            const Ce = await q.popularFeed(1, 12);
+            Ce.ok && Array.isArray(Ce.items) && (L = Ce.items);
           }
         }
         let O;
-        if (typeof I.index == "number" && L[I.index])
-          O = L[I.index];
-        else if (typeof I.title == "string" && I.title.trim()) {
-          const s = I.title.trim().toLowerCase();
-          O = L.find((u) => u.title.toLowerCase().includes(s));
+        if (typeof x.index == "number" && L[x.index])
+          O = L[x.index];
+        else if (typeof x.title == "string" && x.title.trim()) {
+          const se = x.title.trim().toLowerCase();
+          O = L.find((Ce) => Ce.title.toLowerCase().includes(se));
         }
-        return O ? (me({
+        return O ? (Se({
           url: O.url,
           bvid: O.bvid,
           epId: O.epId,
@@ -2643,38 +2719,38 @@ const oi = ({ launch: e }) => {
           title: O.title
         }), { ok: !0, bvid: O.bvid || O.id, title: O.title }) : { ok: !1, error: "未找到匹配的视频" };
       }
-      if (a === "open_login_qr")
-        return E(!0), { ok: !0 };
-      if (a === "go_back")
-        return p.loginOpen ? (E(!1), { ok: !0, action: "closed_login" }) : p.searchOpen ? (N(!1), { ok: !0, action: "closed_search" }) : v.canPop ? (v.pop(), { ok: !0, action: "popped_route" }) : (i(), { ok: !0, action: "exited_app" });
-      if (a === "player_control") {
-        const L = b.current;
+      if (s === "open_login_qr")
+        return H(!0), { ok: !0 };
+      if (s === "go_back")
+        return m.loginOpen ? (H(!1), { ok: !0, action: "closed_login" }) : m.searchOpen ? (_(!1), { ok: !0, action: "closed_search" }) : v.canPop ? (v.pop(), { ok: !0, action: "popped_route" }) : (t(), { ok: !0, action: "exited_app" });
+      if (s === "player_control") {
+        const L = y.current;
         if (!L) return { ok: !1, error: "当前未处于播放界面" };
-        const O = String(I.action || "");
-        return O === "toggle_danmaku" ? { ok: !0, danmakuEnabled: L.toggleDanmaku() } : O === "half_danmaku" ? { ok: !0, danmakuHalfScreen: L.toggleHalfScreen() } : O === "set_quality" ? { ok: await L.setQualityByLabel(String(I.value || "1080P")) } : O === "like" ? (await L.like(), { ok: !0 }) : O === "triple_like" ? (await L.triple(), { ok: !0 }) : O === "open_drawer" ? (typeof window < "u" && window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: !0 })), { ok: !0 }) : { ok: !1, error: `未知播放器动作: ${O}` };
+        const O = String(x.action || "");
+        return O === "toggle_danmaku" ? { ok: !0, danmakuEnabled: L.toggleDanmaku() } : O === "half_danmaku" ? { ok: !0, danmakuHalfScreen: L.toggleHalfScreen() } : O === "set_quality" ? { ok: await L.setQualityByLabel(String(x.value || "1080P")) } : O === "like" ? (await L.like(), { ok: !0 }) : O === "triple_like" ? (await L.triple(), { ok: !0 }) : O === "open_drawer" ? (typeof window < "u" && window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: !0 })), { ok: !0 }) : { ok: !1, error: `未知播放器动作: ${O}` };
       }
-      return { ok: !1, error: `未知 AI 工具: ${a}` };
+      return { ok: !1, error: `未知 AI 工具: ${s}` };
     },
-    [v, ee, X, me, i]
+    [v, pe, d, Se, t]
   );
-  return pe(() => {
-    const a = le.current;
-    a && (M.length > 0 || !q) && (le.current = null, U("open_video", a));
-  }, [M, q, U]), pe(() => {
-    var I, p;
-    if (!k) {
-      B.current = null;
+  return fe(() => {
+    const s = T.current;
+    s && (he.length > 0 || !U) && (T.current = null, J("open_video", s));
+  }, [he, U, J]), fe(() => {
+    var x, m;
+    if (!g) {
+      _e.current = null;
       return;
     }
-    if (!e || e === B.current || !e.route && !e.command) return;
-    B.current = e;
-    const a = vi(e);
-    if (a) {
-      U(a.tool, a.args);
+    if (!e || e === _e.current || !e.route && !e.command) return;
+    _e.current = e;
+    const s = Ct(e);
+    if (s) {
+      J(s.tool, s.args);
       return;
     }
     if (e.route === "play" && e.params) {
-      me({
+      Se({
         url: typeof e.params.url == "string" ? e.params.url : void 0,
         bvid: typeof e.params.bvid == "string" ? e.params.bvid : void 0,
         id: typeof e.params.id == "string" ? e.params.id : void 0,
@@ -2689,199 +2765,199 @@ const oi = ({ launch: e }) => {
       return;
     }
     if (e.route === "detail" && e.params) {
-      const g = typeof e.params.epId == "string" ? `ep${e.params.epId.replace(/^ep/i, "")}` : "", C = typeof e.params.seasonId == "string" ? `ss${e.params.seasonId.replace(/^ss/i, "")}` : "", z = String(
-        e.params.bvid || g || C || e.params.url || e.params.id || ""
+      const M = typeof e.params.epId == "string" ? `ep${e.params.epId.replace(/^ep/i, "")}` : "", k = typeof e.params.seasonId == "string" ? `ss${e.params.seasonId.replace(/^ss/i, "")}` : "", K = String(
+        e.params.bvid || M || k || e.params.url || e.params.id || ""
       );
-      z && ge(z);
+      K && oe(K);
       return;
     }
     if (e.route === "search") {
-      const g = String(((I = e.params) == null ? void 0 : I.keyword) || "");
-      H(g), N(!0);
+      const M = String(((x = e.params) == null ? void 0 : x.keyword) || "");
+      G(M), _(!0);
       return;
     }
     if (e.route === "login") {
-      E(!0);
+      H(!0);
       return;
     }
-    if (e.route === "browse" && (N(!1), E(!1), v.reset({ key: "browse", kind: "browse" }), (p = e.params) != null && p.tabId)) {
-      const g = String(e.params.tabId);
-      ["home", "popular", "bangumi", "dynamic", "history"].includes(g) && r(g);
+    if (e.route === "browse" && (_(!1), H(!1), v.reset({ key: "browse", kind: "browse" }), (m = e.params) != null && m.tabId)) {
+      const M = String(e.params.tabId);
+      ["home", "popular", "bangumi", "dynamic", "history"].includes(M) && o(M);
     }
-  }, [k, e, me, ge, U, v]), Ci({
-    route: D.kind === "play" ? "play" : D.kind === "detail" ? "detail" : D.kind === "space" ? "up_space" : "browse",
+  }, [g, e, Se, oe, J, v]), Lt({
+    route: I.kind === "play" ? "play" : I.kind === "detail" ? "detail" : I.kind === "space" ? "up_space" : "browse",
     activeTab: w,
-    loggedIn: h.loggedIn,
-    userName: h.name || null,
-    searchOpen: F,
-    loginOpen: Y,
-    detailTitle: ((Ne = G == null ? void 0 : G.video) == null ? void 0 : Ne.title) || null,
-    detailBvid: ((ke = G == null ? void 0 : G.video) == null ? void 0 : ke.bvid) || null,
-    upName: ((Le = G == null ? void 0 : G.owner) == null ? void 0 : Le.name) || (D.kind === "space" ? D.name : null) || null,
-    upMid: ((Ae = G == null ? void 0 : G.owner) == null ? void 0 : Ae.mid) || (D.kind === "space" ? D.mid : null) || null,
-    player: ((Be = b.current) == null ? void 0 : Be.getSnapshot()) || null
-  }), Pe("get_feed", () => U("get_feed")), Pe("open_up_space", () => U("open_up_space")), Pe("follow_up", (a) => U("follow_up", a)), Pe("switch_tab", (a) => U("switch_tab", a)), Pe("search_videos", (a) => U("search_videos", a)), Pe("open_video", (a) => U("open_video", a)), Pe("open_login_qr", () => U("open_login_qr")), Pe("go_back", () => U("go_back")), Pe("player_control", (a) => U("player_control", a)), /* @__PURE__ */ f("div", { className: "bili-root", children: [
-    /* @__PURE__ */ t(
-      _i,
+    loggedIn: u.loggedIn,
+    userName: u.name || null,
+    searchOpen: B,
+    loginOpen: Z,
+    detailTitle: ((Ae = N == null ? void 0 : N.video) == null ? void 0 : Ae.title) || null,
+    detailBvid: ((Pe = N == null ? void 0 : N.video) == null ? void 0 : Pe.bvid) || null,
+    upName: ((Re = N == null ? void 0 : N.owner) == null ? void 0 : Re.name) || (I.kind === "space" ? I.name : null) || null,
+    upMid: (($e = N == null ? void 0 : N.owner) == null ? void 0 : $e.mid) || (I.kind === "space" ? I.mid : null) || null,
+    player: ((Ue = y.current) == null ? void 0 : Ue.getSnapshot()) || null
+  }), Fe("get_feed", () => J("get_feed")), Fe("open_up_space", () => J("open_up_space")), Fe("follow_up", (s) => J("follow_up", s)), Fe("switch_tab", (s) => J("switch_tab", s)), Fe("search_videos", (s) => J("search_videos", s)), Fe("open_video", (s) => J("open_video", s)), Fe("open_login_qr", () => J("open_login_qr")), Fe("go_back", () => J("go_back")), Fe("player_control", (s) => J("player_control", s)), /* @__PURE__ */ h("div", { className: "bili-root", children: [
+    /* @__PURE__ */ i(
+      Bt,
       {
         stack: v.stack,
         onPop: v.pop,
-        renderScreen: (a) => {
-          if (a.kind === "browse")
-            return /* @__PURE__ */ t(
-              nt,
+        renderScreen: (s) => {
+          if (s.kind === "browse")
+            return /* @__PURE__ */ i(
+              mi,
               {
                 activeTab: w,
-                onTabChange: r,
-                user: h,
+                onTabChange: o,
+                user: u,
                 heroItems: n,
-                shelves: o,
+                shelves: a,
                 gridItems: Q,
-                loading: q,
-                needLogin: j,
-                hasMorePopular: re,
-                onRefresh: () => void ue(w, 1, !1),
-                onLoadMorePopular: () => void ue("popular", T + 1, !0),
-                onOpenSearch: () => N(!0),
-                onOpenLogin: () => E(!0),
-                onOpenDetail: ge,
-                onPlayDirectly: (p) => me({
-                  url: p.url,
-                  bvid: p.bvid,
-                  epId: p.epId,
-                  seasonId: p.seasonId,
-                  cid: p.cid,
-                  aid: p.aid,
-                  title: p.title
+                loading: U,
+                needLogin: r,
+                hasMorePopular: ae,
+                onRefresh: () => void ge(w, 1, !1),
+                onLoadMorePopular: () => void ge("popular", R + 1, !0),
+                onOpenSearch: () => _(!0),
+                onOpenLogin: () => H(!0),
+                onOpenDetail: oe,
+                onPlayDirectly: (m) => Se({
+                  url: m.url,
+                  bvid: m.bvid,
+                  epId: m.epId,
+                  seasonId: m.seasonId,
+                  cid: m.cid,
+                  aid: m.aid,
+                  title: m.title
                 })
               }
             );
-          if (a.kind === "detail") {
-            const p = oe[a.mediaKey] || { detail: null, loading: !0, error: null };
-            return /* @__PURE__ */ t(
-              lt,
+          if (s.kind === "detail") {
+            const m = re[s.mediaKey] || { detail: null, loading: !0, error: null };
+            return /* @__PURE__ */ i(
+              gi,
               {
-                detailRecord: p,
+                detailRecord: m,
                 onBack: v.pop,
-                onPlay: (g, C) => {
-                  var z, ne, te, ve, Ce, $e, L;
-                  me({
-                    detailKey: a.mediaKey,
-                    url: (C == null ? void 0 : C.url) || ((z = g.video) == null ? void 0 : z.url),
-                    bvid: (C == null ? void 0 : C.bvid) || ((ne = g.video) == null ? void 0 : ne.bvid),
-                    aid: (C == null ? void 0 : C.aid) || ((te = g.video) == null ? void 0 : te.aid),
-                    cid: (C == null ? void 0 : C.cid) || ((ve = g.video) == null ? void 0 : ve.cid),
-                    epId: (C == null ? void 0 : C.epId) || ((Ce = g.video) == null ? void 0 : Ce.epId),
-                    seasonId: ($e = g.video) == null ? void 0 : $e.seasonId,
-                    page: C == null ? void 0 : C.page,
-                    title: (L = g.video) == null ? void 0 : L.title
+                onPlay: (M, k) => {
+                  var K, X, ie, de, Ie, Te, L;
+                  Se({
+                    detailKey: s.mediaKey,
+                    url: (k == null ? void 0 : k.url) || ((K = M.video) == null ? void 0 : K.url),
+                    bvid: (k == null ? void 0 : k.bvid) || ((X = M.video) == null ? void 0 : X.bvid),
+                    aid: (k == null ? void 0 : k.aid) || ((ie = M.video) == null ? void 0 : ie.aid),
+                    cid: (k == null ? void 0 : k.cid) || ((de = M.video) == null ? void 0 : de.cid),
+                    epId: (k == null ? void 0 : k.epId) || ((Ie = M.video) == null ? void 0 : Ie.epId),
+                    seasonId: (Te = M.video) == null ? void 0 : Te.seasonId,
+                    page: k == null ? void 0 : k.page,
+                    title: (L = M.video) == null ? void 0 : L.title
                   });
                 },
-                onOpenRelated: ge,
-                onOpenUpSpace: ee,
-                onRequireLogin: () => E(!0),
-                onPatchDetail: (g) => xe(a.mediaKey, g)
+                onOpenRelated: oe,
+                onOpenUpSpace: pe,
+                onRequireLogin: () => H(!0),
+                onPatchDetail: (M) => Y(s.mediaKey, M)
               }
             );
           }
-          if (a.kind === "space")
-            return /* @__PURE__ */ t(
-              dt,
+          if (s.kind === "space")
+            return /* @__PURE__ */ i(
+              yi,
               {
-                mid: a.mid,
-                name: a.name,
+                mid: s.mid,
+                name: s.name,
                 onBack: v.pop,
-                onSelectVideo: ge,
-                onFollowSynced: X,
-                onRequireLogin: () => E(!0)
+                onSelectVideo: oe,
+                onFollowSynced: d,
+                onRequireLogin: () => H(!0)
               }
             );
-          const I = oe[a.mediaKey];
-          return /* @__PURE__ */ t(
-            ht,
+          const x = re[s.mediaKey];
+          return /* @__PURE__ */ i(
+            Ci,
             {
-              detail: (I == null ? void 0 : I.detail) || null,
+              detail: (x == null ? void 0 : x.detail) || null,
               target: {
-                bvid: a.bvid,
-                aid: a.aid,
-                cid: a.cid,
-                epId: a.epId,
-                seasonId: a.seasonId,
-                url: a.url,
-                page: a.page,
-                startSeconds: a.startSeconds,
-                title: a.title
+                bvid: s.bvid,
+                aid: s.aid,
+                cid: s.cid,
+                epId: s.epId,
+                seasonId: s.seasonId,
+                url: s.url,
+                page: s.page,
+                startSeconds: s.startSeconds,
+                title: s.title
               },
               onBack: v.pop,
-              onSwitchEpisodeOrVideo: (p) => {
-                var ne;
-                const g = p.seasonId || (p.epId ? a.seasonId : void 0), C = !!(g && (p.epId || p.page)), z = qe({
-                  detailKey: C ? a.mediaKey : void 0,
-                  seasonId: g,
-                  epId: p.epId,
-                  bvid: p.bvid,
-                  url: p.url
+              onSwitchEpisodeOrVideo: (m) => {
+                var X;
+                const M = m.seasonId || (m.epId ? s.seasonId : void 0), k = !!(M && (m.epId || m.page)), K = We({
+                  detailKey: k ? s.mediaKey : void 0,
+                  seasonId: M,
+                  epId: m.epId,
+                  bvid: m.bvid,
+                  url: m.url
                 });
                 v.replace({
-                  key: `play-${z}-${p.page || 1}-${Date.now()}`,
+                  key: `play-${K}-${m.page || 1}-${Date.now()}`,
                   kind: "play",
-                  mediaKey: z,
-                  bvid: p.bvid,
-                  aid: p.aid,
-                  cid: p.cid,
-                  epId: p.epId,
-                  seasonId: g,
-                  url: p.url,
-                  page: p.page,
+                  mediaKey: K,
+                  bvid: m.bvid,
+                  aid: m.aid,
+                  cid: m.cid,
+                  epId: m.epId,
+                  seasonId: M,
+                  url: m.url,
+                  page: m.page,
                   startSeconds: 0,
-                  title: p.title
-                }), z && !((ne = S.current[z]) != null && ne.detail) && Se(z, {
-                  bvid: p.bvid,
-                  epId: p.epId,
-                  seasonId: g,
-                  id: z,
-                  url: p.url,
-                  page: p.page
+                  title: m.title
+                }), K && !((X = Me.current[K]) != null && X.detail) && me(K, {
+                  bvid: m.bvid,
+                  epId: m.epId,
+                  seasonId: M,
+                  id: K,
+                  url: m.url,
+                  page: m.page
                 });
               },
-              onOpenUpSpace: ee,
-              onRequireLogin: () => E(!0),
-              onPatchDetail: (p) => xe(a.mediaKey, p),
-              actionHandleRef: b
+              onOpenUpSpace: pe,
+              onRequireLogin: () => H(!0),
+              onPatchDetail: (m) => Y(s.mediaKey, m),
+              actionHandleRef: y
             }
           );
         }
       }
     ),
-    /* @__PURE__ */ t(
-      st,
+    /* @__PURE__ */ i(
+      fi,
       {
-        open: F,
-        initialKeyword: Z,
-        onClose: () => N(!1),
-        onSelectVideo: (a) => ge(a)
+        open: B,
+        initialKeyword: z,
+        onClose: () => _(!1),
+        onSelectVideo: (s) => oe(s)
       }
     ),
-    /* @__PURE__ */ t(
-      ot,
+    /* @__PURE__ */ i(
+      hi,
       {
-        open: Y,
-        user: h,
-        onClose: () => E(!1),
-        onAuthChanged: (a) => {
-          y(a), a.loggedIn && (w === "dynamic" || w === "history") ? ue(w, 1, !1) : a.loggedIn && d(`欢迎回来，${a.name || "B站用户"}`);
+        open: Z,
+        user: u,
+        onClose: () => H(!1),
+        onAuthChanged: (s) => {
+          S(s), s.loggedIn && (w === "dynamic" || w === "history") ? ge(w, 1, !1) : s.loggedIn && l(`欢迎回来，${s.name || "B站用户"}`);
         }
       }
     )
   ] });
-}, bt = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+}, Mi = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  BilibiliApp: oi,
-  default: oi,
-  extractAiLaunchCommand: vi,
-  resolveDetailKey: qe
+  BilibiliApp: mt,
+  default: mt,
+  extractAiLaunchCommand: Ct,
+  resolveDetailKey: We
 }, Symbol.toStringTag, { value: "Module" }));
 export {
-  gn as BILIBILI_AI_TOOL_NAMES,
-  vn as manifest
+  _n as BILIBILI_AI_TOOL_NAMES,
+  xn as manifest
 };

@@ -129,6 +129,13 @@ export interface BiliVideoDetailResponse {
     onlineTotal?: string;
     rating?: string;
     tags: string[];
+    parts?: Array<{
+      cid?: number;
+      page?: number;
+      title?: string;
+      duration?: string;
+      durationSec?: number;
+    }>;
     stat: {
       view: number;
       danmaku: number;
