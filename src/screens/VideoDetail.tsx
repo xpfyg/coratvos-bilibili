@@ -297,9 +297,28 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
   }
 
   const backdropSrc = imgUrl(video.backdrop || video.cover);
-  const episodes = detail.episodes || [];
-  const related = detail.related || [];
-  const comments = detail.comments || [];
+  const rawParts = (
+    video as { parts?: Array<{ cid?: number; page?: number; title?: string; duration?: string }> }
+  ).parts;
+  const episodes: BiliEpisode[] =
+    Array.isArray(detail.episodes) && detail.episodes.length > 0
+      ? detail.episodes
+      : Array.isArray(rawParts)
+        ? rawParts.map((p, idx) => ({
+            id: `p${p.page ?? idx + 1}-${p.cid ?? idx}`,
+            bvid: video.bvid,
+            aid: video.aid,
+            cid: p.cid,
+            page: p.page ?? idx + 1,
+            title: p.title || `P${p.page ?? idx + 1}`,
+            duration: p.duration,
+            url: video.bvid ? `https://www.bilibili.com/video/${video.bvid}?p=${p.page ?? idx + 1}` : video.url
+          }))
+        : [];
+  const related = Array.isArray(detail.related) ? detail.related : [];
+  const comments = Array.isArray(detail.comments) ? detail.comments : [];
+  const stat = video.stat;
+  const tags = Array.isArray(video.tags) ? video.tags : [];
 
   return (
     <div className="bili-screen bili-detail-screen">
@@ -329,20 +348,24 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
             <h1 className="t-title2 bili-detail-title">{video.title}</h1>
 
             <div className="bili-stat-strip t-caption">
-              <span>{formatStatCount(video.stat.view)} 播放</span>
-              <span>{formatStatCount(video.stat.danmaku)} 弹幕</span>
-              <span>{formatStatCount(video.stat.like)} 点赞</span>
-              <span>{formatStatCount(video.stat.coin)} 投币</span>
-              <span>{formatStatCount(video.stat.favorite)} 收藏</span>
+              {stat && (
+                <>
+                  <span>{formatStatCount(stat.view ?? 0)} 播放</span>
+                  <span>{formatStatCount(stat.danmaku ?? 0)} 弹幕</span>
+                  <span>{formatStatCount(stat.like ?? 0)} 点赞</span>
+                  <span>{formatStatCount(stat.coin ?? 0)} 投币</span>
+                  <span>{formatStatCount(stat.favorite ?? 0)} 收藏</span>
+                </>
+              )}
               {video.duration && <span>时长 {video.duration}</span>}
-              {video.pubdate > 0 && <span>{formatPubDate(video.pubdate)}</span>}
+              {(video.pubdate ?? 0) > 0 && <span>{formatPubDate(video.pubdate)}</span>}
             </div>
 
             {video.desc && <p className="t-body bili-detail-desc">{video.desc}</p>}
 
-            {video.tags.length > 0 && (
+            {tags.length > 0 && (
               <div className="bili-tag-row">
-                {video.tags.map((tag) => (
+                {tags.map((tag) => (
                   <span key={tag} className="bili-tag-chip t-footnote">
                     #{tag}
                   </span>

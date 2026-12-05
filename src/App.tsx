@@ -142,8 +142,14 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
       if (tab === "home") {
         const res = await biliApi.homeFeed(page);
         if (res.ok) {
+          const fallbackShelves =
+            res.shelves && res.shelves.length > 0
+              ? res.shelves
+              : Array.isArray(res.items) && res.items.length > 0
+                ? [{ id: "rcmd", title: "为你推荐", cardAspect: "16:9" as const, items: res.items }]
+                : [];
           setHeroItems(res.heroItems || []);
-          setShelves(res.shelves || []);
+          setShelves(fallbackShelves);
           setGridItems([]);
         }
       } else if (tab === "popular") {
@@ -163,8 +169,14 @@ export const BilibiliApp: React.FC<AppProps> = ({ launch }) => {
       } else if (tab === "bangumi") {
         const res = await biliApi.bangumiFeed(page);
         if (res.ok) {
+          const fallbackShelves =
+            res.shelves && res.shelves.length > 0
+              ? res.shelves
+              : Array.isArray(res.items) && res.items.length > 0
+                ? [{ id: "rcmd", title: "番剧推荐", cardAspect: "16:9" as const, items: res.items }]
+                : [];
           setHeroItems(res.heroItems || []);
-          setShelves(res.shelves || []);
+          setShelves(fallbackShelves);
           setGridItems([]);
         }
       } else if (tab === "dynamic") {
