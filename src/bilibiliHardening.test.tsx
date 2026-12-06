@@ -25,8 +25,10 @@ vi.mock("@cora/sdk", async () => {
       const top = stack[stack.length - 1];
       return ReactMod.createElement("div", { className: "mock-nav-stack" }, renderScreen(top, stack.length - 1, { isTop: true, pop: () => {} }));
     },
-    TVScrollView: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
-      ReactMod.createElement("div", { className }, children),
+    TVScrollView: ReactMod.forwardRef<HTMLDivElement, { children?: React.ReactNode; className?: string; onScroll?: React.UIEventHandler<HTMLDivElement> }>(
+      ({ children, className, onScroll }, ref) =>
+        ReactMod.createElement("div", { ref, className, onScroll }, children)
+    ),
     FocusGroup: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
       ReactMod.createElement("div", { className }, children),
     TVButton: ({ children, aiLabel, onSelect }: { children?: React.ReactNode; aiLabel?: string; onSelect?: () => void }) =>

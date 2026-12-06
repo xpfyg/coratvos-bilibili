@@ -85,61 +85,154 @@ html.native-video-playing .bili-player-screen {
   background: radial-gradient(ellipse 68% 48% at 24% 12%, rgba(251, 114, 153, 0.16), transparent 72%);
 }
 
-/* ---------- Header ---------- */
+/* ---------- tvOS 26 Floating Frosted-Glass Navigation Cluster ---------- */
 .bili-header {
   position: absolute;
   z-index: 12;
-  top: var(--safe-y);
+  top: calc(30 * var(--u));
   left: var(--safe-x);
   right: var(--safe-x);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-}
-
-.bili-brand {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-  flex-shrink: 0;
-}
-
-.bili-brand-badge {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  width: calc(46 * var(--u));
-  height: calc(46 * var(--u));
-  border-radius: calc(12 * var(--u));
-  background: linear-gradient(145deg, #fb7299, #d94170);
-  color: #ffffff;
-  font-weight: var(--fw-heavy);
-  font-size: var(--fs-callout);
-  box-shadow: var(--glass-edge);
+  gap: calc(12 * var(--u));
+  pointer-events: none;
+  transition:
+    transform var(--dur-fade) var(--ease-spring),
+    opacity var(--dur-focus) var(--ease-out);
 }
 
-.bili-brand-name {
-  font-weight: var(--fw-bold);
+.bili-header.is-hidden {
+  transform: translateY(-140%);
+  opacity: 0;
+  pointer-events: none;
 }
 
-.bili-nav-pill {
+.bili-nav-pill.tv-glass-tabbar,
+.bili-header-tools.tv-glass-tabbar {
   display: flex;
   align-items: center;
   padding: calc(6 * var(--u));
   border-radius: var(--r-pill);
+  pointer-events: auto;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%),
+    rgba(22, 24, 32, 0.44);
+  backdrop-filter: blur(26px) saturate(190%) brightness(1.06);
+  -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 calc(14 * var(--u)) calc(36 * var(--u)) rgba(0, 0, 0, 0.42);
 }
 
-.bili-header-tools {
-  display: flex;
+html.cora-low-fx .bili-nav-pill.tv-glass-tabbar,
+html.cora-low-fx .bili-header-tools.tv-glass-tabbar {
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+}
+
+.bili-header.is-hidden .bili-nav-pill.tv-glass-tabbar,
+.bili-header.is-hidden .bili-header-tools.tv-glass-tabbar {
+  pointer-events: none;
+}
+
+.bili-nav-pill {
+  gap: calc(8 * var(--u));
+  padding-left: calc(10 * var(--u));
+}
+
+.bili-nav-emblem {
+  display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
+  justify-content: center;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+  color: #ffffff;
+  background: linear-gradient(145deg, rgba(251, 114, 153, 0.94), rgba(217, 65, 112, 0.88));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(251, 114, 153, 0.32);
+}
+
+.bili-nav-emblem-svg {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+.bili-nav-divider {
+  width: 1px;
+  height: calc(22 * var(--u));
+  background: rgba(255, 255, 255, 0.16);
   flex-shrink: 0;
 }
 
+/* Single crisp frosted-glass capsule: eliminate double-nested pill border */
+.bili-nav-pill .tv-tabs.is-pill {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  gap: calc(4 * var(--u));
+}
+
+.bili-nav-pill .tv-tabs.is-pill .tv-btn {
+  height: calc(52 * var(--u));
+  padding: 0 calc(22 * var(--u));
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: rgba(255, 255, 255, 0.74);
+  border-radius: var(--r-pill);
+}
+
+.bili-nav-pill .tv-tabs.is-pill .tv-btn.is-active {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--c-label-1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.bili-header-tools {
+  gap: calc(4 * var(--u));
+  flex-shrink: 0;
+}
+
+.bili-header-tools .bili-tool-btn {
+  height: calc(52 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: rgba(255, 255, 255, 0.84);
+  border-radius: var(--r-pill);
+}
+
+.bili-header-tools .bili-tool-icon-btn {
+  width: calc(52 * var(--u));
+  padding: 0;
+}
+
+.bili-header-tools .bili-tool-login-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--c-label-1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.bili-header-tools .bili-tool-avatar-btn {
+  padding-left: calc(12 * var(--u));
+  padding-right: calc(18 * var(--u));
+}
+
+.bili-nav-pill .tv-tabs.is-pill .tv-btn.is-focused,
+.bili-header-tools .bili-tool-btn.is-focused {
+  background: var(--c-focus);
+  color: var(--c-on-focus);
+  box-shadow: var(--elev-focus);
+}
+
 .bili-mini-avatar {
-  width: calc(32 * var(--u));
-  height: calc(32 * var(--u));
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
   border-radius: 50%;
   object-fit: cover;
 }
@@ -149,7 +242,7 @@ html.native-video-playing .bili-player-screen {
   position: relative;
   z-index: 4;
   height: 100%;
-  padding: calc(136 * var(--u)) var(--safe-x) var(--s-12);
+  padding: calc(124 * var(--u)) var(--safe-x) var(--s-12);
 }
 
 .bili-hero-stage {

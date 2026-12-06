@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   FocusGroup,
   Poster,
@@ -7,6 +7,8 @@ import {
   TVButton,
   TVScrollView,
   TVTabs,
+  useBack,
+  useDesignUnit,
   type TVTabItem
 } from "@cora/sdk";
 import { Info, Play, RefreshCw, Search, User } from "lucide-react";
@@ -56,13 +58,125 @@ export const HomeBrowse: React.FC<HomeBrowseProps> = ({
   onOpenDetail,
   onPlayDirectly
 }) => {
+  const u = useDesignUnit();
   const [heroIndex, setHeroIndex] = useState(0);
   const [focusedBackdrop, setFocusedBackdrop] = useState("");
+  const [navHidden, setNavHidden] = useState(false);
+
+  const headerRef = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const summoningRef = useRef(false);
+  const summonTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearSummonLock = useCallback(() => {
+    summoningRef.current = false;
+    if (summonTimerRef.current !== null) {
+      clearTimeout(summonTimerRef.current);
+      summonTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearSummonLock, [clearSummonLock]);
+
+  const scrollBrowseToTop = useCallback((smooth: boolean) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    if (typeof el.scrollTo === "function") {
+      el.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+    } else {
+      el.scrollTop = 0;
+    }
+  }, []);
+
+  const focusNavbarPrimary = useCallback(() => {
+    const header = headerRef.current;
+    if (!header || typeof header.querySelector !== "function") return;
+    const target =
+      (header.querySelector("[data-focus-group='bili-main-tabs'] .tv-btn.is-active") as HTMLElement | null) ||
+      (header.querySelector(".bili-nav-pill .tv-btn.is-active") as HTMLElement | null) ||
+      (header.querySelector(".bili-nav-pill button") as HTMLElement | null);
+    if (!target) return;
+    if (typeof MouseEvent === "function" && typeof target.dispatchEvent === "function") {
+      target.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
+    }
+    target.focus?.({ preventScroll: true });
+  }, []);
+
+  const summonNav = useCallback(
+    (restoreFocus: boolean) => {
+      summoningRef.current = true;
+      if (summonTimerRef.current !== null) {
+        clearTimeout(summonTimerRef.current);
+      }
+      summonTimerRef.current = setTimeout(() => {
+        summoningRef.current = false;
+        summonTimerRef.current = null;
+      }, 650);
+      setNavHidden(false);
+      scrollBrowseToTop(true);
+      if (restoreFocus) {
+        if (typeof requestAnimationFrame === "function") {
+          requestAnimationFrame(() => focusNavbarPrimary());
+        } else {
+          focusNavbarPrimary();
+        }
+      }
+    },
+    [scrollBrowseToTop, focusNavbarPrimary]
+  );
+
+  const handleBrowseScroll = useCallback(
+    (e: React.UIEvent<HTMLDivElement>) => {
+      const top = e.currentTarget.scrollTop;
+      const threshold = 40 * u;
+      if (top <= threshold) {
+        clearSummonLock();
+        setNavHidden((prev) => (prev ? false : prev));
+      } else if (!summoningRef.current) {
+        setNavHidden((prev) => (prev ? prev : true));
+      }
+    },
+    [u, clearSummonLock]
+  );
+
+  // When navHidden is true on browse screen, Back summons the floating glass navbar and scrolls to top
+  useBack(() => {
+    if (!navHidden) return false;
+    summonNav(true);
+    return true;
+  }, navHidden);
+
+  // Detect spatial-navigation focus entering any navbar item (tabs or utility tools) while nav is hidden
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof MutationObserver === "undefined") return;
+    const observer = new MutationObserver(() => {
+      if (!navHidden) return;
+      if (header.querySelector("[data-focused='true'], .is-focused")) {
+        summonNav(false);
+      }
+    });
+    observer.observe(header, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["data-focused", "class"]
+    });
+    return () => observer.disconnect();
+  }, [navHidden, summonNav]);
+
+  const handleHeaderFocus = useCallback(() => {
+    if (navHidden) {
+      summonNav(false);
+    }
+  }, [navHidden, summonNav]);
 
   useEffect(() => {
     setHeroIndex(0);
     setFocusedBackdrop("");
-  }, [activeTab]);
+    clearSummonLock();
+    setNavHidden(false);
+    scrollBrowseToTop(false);
+  }, [activeTab, clearSummonLock, scrollBrowseToTop]);
 
   const safeHeroes = heroItems.length > 0 ? heroItems : [];
   const activeHero = safeHeroes[heroIndex % Math.max(1, safeHeroes.length)] || null;
@@ -83,24 +197,64 @@ export const HomeBrowse: React.FC<HomeBrowseProps> = ({
         <div className="bili-pink-glow" />
       </div>
 
-      {/* Top Glass Header */}
-      <header className="bili-header">
-        <div className="bili-brand">
-          <span className="bili-brand-badge">B</span>
-          <span className="t-callout bili-brand-name">哔哩哔哩</span>
-        </div>
-
-        <div className="bili-nav-pill glass-thin">
+      {/* tvOS 26 Floating Frosted-Glass Navigation Cluster */}
+      <header
+        ref={headerRef}
+        className={`bili-header ${navHidden ? "is-hidden" : ""}`}
+        onFocusCapture={handleHeaderFocus}
+      >
+        <div className="bili-nav-pill tv-glass-tabbar">
+          <span className="bili-nav-emblem" aria-hidden="true">
+            <svg className="bili-nav-emblem-svg" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M7.5 4.2L10.2 6.9M16.5 4.2L13.8 6.9"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <rect
+                x="4"
+                y="7.2"
+                width="16"
+                height="12.2"
+                rx="3.4"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <path
+                d="M9.4 11.8V14.4M14.6 11.8V14.4"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+          <span className="bili-nav-divider" aria-hidden="true" />
           <TVTabs id="bili-main-tabs" items={BROWSE_TABS} value={activeTab} onChange={onTabChange} variant="pill" />
         </div>
 
-        <FocusGroup id="bili-header-tools" className="bili-header-tools">
-          <TVButton variant="glass" icon={<RefreshCw />} aiLabel="刷新频道" onSelect={onRefresh} />
-          <TVButton variant="glass" icon={<Search />} aiLabel="搜索视频" onSelect={onOpenSearch}>
+        <FocusGroup id="bili-header-tools" className="bili-header-tools tv-glass-tabbar">
+          <TVButton
+            variant="plain"
+            className="bili-tool-btn"
+            icon={<Search />}
+            aiLabel="搜索视频"
+            onFocus={handleHeaderFocus}
+            onSelect={onOpenSearch}
+          >
             搜索
           </TVButton>
           <TVButton
-            variant={user.loggedIn ? "glass" : "solid"}
+            variant="plain"
+            className="bili-tool-btn bili-tool-icon-btn"
+            icon={<RefreshCw />}
+            aiLabel="刷新频道"
+            onFocus={handleHeaderFocus}
+            onSelect={onRefresh}
+          />
+          <TVButton
+            variant="plain"
+            className={`bili-tool-btn ${user.loggedIn ? "bili-tool-avatar-btn" : "bili-tool-login-btn"}`}
             icon={
               user.loggedIn && user.avatar ? (
                 <img className="bili-mini-avatar" src={imgUrl(user.avatar)} alt="" />
@@ -109,6 +263,7 @@ export const HomeBrowse: React.FC<HomeBrowseProps> = ({
               )
             }
             aiLabel={user.loggedIn ? user.name || "账号" : "扫码登录"}
+            onFocus={handleHeaderFocus}
             onSelect={onOpenLogin}
           >
             {user.loggedIn ? user.name || "已登录" : "登录"}
@@ -116,7 +271,7 @@ export const HomeBrowse: React.FC<HomeBrowseProps> = ({
         </FocusGroup>
       </header>
 
-      <TVScrollView className="bili-browse-scroll" maskTop>
+      <TVScrollView ref={scrollRef} className="bili-browse-scroll" maskTop onScroll={handleBrowseScroll}>
         {showHero && activeHero && (
           <section className="bili-hero-stage">
             <div className="bili-hero-content">

@@ -428,6 +428,13 @@ export function useIsAppActive(): boolean {
   return true;
 }
 
+export function useDesignUnit(): number {
+  if (typeof window === "undefined") return 1;
+  const w = Number(window.innerWidth || 1920);
+  const h = Number(window.innerHeight || 1080);
+  return Math.min(w / 1920, h / 1080);
+}
+
 export function useBack(_handler: () => boolean | void, _enabled = true) {}
 export function useRemoteCommand(_handler: (cmd: RemoteCommand) => boolean, _enabled = true) {}
 export function useRemoteProfile(_params: RemoteSyncParams | null) {}
@@ -467,7 +474,9 @@ export function useIsFocused(): boolean {
 export const Focusable: React.FC<Record<string, unknown>> = () => null;
 export const FocusGroup: React.FC<Record<string, unknown>> = () => null;
 export const FocusScope: React.FC<Record<string, unknown>> = () => null;
-export const TVScrollView: React.FC<React.HTMLAttributes<HTMLDivElement> & { direction?: "vertical" | "horizontal"; maskTop?: boolean }> = () => null;
+export const TVScrollView = (() => null) as unknown as React.ForwardRefExoticComponent<
+  React.HTMLAttributes<HTMLDivElement> & { direction?: "vertical" | "horizontal"; maskTop?: boolean } & React.RefAttributes<HTMLDivElement>
+>;
 export const TVButton: React.FC<TVButtonProps> = () => null;
 export function TVTabs<T extends string>(_props: {
   id: string;
