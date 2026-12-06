@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FocusGroup, Poster, PosterGrid, TVButton, TVScrollView, TVTabs, useSystem, type TVTabItem } from "@cora/sdk";
 import { ArrowLeft, UserCheck, UserPlus } from "lucide-react";
 import { biliApi, formatStatCount, imgUrl } from "../services/biliRpc";
@@ -33,12 +33,29 @@ export const UpSpace: React.FC<UpSpaceProps> = ({
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
+  const reqSeqRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      reqSeqRef.current += 1;
+    };
+  }, []);
 
   const loadSpace = useCallback(
     async (ord: "pubdate" | "click", pg: number, append: boolean) => {
+      const seq = ++reqSeqRef.current;
+      if (!append) {
+        setVideos([]);
+        setPage(1);
+        setHasMore(false);
+      }
       setLoading(true);
       try {
         const res = await biliApi.upSpace({ mid, name, order: ord, page: pg });
+        if (!mountedRef.current || seq !== reqSeqRef.current) return;
         if (res.ok) {
           if (res.profile) setProfile(res.profile);
           const list = res.videos || [];
@@ -50,8 +67,12 @@ export const UpSpace: React.FC<UpSpaceProps> = ({
             return [...prev, ...list.filter((x) => !seen.has(x.id))];
           });
         }
+      } catch {
+        if (!mountedRef.current || seq !== reqSeqRef.current) return;
       } finally {
-        setLoading(false);
+        if (mountedRef.current && seq === reqSeqRef.current) {
+          setLoading(false);
+        }
       }
     },
     [mid, name]
@@ -64,6 +85,7 @@ export const UpSpace: React.FC<UpSpaceProps> = ({
   const handleToggleFollow = useCallback(async () => {
     const nextFollow = !(profile?.following ?? false);
     const res = await biliApi.followUser(mid, nextFollow);
+    if (!mountedRef.current) return;
     if (res.needLogin) {
       onRequireLogin();
       return;

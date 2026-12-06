@@ -817,4 +817,78 @@ describe("Tier 5 Adversarial Hardening: Bilibili App & PlayerStage (Findings 2, 
     expect(getLocalResumeSeconds({ bvid: "BV1MULTI", cid: 102 })).toBe(0);
     expect(tickCb === null || typeof tickCb === "function").toBe(true);
   });
+
+  it("[T5-ADV-36] Finding 3 (Iter13): UpSpace sort toggle (pubdate -> click) clears stale videos and discards late pubdate response", async () => {
+    const { container } = setupDom();
+    const { UpSpace } = await import("./screens/UpSpace");
+
+    const dPubdate = deferred<Response>();
+    const dClick = deferred<Response>();
+
+    globalThis.fetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body || "{}")) as { operation?: string; params?: Record<string, unknown> };
+      if (body.operation === "upSpace") {
+        const order = String(body.params?.order || "pubdate");
+        if (order === "click") return dClick.promise;
+        return dPubdate.promise;
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }) as typeof fetch;
+
+    root = createRoot(container as unknown as HTMLElement);
+    await act(async () => {
+      root!.render(
+        React.createElement(UpSpace, {
+          mid: 9527,
+          name: "TestUP",
+          onBack: () => {},
+          onSelectVideo: () => {},
+          onFollowSynced: () => {},
+          onRequireLogin: () => {}
+        })
+      );
+      await new Promise((r) => setTimeout(r, 15));
+    });
+
+    // Switch sort order to "最多播放" (click) while initial pubdate request is still pending
+    await act(async () => {
+      sdkCaptured.onTabChange?.("click");
+      await new Promise((r) => setTimeout(r, 15));
+    });
+
+    // Resolve click first
+    await act(async () => {
+      dClick.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            profile: { mid: 9527, name: "TestUP", fans: 100, likeNum: 10, archiveCount: 1 },
+            videos: [{ id: "v-click", bvid: "BV1CLICK", url: "", title: "MostPlayedVideo", cover: "", backdrop: "", duration: "01:00" }],
+            hasMore: false
+          }),
+          { status: 200 }
+        )
+      );
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(container.textContent).toContain("MostPlayedVideo");
+
+    // Now resolve stale pubdate response late -> must be discarded
+    await act(async () => {
+      dPubdate.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            profile: { mid: 9527, name: "TestUP", fans: 100, likeNum: 10, archiveCount: 1 },
+            videos: [{ id: "v-pub", bvid: "BV1PUB", url: "", title: "StalePubdateVideo", cover: "", backdrop: "", duration: "01:00" }],
+            hasMore: false
+          }),
+          { status: 200 }
+        )
+      );
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(container.textContent).toContain("MostPlayedVideo");
+    expect(container.textContent).not.toContain("StalePubdateVideo");
+  });
 });
