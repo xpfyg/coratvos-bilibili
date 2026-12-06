@@ -18,6 +18,12 @@ export const LoginModal: React.FC<LoginModalProps> = ({ open, user, onClose, onA
   const [statusText, setStatusText] = useState("请使用哔哩哔哩手机客户端扫描二维码");
   const [loading, setLoading] = useState(false);
   const pollTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const onAuthChangedRef = useRef(onAuthChanged);
+  onAuthChangedRef.current = onAuthChanged;
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const toastRef = useRef(toast);
+  toastRef.current = toast;
 
   const stopPolling = useCallback(() => {
     if (pollTimerRef.current !== null) {
@@ -59,16 +65,19 @@ export const LoginModal: React.FC<LoginModalProps> = ({ open, user, onClose, onA
 
   useEffect(() => {
     if (!open || user.loggedIn || !qrcodeKey) return undefined;
+    let cancelled = false;
     stopPolling();
     pollTimerRef.current = setInterval(async () => {
       const poll = await biliApi.qrPoll(qrcodeKey);
+      if (cancelled) return;
       if (!poll.ok && poll.code === -1) return;
       if (poll.code === 0) {
         stopPolling();
         const profile = poll.profile || (await biliApi.userProfile());
-        onAuthChanged(profile.loggedIn ? profile : { loggedIn: true, name: "B站用户" });
-        toast("哔哩哔哩账号登录成功");
-        onClose();
+        if (cancelled) return;
+        onAuthChangedRef.current(profile.loggedIn ? profile : { loggedIn: true, name: "B站用户" });
+        toastRef.current("哔哩哔哩账号登录成功");
+        onCloseRef.current();
       } else if (poll.code === 86090) {
         setStatusText("已扫码，请在手机上点击确认登录");
       } else if (poll.code === 86038) {
@@ -76,14 +85,17 @@ export const LoginModal: React.FC<LoginModalProps> = ({ open, user, onClose, onA
         stopPolling();
       }
     }, 2000);
-    return stopPolling;
-  }, [open, user.loggedIn, qrcodeKey, stopPolling, onAuthChanged, onClose, toast]);
+    return () => {
+      cancelled = true;
+      stopPolling();
+    };
+  }, [open, user.loggedIn, qrcodeKey, stopPolling]);
 
   const handleLogout = useCallback(async () => {
     await biliApi.logout();
-    onAuthChanged({ loggedIn: false });
-    toast("已退出哔哩哔哩登录");
-  }, [onAuthChanged, toast]);
+    onAuthChangedRef.current({ loggedIn: false });
+    toastRef.current("已退出哔哩哔哩登录");
+  }, []);
 
   return (
     <Sheet

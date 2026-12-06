@@ -1082,4 +1082,85 @@ describe("Tier 5 Adversarial Hardening: Bilibili App & PlayerStage (Findings 2, 
     expect(container.textContent).toContain("CORRECT_REPLY_FOR_B");
     expect(container.textContent).not.toContain("STALE_REPLY_FROM_A");
   });
+
+  it("LoginModal keeps 2000ms QR poll interval stable across parent re-renders with new onAuthChanged/onClose references", async () => {
+    setupDom();
+    const { LoginModal } = await import("./screens/LoginModal");
+
+    let pollCount = 0;
+    globalThis.fetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body || "{}")) as { operation?: string };
+      if (body.operation === "qrGenerate") {
+        return new Response(
+          JSON.stringify({ ok: true, url: "https://passport.bilibili.com/qr/test", qrcodeKey: "qr-key-1" }),
+          { status: 200 }
+        );
+      }
+      if (body.operation === "qrPoll") {
+        pollCount++;
+        return new Response(
+          JSON.stringify(
+            pollCount >= 2
+              ? { ok: true, code: 0, profile: { loggedIn: true, name: "LatestUser", mid: 42 } }
+              : { ok: true, code: 86101 }
+          ),
+          { status: 200 }
+        );
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }) as typeof fetch;
+
+    vi.useFakeTimers();
+    const setIntervalSpy = vi.spyOn(globalThis, "setInterval");
+    const clearIntervalSpy = vi.spyOn(globalThis, "clearInterval");
+
+    try {
+      const authCalls: Array<{ tag: number; name?: string }> = [];
+      const closeCalls: number[] = [];
+
+      const Parent: React.FC<{ rev: number }> = ({ rev }) =>
+        React.createElement(LoginModal, {
+          open: true,
+          user: { loggedIn: false },
+          onClose: () => closeCalls.push(rev),
+          onAuthChanged: (nextUser) => authCalls.push({ tag: rev, name: nextUser.name })
+        });
+
+      const container = document.createElement("div") as unknown as FakeNode;
+      document.body.appendChild(container as unknown as Node);
+      root = createRoot(container as unknown as HTMLElement);
+
+      await act(async () => {
+        root!.render(React.createElement(Parent, { rev: 1 }));
+        await vi.advanceTimersByTimeAsync(10);
+      });
+
+      const intervalCallsAfterOpen = setIntervalSpy.mock.calls.filter((c) => c[1] === 2000).length;
+      const clearCallsAfterOpen = clearIntervalSpy.mock.calls.length;
+      expect(intervalCallsAfterOpen).toBe(1);
+
+      // Re-render parent multiple times with new inline callback identities before 2000ms elapses
+      await act(async () => {
+        root!.render(React.createElement(Parent, { rev: 2 }));
+        await vi.advanceTimersByTimeAsync(500);
+        root!.render(React.createElement(Parent, { rev: 3 }));
+        await vi.advanceTimersByTimeAsync(500);
+      });
+
+      expect(setIntervalSpy.mock.calls.filter((c) => c[1] === 2000).length).toBe(1);
+      expect(clearIntervalSpy.mock.calls.length).toBe(clearCallsAfterOpen);
+
+      // Advance past 1st and 2nd 2000ms tick -> login succeeds and calls latest rev=3 callbacks
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1100);
+        await vi.advanceTimersByTimeAsync(2000);
+      });
+
+      expect(pollCount).toBe(2);
+      expect(authCalls).toEqual([{ tag: 3, name: "LatestUser" }]);
+      expect(closeCalls).toEqual([3]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
