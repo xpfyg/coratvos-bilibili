@@ -19,7 +19,7 @@ export const manifest: ReactAppManifest = {
   id: "bilibili",
   tier: "external",
   category: "流媒体",
-  version: "2.0.0",
+  version: "2.0.1",
   author: "xpfyg",
   kind: "react",
   name: "哔哩哔哩 TV",
