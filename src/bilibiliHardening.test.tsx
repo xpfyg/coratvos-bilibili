@@ -35,6 +35,22 @@ vi.mock("@cora/sdk", async () => {
         { type: "button", "data-ai-label": aiLabel || "", onClick: () => onSelect?.() },
         children
       ),
+    TVCard: ({
+      children,
+      className,
+      aiLabel,
+      onSelect
+    }: {
+      children?: React.ReactNode;
+      className?: string;
+      aiLabel?: string;
+      onSelect?: () => void;
+    }) =>
+      ReactMod.createElement(
+        "button",
+        { type: "button", className: className || "mock-card", "data-ai-label": aiLabel || "", onClick: () => onSelect?.() },
+        children
+      ),
     TVTextField: (props: { value?: string; onChange?: (v: string) => void; onSubmit?: (v: string) => void }) => {
       sdkCaptured.textFieldProps = props;
       return ReactMod.createElement("input", {
@@ -890,5 +906,180 @@ describe("Tier 5 Adversarial Hardening: Bilibili App & PlayerStage (Findings 2, 
     });
     expect(container.textContent).toContain("MostPlayedVideo");
     expect(container.textContent).not.toContain("StalePubdateVideo");
+  });
+
+  it("[T5-ADV-38] VideoDetail fences out-of-order videoComments mode switches and commentReplies sheet switches", async () => {
+    const { container } = setupDom();
+    const { VideoDetail } = await import("./screens/VideoDetail");
+    type BiliDetail = import("./types").BiliVideoDetailResponse;
+
+    const dMode2 = deferred<Response>();
+    const dMode3 = deferred<Response>();
+    const dReplyA = deferred<Response>();
+    const dReplyB = deferred<Response>();
+
+    globalThis.fetch = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body || "{}")) as { operation?: string; params?: Record<string, unknown> };
+      if (body.operation === "videoComments") {
+        const mode = Number(body.params?.mode || 3);
+        if (mode === 2) return dMode2.promise;
+        return dMode3.promise;
+      }
+      if (body.operation === "commentReplies") {
+        const rpid = Number(body.params?.rpid || 0);
+        if (rpid === 1001) return dReplyA.promise;
+        return dReplyB.promise;
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }) as typeof fetch;
+
+    let latestDetail: Record<string, unknown> | null = null;
+    const Harness: React.FC = () => {
+      const [detail, setDetail] = React.useState<BiliDetail>({
+        ok: true,
+        kind: "ugc",
+        loggedIn: true,
+        video: {
+          bvid: "BV1RACE",
+          aid: 555,
+          cid: 666,
+          url: "https://www.bilibili.com/video/BV1RACE",
+          title: "Comment Race Video",
+          desc: "",
+          cover: "",
+          backdrop: "",
+          pubdate: 1700000000,
+          duration: "05:00",
+          tname: "科技",
+          tags: [],
+          stat: { view: 100, danmaku: 10, reply: 2, favorite: 5, coin: 3, share: 1, like: 8 }
+        },
+        totalComments: 2,
+        commentCursor: { hasMore: false, nextOffset: "", nextPage: 2, sessionId: "", mode: 3 },
+        comments: [
+          { id: "1001", user: "UserA", mid: 1, avatar: "", level: 5, message: "CommentA", likeCount: 10, ctime: 1, subCount: 3, subReplies: [] },
+          { id: "2002", user: "UserB", mid: 2, avatar: "", level: 6, message: "CommentB", likeCount: 5, ctime: 2, subCount: 2, subReplies: [] }
+        ]
+      });
+      latestDetail = detail as unknown as Record<string, unknown>;
+      return React.createElement(VideoDetail, {
+        detailRecord: { detail, loading: false, error: null },
+        onBack: () => {},
+        onPlay: () => {},
+        onOpenRelated: () => {},
+        onOpenUpSpace: () => {},
+        onRequireLogin: () => {},
+        onPatchDetail: (updater) => setDetail((prev) => updater(prev))
+      });
+    };
+
+    root = createRoot(container as unknown as HTMLElement);
+    await act(async () => {
+      root!.render(React.createElement(Harness));
+      await new Promise((r) => setTimeout(r, 15));
+    });
+
+    // 1) Out-of-order videoComments: switch to mode=2 (slow), then immediately back to mode=3 (fast)
+    await act(async () => {
+      sdkCaptured.onTabChange?.("2");
+      await new Promise((r) => setTimeout(r, 5));
+      sdkCaptured.onTabChange?.("3");
+      await new Promise((r) => setTimeout(r, 5));
+    });
+
+    await act(async () => {
+      dMode3.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            totalCount: 1,
+            hasMore: false,
+            nextPage: 2,
+            comments: [{ id: 3003, user: "UserHot", avatar: "", message: "FRESH_MODE_3", likeCount: 99, subCount: 0, time: 3, subReplies: [] }]
+          }),
+          { status: 200 }
+        )
+      );
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    expect(container.textContent).toContain("FRESH_MODE_3");
+
+    await act(async () => {
+      dMode2.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            totalCount: 1,
+            hasMore: false,
+            nextPage: 2,
+            comments: [{ id: 2009, user: "UserNew", avatar: "", message: "STALE_MODE_2", likeCount: 1, subCount: 0, time: 4, subReplies: [] }]
+          }),
+          { status: 200 }
+        )
+      );
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    expect(container.textContent).toContain("FRESH_MODE_3");
+    expect(container.textContent).not.toContain("STALE_MODE_2");
+    expect((latestDetail?.commentCursor as { mode?: number } | undefined)?.mode).toBe(3);
+
+    // 2) Out-of-order commentReplies across sheet switch (need original comments back or click via fresh render)
+    // Switch mode=2 cleanly? No, let's test openCommentSheet directly on UserA then UserB!
+    // Reset with UserA & UserB visible via fresh Harness instance
+    await act(async () => {
+      root!.unmount();
+      root = createRoot(container as unknown as HTMLElement);
+      root.render(React.createElement(Harness));
+      await new Promise((r) => setTimeout(r, 15));
+    });
+
+    const cards = container.querySelectorAll(".bili-comment-card");
+    expect(cards.length).toBeGreaterThanOrEqual(2);
+    const cardA = cards.find((c) => c.textContent.includes("CommentA"));
+    const cardB = cards.find((c) => c.textContent.includes("CommentB"));
+    expect(cardA).toBeTruthy();
+    expect(cardB).toBeTruthy();
+
+    await act(async () => {
+      cardA!.dispatchEvent({ type: "click" });
+      await new Promise((r) => setTimeout(r, 5));
+      sdkCaptured.sheetOnClose?.();
+      await new Promise((r) => setTimeout(r, 5));
+      cardB!.dispatchEvent({ type: "click" });
+      await new Promise((r) => setTimeout(r, 5));
+    });
+
+    await act(async () => {
+      dReplyB.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            hasMore: false,
+            replies: [{ id: 9002, user: "ReplierB", avatar: "", message: "CORRECT_REPLY_FOR_B", likeCount: 5, time: 10 }]
+          }),
+          { status: 200 }
+        )
+      );
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    expect(container.textContent).toContain("UserB 的评论");
+    expect(container.textContent).toContain("CORRECT_REPLY_FOR_B");
+
+    await act(async () => {
+      dReplyA.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            hasMore: false,
+            replies: [{ id: 9001, user: "ReplierA", avatar: "", message: "STALE_REPLY_FROM_A", likeCount: 1, time: 9 }]
+          }),
+          { status: 200 }
+        )
+      );
+      await new Promise((r) => setTimeout(r, 15));
+    });
+    expect(container.textContent).toContain("UserB 的评论");
+    expect(container.textContent).toContain("CORRECT_REPLY_FOR_B");
+    expect(container.textContent).not.toContain("STALE_REPLY_FROM_A");
   });
 });

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   FocusGroup,
   Poster,
@@ -57,6 +57,28 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
   const [subPage, setSubPage] = useState(1);
   const [subHasMore, setSubHasMore] = useState(false);
   const [subLoading, setSubLoading] = useState(false);
+
+  const mountedRef = useRef(true);
+  const commentReqSeqRef = useRef(0);
+  const subReplySeqRef = useRef(0);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    commentReqSeqRef.current += 1;
+    subReplySeqRef.current += 1;
+    setCommentsLoading(false);
+    setActiveComment(null);
+    setSubReplies([]);
+    setSubPage(1);
+    setSubHasMore(false);
+    setSubLoading(false);
+  }, [video?.aid]);
 
   useEffect(() => {
     if (detail?.commentCursor?.mode) {
@@ -169,27 +191,35 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
   const handleCommentModeChange = useCallback(
     async (modeStr: "3" | "2") => {
       if (!video?.aid) return;
+      const oid = video.aid;
       const mode = modeStr === "2" ? 2 : 3;
+      const reqSeq = ++commentReqSeqRef.current;
       setCommentMode(modeStr);
       setCommentsLoading(true);
       try {
-        const res = await biliApi.videoComments({ oid: video.aid, mode, page: 1 });
+        const res = await biliApi.videoComments({ oid, mode, page: 1 });
+        if (!mountedRef.current || reqSeq !== commentReqSeqRef.current) return;
         if (res.ok) {
-          onPatchDetail((prev) => ({
-            ...prev,
-            comments: res.comments,
-            totalComments: res.totalCount,
-            commentCursor: {
-              hasMore: res.hasMore,
-              nextOffset: res.nextOffset,
-              nextPage: res.nextPage,
-              sessionId: res.sessionId,
-              mode
-            }
-          }));
+          onPatchDetail((prev) => {
+            if (prev.video?.aid !== oid) return prev;
+            return {
+              ...prev,
+              comments: res.comments,
+              totalComments: res.totalCount,
+              commentCursor: {
+                hasMore: res.hasMore,
+                nextOffset: res.nextOffset,
+                nextPage: res.nextPage,
+                sessionId: res.sessionId,
+                mode
+              }
+            };
+          });
         }
       } finally {
-        setCommentsLoading(false);
+        if (mountedRef.current && reqSeq === commentReqSeqRef.current) {
+          setCommentsLoading(false);
+        }
       }
     },
     [video?.aid, onPatchDetail]
@@ -197,18 +227,22 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
 
   const handleLoadMoreComments = useCallback(async () => {
     if (!video?.aid || !detail?.commentCursor?.hasMore || commentsLoading) return;
+    const oid = video.aid;
+    const cur = detail.commentCursor;
+    const reqSeq = ++commentReqSeqRef.current;
     setCommentsLoading(true);
     try {
-      const cur = detail.commentCursor;
       const res = await biliApi.videoComments({
-        oid: video.aid,
+        oid,
         mode: cur.mode,
         page: cur.nextPage,
         nextOffset: cur.nextOffset,
         sessionId: cur.sessionId
       });
+      if (!mountedRef.current || reqSeq !== commentReqSeqRef.current) return;
       if (res.ok) {
         onPatchDetail((prev) => {
+          if (prev.video?.aid !== oid || prev.commentCursor?.mode !== cur.mode) return prev;
           const existing = prev.comments || [];
           const seen = new Set(existing.map((c) => c.id));
           return {
@@ -226,26 +260,45 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
         });
       }
     } finally {
-      setCommentsLoading(false);
+      if (mountedRef.current && reqSeq === commentReqSeqRef.current) {
+        setCommentsLoading(false);
+      }
     }
   }, [video?.aid, detail?.commentCursor, commentsLoading, onPatchDetail]);
 
+  const closeCommentSheet = useCallback(() => {
+    subReplySeqRef.current += 1;
+    setActiveComment(null);
+    setSubReplies([]);
+    setSubPage(1);
+    setSubHasMore(false);
+    setSubLoading(false);
+  }, []);
+
   const openCommentSheet = useCallback(
     async (comment: BiliComment) => {
+      const seq = ++subReplySeqRef.current;
+      const oid = video?.aid;
       setActiveComment(comment);
       setSubReplies(comment.subReplies || []);
       setSubPage(1);
       setSubHasMore(comment.subCount > (comment.subReplies?.length || 0));
-      if (!video?.aid || !comment.id) return;
+      if (!oid || !comment.id) {
+        setSubLoading(false);
+        return;
+      }
       setSubLoading(true);
       try {
-        const res = await biliApi.commentReplies({ oid: video.aid, rpid: comment.id, page: 1 });
+        const res = await biliApi.commentReplies({ oid, rpid: comment.id, page: 1 });
+        if (!mountedRef.current || seq !== subReplySeqRef.current) return;
         if (res.ok) {
           setSubReplies(res.replies);
           setSubHasMore(res.hasMore);
         }
       } finally {
-        setSubLoading(false);
+        if (mountedRef.current && seq === subReplySeqRef.current) {
+          setSubLoading(false);
+        }
       }
     },
     [video?.aid]
@@ -253,10 +306,14 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
 
   const loadMoreSubReplies = useCallback(async () => {
     if (!video?.aid || !activeComment?.id || !subHasMore || subLoading) return;
+    const seq = ++subReplySeqRef.current;
+    const oid = video.aid;
+    const rpid = activeComment.id;
     const nextPg = subPage + 1;
     setSubLoading(true);
     try {
-      const res = await biliApi.commentReplies({ oid: video.aid, rpid: activeComment.id, page: nextPg });
+      const res = await biliApi.commentReplies({ oid, rpid, page: nextPg });
+      if (!mountedRef.current || seq !== subReplySeqRef.current) return;
       if (res.ok) {
         setSubPage(nextPg);
         setSubHasMore(res.hasMore);
@@ -266,7 +323,9 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
         });
       }
     } finally {
-      setSubLoading(false);
+      if (mountedRef.current && seq === subReplySeqRef.current) {
+        setSubLoading(false);
+      }
     }
   }, [video?.aid, activeComment?.id, subHasMore, subLoading, subPage]);
 
@@ -546,7 +605,7 @@ export const VideoDetail: React.FC<VideoDetailProps> = ({
       <Sheet
         id="bili-comment-replies"
         open={activeComment !== null}
-        onClose={() => setActiveComment(null)}
+        onClose={closeCommentSheet}
         title={activeComment ? `${activeComment.user} 的评论` : "评论详情"}
         subtitle={activeComment ? `${formatStatCount(activeComment.likeCount)} 赞 · ${activeComment.subCount} 条回复` : undefined}
         size="tall"
